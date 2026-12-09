@@ -1,0 +1,125 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "pages": [
+    {
+      "name": "number 1x1",
+      "cards": [
+        {
+          "type": "room_climate",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "number"
+        }
+      ]
+    },
+    {
+      "name": "gauge 1x1",
+      "cards": [
+        {
+          "type": "room_climate",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "gauge"
+        }
+      ]
+    },
+    {
+      "name": "thermometer 1x1",
+      "cards": [
+        {
+          "type": "room_climate",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "thermometer"
+        }
+      ]
+    },
+    {
+      "name": "number 2x1",
+      "cards": [
+        {
+          "type": "room_climate",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "number"
+        }
+      ]
+    },
+    {
+      "name": "gauge 2x1",
+      "cards": [
+        {
+          "type": "room_climate",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "gauge"
+        }
+      ]
+    },
+    {
+      "name": "thermometer 2x1",
+      "cards": [
+        {
+          "type": "room_climate",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "thermometer"
+        }
+      ]
+    },
+    {
+      "name": "number 2x2",
+      "cards": [
+        {
+          "type": "room_climate",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "number"
+        }
+      ]
+    },
+    {
+      "name": "gauge 2x2",
+      "cards": [
+        {
+          "type": "room_climate",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "gauge"
+        }
+      ]
+    },
+    {
+      "name": "thermometer 2x2",
+      "cards": [
+        {
+          "type": "room_climate",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "thermometer"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "pages": [
+    {
+      "name": "plain 1x1",
+      "cards": [
+        {
+          "type": "note",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "plain",
+          "text": "Ahlan"
+        }
+      ]
+    },
+    {
+      "name": "inverted 1x1",
+      "cards": [
+        {
+          "type": "note",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "inverted",
+          "text": "Ahlan"
+        }
+      ]
+    },
+    {
+      "name": "framed 1x1",
+      "cards": [
+        {
+          "type": "note",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "framed",
+          "text": "Ahlan"
+        }
+      ]
+    },
+    {
+      "name": "plain 2x1",
+      "cards": [
+        {
+          "type": "note",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "plain",
+          "text": "Ahlan"
+        }
+      ]
+    },
+    {
+      "name": "inverted 2x1",
+      "cards": [
+        {
+          "type": "note",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "inverted",
+          "text": "Ahlan"
+        }
+      ]
+    },
+    {
+      "name": "framed 2x1",
+      "cards": [
+        {
+          "type": "note",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "framed",
+          "text": "Ahlan"
+        }
+      ]
+    },
+    {
+      "name": "plain 4x1",
+      "cards": [
+        {
+          "type": "note",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "plain",
+          "text": "Ahlan"
+        }
+      ]
+    },
+    {
+      "name": "inverted 4x1",
+      "cards": [
+        {
+          "type": "note",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "inverted",
+          "text": "Ahlan"
+        }
+      ]
+    },
+    {
+      "name": "framed 4x1",
+      "cards": [
+        {
+          "type": "note",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "framed",
+          "text": "Ahlan"
+        }
+      ]
+    },
+    {
+      "name": "plain 2x2",
+      "cards": [
+        {
+          "type": "note",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "plain",
+          "text": "Ahlan"
+        }
+      ]
+    },
+    {
+      "name": "inverted 2x2",
+      "cards": [
+        {
+          "type": "note",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "inverted",
+          "text": "Ahlan"
+        }
+      ]
+    },
+    {
+      "name": "framed 2x2",
+      "cards": [
+        {
+          "type": "note",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "framed",
+          "text": "Ahlan"
+        }
+      ]
+    },
+    {
+      "name": "plain 4x2",
+      "cards": [
+        {
+          "type": "note",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "plain",
+          "text": "Ahlan"
+        }
+      ]
+    },
+    {
+      "name": "inverted 4x2",
+      "cards": [
+        {
+          "type": "note",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "inverted",
+          "text": "Ahlan"
+        }
+      ]
+    },
+    {
+      "name": "framed 4x2",
+      "cards": [
+        {
+          "type": "note",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "framed",
+          "text": "Ahlan"
+        }
+      ]
+    }
+  ]
+}

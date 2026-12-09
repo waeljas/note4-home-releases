@@ -1,0 +1,86 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "pages": [
+    {
+      "name": "tile 1x1",
+      "cards": [
+        {
+          "type": "ac_switch",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "tile"
+        }
+      ]
+    },
+    {
+      "name": "big 1x1",
+      "cards": [
+        {
+          "type": "ac_switch",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "big"
+        }
+      ]
+    },
+    {
+      "name": "gauge 1x1",
+      "cards": [
+        {
+          "type": "ac_switch",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "gauge"
+        }
+      ]
+    },
+    {
+      "name": "tile 2x1",
+      "cards": [
+        {
+          "type": "ac_switch",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "tile"
+        }
+      ]
+    },
+    {
+      "name": "big 2x1",
+      "cards": [
+        {
+          "type": "ac_switch",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "big"
+        }
+      ]
+    },
+    {
+      "name": "gauge 2x1",
+      "cards": [
+        {
+          "type": "ac_switch",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "gauge"
+        }
+      ]
+    }
+  ]
+}

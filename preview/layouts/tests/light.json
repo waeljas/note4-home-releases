@@ -1,0 +1,176 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "pages": [
+    {
+      "name": "tile 1x1",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "tile",
+          "room": 0
+        }
+      ]
+    },
+    {
+      "name": "ring 1x1",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "ring",
+          "room": 0
+        }
+      ]
+    },
+    {
+      "name": "level 1x1",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "level",
+          "room": 0
+        }
+      ]
+    },
+    {
+      "name": "tile 2x1",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "tile",
+          "room": 0
+        }
+      ]
+    },
+    {
+      "name": "ring 2x1",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "ring",
+          "room": 0
+        }
+      ]
+    },
+    {
+      "name": "level 2x1",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "level",
+          "room": 0
+        }
+      ]
+    },
+    {
+      "name": "tile 1x2",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 2,
+          "look": "tile",
+          "room": 0
+        }
+      ]
+    },
+    {
+      "name": "ring 1x2",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 2,
+          "look": "ring",
+          "room": 0
+        }
+      ]
+    },
+    {
+      "name": "level 1x2",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 2,
+          "look": "level",
+          "room": 0
+        }
+      ]
+    },
+    {
+      "name": "tile 2x2",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "tile",
+          "room": 0
+        }
+      ]
+    },
+    {
+      "name": "ring 2x2",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "ring",
+          "room": 0
+        }
+      ]
+    },
+    {
+      "name": "level 2x2",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "level",
+          "room": 0
+        }
+      ]
+    }
+  ]
+}

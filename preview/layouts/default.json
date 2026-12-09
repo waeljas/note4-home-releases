@@ -1,0 +1,245 @@
+{
+  "$schema": "../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "statusClock": false,
+  "pictureGreys": true,
+  "pages": [
+    {
+      "name": {
+        "ar": "الرئيسية",
+        "en": "Home"
+      },
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "postcard"
+        },
+        {
+          "type": "light",
+          "col": 2,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "tile",
+          "room": 0
+        },
+        {
+          "type": "light",
+          "col": 3,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "tile",
+          "room": 1
+        },
+        {
+          "type": "light",
+          "col": 2,
+          "row": 1,
+          "cols": 1,
+          "rows": 1,
+          "look": "tile",
+          "room": 2
+        },
+        {
+          "type": "light",
+          "col": 3,
+          "row": 1,
+          "cols": 1,
+          "rows": 1,
+          "look": "tile",
+          "room": 3
+        },
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 2,
+          "cols": 2,
+          "rows": 1,
+          "look": "digital",
+          "showDate": true
+        },
+        {
+          "type": "ac_switch",
+          "col": 2,
+          "row": 2,
+          "cols": 1,
+          "rows": 1,
+          "look": "tile"
+        },
+        {
+          "type": "all_lights",
+          "col": 3,
+          "row": 2,
+          "cols": 1,
+          "rows": 1,
+          "look": "count"
+        }
+      ]
+    },
+    {
+      "name": {
+        "ar": "الأنوار",
+        "en": "Lights"
+      },
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 2,
+          "look": "level",
+          "room": 0
+        },
+        {
+          "type": "light",
+          "col": 1,
+          "row": 0,
+          "cols": 1,
+          "rows": 2,
+          "look": "level",
+          "room": 1
+        },
+        {
+          "type": "light",
+          "col": 2,
+          "row": 0,
+          "cols": 1,
+          "rows": 2,
+          "look": "level",
+          "room": 2
+        },
+        {
+          "type": "light",
+          "col": 3,
+          "row": 0,
+          "cols": 1,
+          "rows": 2,
+          "look": "level",
+          "room": 3
+        },
+        {
+          "type": "scene",
+          "col": 0,
+          "row": 2,
+          "cols": 1,
+          "rows": 1,
+          "look": "icon",
+          "scene": "Relax"
+        },
+        {
+          "type": "scene",
+          "col": 1,
+          "row": 2,
+          "cols": 1,
+          "rows": 1,
+          "look": "icon",
+          "scene": "Night light"
+        },
+        {
+          "type": "scene",
+          "col": 2,
+          "row": 2,
+          "cols": 1,
+          "rows": 1,
+          "look": "icon",
+          "scene": "Bright"
+        },
+        {
+          "type": "all_lights",
+          "col": 3,
+          "row": 2,
+          "cols": 1,
+          "rows": 1,
+          "look": "count"
+        }
+      ]
+    },
+    {
+      "name": {
+        "ar": "المناخ",
+        "en": "Climate"
+      },
+      "cards": [
+        {
+          "type": "ac_controls",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "dial"
+        },
+        {
+          "type": "room_climate",
+          "col": 2,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "thermometer"
+        },
+        {
+          "type": "weather",
+          "col": 2,
+          "row": 1,
+          "cols": 2,
+          "rows": 1,
+          "look": "icon"
+        },
+        {
+          "type": "prayer",
+          "col": 2,
+          "row": 2,
+          "cols": 2,
+          "rows": 1,
+          "look": "next"
+        }
+      ]
+    },
+    {
+      "name": {
+        "ar": "اليوم",
+        "en": "Today"
+      },
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "poster"
+        },
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 2,
+          "cols": 4,
+          "rows": 1,
+          "look": "timeline"
+        }
+      ]
+    }
+  ],
+  "sleep": {
+    "show": "night",
+    "page": 0,
+    "info": "card",
+    "corner": "bottom-start",
+    "lines": {
+      "time": true,
+      "date": true,
+      "weather": true,
+      "prayer": true,
+      "battery": true
+    },
+    "photoBrightness": 0,
+    "photoContrast": 100
+  }
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شاشات NOTE4 · NOTE4 screens</title>
+<style>
+:root{--ink:#1a1b1d;--paper:#deddd4;--bg:#f3f3ef;--line:#c9c8bf;--acc:#b06a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",Tahoma,sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+header h1{font-size:19px;margin:0}
+header p{margin:0;color:#555}
+main{display:flex;flex-wrap:wrap;gap:24px;padding:20px;align-items:flex-start}
+.device{background:#2b2c2e;border-radius:22px;padding:22px 22px 16px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+canvas{display:block;width:800px;max-width:calc(100vw - 84px);aspect-ratio:4/3;image-rendering:pixelated;border-radius:3px;background:#deddd4}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:14px;direction:ltr}
+.btns button{min-width:112px}
+button,select,input{font:inherit;color:inherit}
+select{width:100%;max-width:100%;padding:6px;border-radius:8px}
+button{padding:8px 14px;border-radius:10px;border:1px solid #888;background:#fff;cursor:pointer}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.side{display:flex;flex-direction:column;gap:16px;min-width:280px;max-width:420px;flex:1}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.box h2{font-size:15px;margin:0 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#444}
+.hint{font-size:13px;color:#555;margin:6px 0 0}
+#err{color:#a00;font-weight:600}
+.ok{color:#11692b;font-weight:600}.bad{color:#a00;font-weight:600}
+kbd{border:1px solid #aaa;border-bottom-width:2px;border-radius:4px;padding:0 4px;font-size:12px;background:#fafafa}
+</style>
+</head>
+<body>
+<header>
+  <h1>شاشات NOTE4 · NOTE4 screens</h1>
+  <p>رسم اللوحة نفسه، يعمل في المتصفح · The panel's own drawing code, running in the browser</p>
+</header>
+<main>
+  <div class="device">
+    <canvas id="scr" width="400" height="300" aria-label="Panel screen · شاشة اللوحة"></canvas>
+    <div class="btns">
+      <button id="bUp">▲ أعلى · Up</button>
+      <button id="bFront">● أمامي · Front</button>
+      <button id="bDown">▼ أسفل · Down</button>
+    </div>
+  </div>
+  <div class="side">
+    <div class="box">
+      <h2>اللغة · Language</h2>
+      <div class="row"><button id="lAr" aria-pressed="true">العربية</button><button id="lEn" aria-pressed="false">English</button></div>
+    </div>
+    <div class="box">
+      <h2>التاريخ والوقت · Date and time</h2>
+      <div class="row">
+        <label>التاريخ · Date<input type="date" id="date"></label>
+        <label>الوقت · Time<input type="time" id="time"></label>
+        <button id="now">الآن · Now</button>
+      </div>
+      <p class="hint" id="hijri"></p>
+    </div>
+    <div class="box">
+      <h2>الطقس · Weather</h2>
+      <select id="wx" aria-label="Weather">
+        <option value="0">تلقائي (نهار أو ليل) · Auto (day or night)</option>
+        <option value="1">مشمس · Sunny</option>
+        <option value="2">صافٍ ليلًا · Clear night</option>
+        <option value="3">غائم · Cloudy</option>
+        <option value="4">مطر · Rain</option>
+        <option value="5">عاصفة رملية · Sandstorm</option>
+      </select>
+    </div>
+    <div class="box">
+      <h2>الصفحات · Pages</h2>
+      <select id="lay" aria-label="Layout"></select>
+      <div class="row" style="margin-top:8px"><button id="open">فتح ملف · Open a layout file</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+      <p class="hint" id="pageInfo"></p>
+      <p id="err" role="alert"></p>
+    </div>
+    <div class="box" id="cmpBox" hidden>
+      <h2>المقارنة مع الاستوديو · Compare with the Studio</h2>
+      <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="cmp"> إظهار رسم الاستوديو للصفحة نفسها · Show the Studio's drawing of this page</label>
+      <p class="hint">يضبط التاريخ على الأربعاء 9 ديسمبر 2026، 4:47 م، كما في المقارنة · Sets the date to Wednesday 9 December 2026, 4:47 PM, as in the comparison.</p>
+      <div id="cmpOut" hidden>
+        <p class="hint" id="cmpNum"></p>
+        <div class="row" style="align-items:flex-start">
+          <figure style="margin:0"><img id="cmpStudio" width="400" height="300" alt="Studio" style="width:100%;max-width:380px;image-rendering:pixelated;border:1px solid var(--line)"><figcaption class="hint">الاستوديو · Studio</figcaption></figure>
+          <figure style="margin:0"><img id="cmpDiff" width="400" height="300" alt="Differences" style="width:100%;max-width:380px;image-rendering:pixelated;border:1px solid var(--line)"><figcaption class="hint">الفروق: أزرق أغمق في الاستوديو، أحمر أغمق في اللوحة · Differences: blue darker in the Studio, red darker on the panel</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="box">
+      <h2>الأزرار · Buttons</h2>
+      <p class="hint">أعلى وأسفل: البطاقة السابقة أو التالية، وبعد آخر بطاقة الصفحة التالية. الأمامي: تشغيل أو إطفاء. لوحة المفاتيح: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></p>
+      <p class="hint" dir="ltr">Up and Down: previous or next card; past the last card, the next page. Front: switch on or off. Keyboard: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></p>
+    </div>
+  </div>
+</main>
+<script src="note4-sim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

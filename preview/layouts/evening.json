@@ -1,0 +1,42 @@
+{
+  "$schema": "../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "pages": [
+    {
+      "name": {
+        "ar": "المساء",
+        "en": "Evening"
+      },
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "oasis"
+        },
+        {
+          "type": "clock",
+          "col": 2,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "analog",
+          "showDate": false
+        },
+        {
+          "type": "scene",
+          "col": 2,
+          "row": 2,
+          "cols": 2,
+          "rows": 1,
+          "look": "icon",
+          "scene": "Night light"
+        }
+      ]
+    }
+  ]
+}

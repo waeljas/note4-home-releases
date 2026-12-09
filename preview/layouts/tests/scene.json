@@ -1,0 +1,36 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "pages": [
+    {
+      "name": "icon 1x1",
+      "cards": [
+        {
+          "type": "scene",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "icon",
+          "scene": "Relax"
+        }
+      ]
+    },
+    {
+      "name": "icon 2x1",
+      "cards": [
+        {
+          "type": "scene",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "icon",
+          "scene": "Relax"
+        }
+      ]
+    }
+  ]
+}

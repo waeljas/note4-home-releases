@@ -1,0 +1,359 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "pages": [
+    {
+      "name": "poster 1x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "poster"
+        }
+      ]
+    },
+    {
+      "name": "icon 1x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "icon"
+        }
+      ]
+    },
+    {
+      "name": "big 1x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "big"
+        }
+      ]
+    },
+    {
+      "name": "poster 2x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "poster"
+        }
+      ]
+    },
+    {
+      "name": "icon 2x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "icon"
+        }
+      ]
+    },
+    {
+      "name": "big 2x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "big"
+        }
+      ]
+    },
+    {
+      "name": "forecast 2x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "forecast"
+        }
+      ]
+    },
+    {
+      "name": "postcard 2x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "postcard"
+        }
+      ]
+    },
+    {
+      "name": "poster 2x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "poster"
+        }
+      ]
+    },
+    {
+      "name": "icon 2x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "icon"
+        }
+      ]
+    },
+    {
+      "name": "big 2x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "big"
+        }
+      ]
+    },
+    {
+      "name": "forecast 2x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "forecast"
+        }
+      ]
+    },
+    {
+      "name": "postcard 4x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "postcard"
+        }
+      ]
+    },
+    {
+      "name": "poster 4x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "poster"
+        }
+      ]
+    },
+    {
+      "name": "icon 4x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "icon"
+        }
+      ]
+    },
+    {
+      "name": "big 4x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "big"
+        }
+      ]
+    },
+    {
+      "name": "forecast 4x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "forecast"
+        }
+      ]
+    },
+    {
+      "name": "postcard 4x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "postcard"
+        }
+      ]
+    },
+    {
+      "name": "poster 4x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "poster"
+        }
+      ]
+    },
+    {
+      "name": "icon 4x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "icon"
+        }
+      ]
+    },
+    {
+      "name": "big 4x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "big"
+        }
+      ]
+    },
+    {
+      "name": "forecast 4x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "forecast"
+        }
+      ]
+    },
+    {
+      "name": "postcard 4x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "postcard"
+        }
+      ]
+    },
+    {
+      "name": "poster 4x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "poster"
+        }
+      ]
+    },
+    {
+      "name": "icon 4x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "icon"
+        }
+      ]
+    },
+    {
+      "name": "big 4x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "big"
+        }
+      ]
+    },
+    {
+      "name": "forecast 4x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "forecast"
+        }
+      ]
+    }
+  ]
+}

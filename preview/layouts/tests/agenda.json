@@ -1,0 +1,86 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "pages": [
+    {
+      "name": "list 2x1",
+      "cards": [
+        {
+          "type": "agenda",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "list"
+        }
+      ]
+    },
+    {
+      "name": "next 2x1",
+      "cards": [
+        {
+          "type": "agenda",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "next"
+        }
+      ]
+    },
+    {
+      "name": "list 4x1",
+      "cards": [
+        {
+          "type": "agenda",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "list"
+        }
+      ]
+    },
+    {
+      "name": "next 4x1",
+      "cards": [
+        {
+          "type": "agenda",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "next"
+        }
+      ]
+    },
+    {
+      "name": "list 2x2",
+      "cards": [
+        {
+          "type": "agenda",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "list"
+        }
+      ]
+    },
+    {
+      "name": "next 2x2",
+      "cards": [
+        {
+          "type": "agenda",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "next"
+        }
+      ]
+    }
+  ]
+}

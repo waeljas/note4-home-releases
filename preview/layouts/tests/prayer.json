@@ -1,0 +1,138 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "pages": [
+    {
+      "name": "timeline 4x1",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "timeline"
+        }
+      ]
+    },
+    {
+      "name": "next 4x1",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "next"
+        }
+      ]
+    },
+    {
+      "name": "next 2x1",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "next"
+        }
+      ]
+    },
+    {
+      "name": "list 2x2",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "list"
+        }
+      ]
+    },
+    {
+      "name": "next 2x2",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "next"
+        }
+      ]
+    },
+    {
+      "name": "list 2x3",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "list"
+        }
+      ]
+    },
+    {
+      "name": "next 2x3",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "next"
+        }
+      ]
+    },
+    {
+      "name": "timeline 4x2",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "timeline"
+        }
+      ]
+    },
+    {
+      "name": "list 4x2",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "list"
+        }
+      ]
+    },
+    {
+      "name": "next 4x2",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "next"
+        }
+      ]
+    }
+  ]
+}

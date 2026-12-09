@@ -1,0 +1,176 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "pages": [
+    {
+      "name": "digital 1x1",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "digital",
+          "showDate": true
+        }
+      ]
+    },
+    {
+      "name": "analog 1x1",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "analog",
+          "showDate": true
+        }
+      ]
+    },
+    {
+      "name": "digital 2x1",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "digital",
+          "showDate": true
+        }
+      ]
+    },
+    {
+      "name": "analog 2x1",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "analog",
+          "showDate": true
+        }
+      ]
+    },
+    {
+      "name": "digital 4x1",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "digital",
+          "showDate": true
+        }
+      ]
+    },
+    {
+      "name": "analog 4x1",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "analog",
+          "showDate": true
+        }
+      ]
+    },
+    {
+      "name": "digital 2x2",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "digital",
+          "showDate": true
+        }
+      ]
+    },
+    {
+      "name": "analog 2x2",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "analog",
+          "showDate": true
+        }
+      ]
+    },
+    {
+      "name": "stacked 2x2",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "stacked",
+          "showDate": true
+        }
+      ]
+    },
+    {
+      "name": "digital 4x2",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "digital",
+          "showDate": true
+        }
+      ]
+    },
+    {
+      "name": "analog 4x2",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "analog",
+          "showDate": true
+        }
+      ]
+    },
+    {
+      "name": "stacked 4x2",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "stacked",
+          "showDate": true
+        }
+      ]
+    }
+  ]
+}

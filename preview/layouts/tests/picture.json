@@ -1,0 +1,645 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "pages": [
+    {
+      "name": "night 1x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "night"
+        }
+      ]
+    },
+    {
+      "name": "sunny 1x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "sunny"
+        }
+      ]
+    },
+    {
+      "name": "desert 1x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "desert"
+        }
+      ]
+    },
+    {
+      "name": "sandstorm 1x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "sandstorm"
+        }
+      ]
+    },
+    {
+      "name": "rain 1x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "rain"
+        }
+      ]
+    },
+    {
+      "name": "oasis 1x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "oasis"
+        }
+      ]
+    },
+    {
+      "name": "mountains 1x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "mountains"
+        }
+      ]
+    },
+    {
+      "name": "night 2x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "night"
+        }
+      ]
+    },
+    {
+      "name": "sunny 2x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "sunny"
+        }
+      ]
+    },
+    {
+      "name": "desert 2x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "desert"
+        }
+      ]
+    },
+    {
+      "name": "sandstorm 2x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "sandstorm"
+        }
+      ]
+    },
+    {
+      "name": "rain 2x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "rain"
+        }
+      ]
+    },
+    {
+      "name": "oasis 2x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "oasis"
+        }
+      ]
+    },
+    {
+      "name": "mountains 2x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "mountains"
+        }
+      ]
+    },
+    {
+      "name": "night 2x2",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "night"
+        }
+      ]
+    },
+    {
+      "name": "sunny 2x2",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "sunny"
+        }
+      ]
+    },
+    {
+      "name": "desert 2x2",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "desert"
+        }
+      ]
+    },
+    {
+      "name": "sandstorm 2x2",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "sandstorm"
+        }
+      ]
+    },
+    {
+      "name": "rain 2x2",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "rain"
+        }
+      ]
+    },
+    {
+      "name": "oasis 2x2",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "oasis"
+        }
+      ]
+    },
+    {
+      "name": "mountains 2x2",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "mountains"
+        }
+      ]
+    },
+    {
+      "name": "night 4x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "night"
+        }
+      ]
+    },
+    {
+      "name": "sunny 4x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "sunny"
+        }
+      ]
+    },
+    {
+      "name": "desert 4x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "desert"
+        }
+      ]
+    },
+    {
+      "name": "sandstorm 4x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "sandstorm"
+        }
+      ]
+    },
+    {
+      "name": "rain 4x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "rain"
+        }
+      ]
+    },
+    {
+      "name": "oasis 4x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "oasis"
+        }
+      ]
+    },
+    {
+      "name": "mountains 4x1",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "mountains"
+        }
+      ]
+    },
+    {
+      "name": "night 4x2",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "night"
+        }
+      ]
+    },
+    {
+      "name": "sunny 4x2",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "sunny"
+        }
+      ]
+    },
+    {
+      "name": "desert 4x2",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "desert"
+        }
+      ]
+    },
+    {
+      "name": "sandstorm 4x2",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "sandstorm"
+        }
+      ]
+    },
+    {
+      "name": "rain 4x2",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "rain"
+        }
+      ]
+    },
+    {
+      "name": "oasis 4x2",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "oasis"
+        }
+      ]
+    },
+    {
+      "name": "mountains 4x2",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "mountains"
+        }
+      ]
+    },
+    {
+      "name": "night 2x3",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "night"
+        }
+      ]
+    },
+    {
+      "name": "sunny 2x3",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "sunny"
+        }
+      ]
+    },
+    {
+      "name": "desert 2x3",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "desert"
+        }
+      ]
+    },
+    {
+      "name": "sandstorm 2x3",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "sandstorm"
+        }
+      ]
+    },
+    {
+      "name": "rain 2x3",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "rain"
+        }
+      ]
+    },
+    {
+      "name": "oasis 2x3",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "oasis"
+        }
+      ]
+    },
+    {
+      "name": "mountains 2x3",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "mountains"
+        }
+      ]
+    },
+    {
+      "name": "night 4x3",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "night"
+        }
+      ]
+    },
+    {
+      "name": "sunny 4x3",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "sunny"
+        }
+      ]
+    },
+    {
+      "name": "desert 4x3",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "desert"
+        }
+      ]
+    },
+    {
+      "name": "sandstorm 4x3",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "sandstorm"
+        }
+      ]
+    },
+    {
+      "name": "rain 4x3",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "rain"
+        }
+      ]
+    },
+    {
+      "name": "oasis 4x3",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "oasis"
+        }
+      ]
+    },
+    {
+      "name": "mountains 4x3",
+      "cards": [
+        {
+          "type": "picture",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "mountains"
+        }
+      ]
+    }
+  ]
+}

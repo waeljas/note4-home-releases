@@ -1,0 +1,73 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "pages": [
+    {
+      "name": "count 1x1",
+      "cards": [
+        {
+          "type": "all_lights",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "count"
+        }
+      ]
+    },
+    {
+      "name": "count 2x1",
+      "cards": [
+        {
+          "type": "all_lights",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "count"
+        }
+      ]
+    },
+    {
+      "name": "rooms 2x1",
+      "cards": [
+        {
+          "type": "all_lights",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "rooms"
+        }
+      ]
+    },
+    {
+      "name": "count 2x2",
+      "cards": [
+        {
+          "type": "all_lights",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "count"
+        }
+      ]
+    },
+    {
+      "name": "rooms 2x2",
+      "cards": [
+        {
+          "type": "all_lights",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "rooms"
+        }
+      ]
+    }
+  ]
+}

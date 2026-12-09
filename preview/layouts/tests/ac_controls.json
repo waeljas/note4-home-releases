@@ -1,0 +1,112 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "pages": [
+    {
+      "name": "dial 2x2",
+      "cards": [
+        {
+          "type": "ac_controls",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "dial"
+        }
+      ]
+    },
+    {
+      "name": "slider 2x2",
+      "cards": [
+        {
+          "type": "ac_controls",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "slider"
+        }
+      ]
+    },
+    {
+      "name": "dial 2x3",
+      "cards": [
+        {
+          "type": "ac_controls",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "dial"
+        }
+      ]
+    },
+    {
+      "name": "slider 2x3",
+      "cards": [
+        {
+          "type": "ac_controls",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "slider"
+        }
+      ]
+    },
+    {
+      "name": "dial 4x2",
+      "cards": [
+        {
+          "type": "ac_controls",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "dial"
+        }
+      ]
+    },
+    {
+      "name": "slider 4x2",
+      "cards": [
+        {
+          "type": "ac_controls",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "slider"
+        }
+      ]
+    },
+    {
+      "name": "dial 4x3",
+      "cards": [
+        {
+          "type": "ac_controls",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "dial"
+        }
+      ]
+    },
+    {
+      "name": "slider 4x3",
+      "cards": [
+        {
+          "type": "ac_controls",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "slider"
+        }
+      ]
+    }
+  ]
+}
