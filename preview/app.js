@@ -87,14 +87,85 @@
     setCelebrations();
     const cel = M._sim_celebration();
     $('celInfo').textContent = cel ? `اليوم: ${CEL[cel].split(" · ")[0]} · Today: ${CEL[cel].split(' · ')[1]}` : 'لا مناسبة اليوم · Nothing to celebrate today';
-    const p = $('sleepShow').checked && cel ? M._sim_draw_celebration() : M._sim_draw(), px = M.HEAPU8.subarray(p, p + W * H), d = img.data;
+    const p = M._sim_draw(), px = M.HEAPU8.subarray(p, p + W * H), d = img.data;
     for (let i = 0; i < W * H; i++) { const c = LUT[px[i]]; d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = 255; }
-    g.putImageData(img, 0, 0);
+    showRefresh(M.UTF8ToString(M._sim_refresh()));
+    syncLanguage();
     const n = M._sim_page_count();
     $('pageInfo').textContent = n ? `الصفحة ${M._sim_page() + 1} من ${n} · Page ${M._sim_page() + 1} of ${n}` : '';
     if (typeof showCompare === 'function' && cmpRows) showCompare();
   }
-  const press = b => { M._sim_press(b); draw(); };
+  const press = b => { M._sim_press(b); draw(); send(); };
+
+  // How the e-paper redraws: a full refresh flashes black and white (about a
+  // second on the panel); a partial one changes only the outlined area.
+  let flashT = null;
+  function showRefresh(r) {
+    const [kind, ...rest] = r.split(' ');
+    if (kind === 'none') return;
+    const show = $('showRef').checked;
+    if (kind === 'full') {
+      const why = rest.join(' ');
+      $('refInfo').textContent = `تحديث كامل للشاشة · Full refresh (${why})`;
+      if (show) {
+        clearTimeout(flashT);
+        g.fillStyle = `rgb(${INK})`; g.fillRect(0, 0, W, H);
+        flashT = setTimeout(() => { g.fillStyle = `rgb(${PAPER})`; g.fillRect(0, 0, W, H); flashT = setTimeout(() => g.putImageData(img, 0, 0), 120); }, 120);
+        return;
+      }
+    } else {
+      const [x, y, w, h] = rest.map(Number);
+      $('refInfo').textContent = `تحديث جزئي · Partial refresh: ${w} × ${h} px`;
+      clearTimeout(flashT);
+      g.putImageData(img, 0, 0);
+      if (show) {
+        g.save(); g.strokeStyle = '#d33'; g.setLineDash([4, 3]); g.lineWidth = 1.5; g.strokeRect(x + .5, y + .5, w - 1, h - 1); g.restore();
+        flashT = setTimeout(() => g.putImageData(img, 0, 0), 600);
+      }
+      return;
+    }
+    g.putImageData(img, 0, 0);
+  }
+
+  // The language can change from Settings on the panel: keep the page's buttons in step.
+  function syncLanguage() {
+    const a = M._sim_arabic() === 1;
+    if (a !== ar()) { $('lAr').setAttribute('aria-pressed', a); $('lEn').setAttribute('aria-pressed', !a); }
+  }
+
+  // What the panel sends after a press: the bridge answers lights in about a
+  // third of a second, Sensibo in about 1.5 s. Updates run as the panel will.
+  const KIND = ['', 'light', 'all lights', 'scene', 'AC', 'setting saved', 'rejoin Wi-Fi', 'check for updates', 'install update'];
+  function logSent(t) {
+    const li = document.createElement('li');
+    li.textContent = t;
+    $('sent').prepend(li);
+    while ($('sent').children.length > 4) $('sent').lastChild.remove();
+  }
+  function send() {
+    for (let a; (a = M.UTF8ToString(M._sim_next_action())); ) {
+      const [k, room, ...sc] = a.split(' '), kind = +k, scene = sc.join(' ');
+      logSent(`→ ${KIND[kind]}${kind === 1 ? ' ' + (+room + 1) : ''}${scene ? ' ' + scene : ''}`);
+      const done = () => { const [p] = str(scene); M._sim_done(kind, +room, p); M._free(p); draw(); };
+      if (kind >= 1 && kind <= 3) setTimeout(done, 350);
+      else if (kind === 4) setTimeout(done, 1500);
+      else if (kind === 7) setTimeout(() => { $('updAvail').checked = true; $('updAvail').onchange(); logSent('← 0.2.0 is available'); }, 1300);
+      else if (kind === 8) installUpdate();
+    }
+  }
+  async function installUpdate() {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const step = (pct, txt) => { const [v] = str('0.2.0'), [t] = str(txt); M._sim_show_update(v, pct, t); M._free(v); M._free(t); draw(); };
+    step(0, 'Downloading from GitHub…');
+    for (const p of [20, 45, 70, 90]) { await wait(900); step(p, 'Downloading from GitHub…'); }
+    await wait(700); step(100, 'Checking SHA-256…');
+    await wait(900); step(100, 'Restarting into the new version…');
+    await wait(1200);
+    const [e] = str(''), [v] = str('0.2.0');
+    M._sim_set_version(v); M._sim_set_update(e); M._sim_show_update(e, 0, e); M._free(e); M._free(v);
+    $('updAvail').checked = false;
+    draw();
+  }
 
   // Comparison with the Studio: images made by tools/compare-studio.cjs on GitHub
   let cmpRows = null;
@@ -116,7 +187,6 @@
       $('date').value = '2026-12-09'; $('time').value = '16:47'; $('wx').value = '0'; M._sim_set_weather(0);
       $('months').value = '0'; M._sim_set_months(0);
       $('citySearch').value = ''; listCities(); $('city').value = '-1'; setCity();
-      $('sleepShow').checked = false;
     }
     draw();
   };
@@ -125,7 +195,7 @@
   // A press, or a hold of half a second or more (as on the panel): mouse,
   // touch, or a key held down.
   const HOLD_MS = 550;
-  const hold = b => { M._sim_hold(b); draw(); };
+  const hold = b => { M._sim_hold(b); draw(); send(); };
   function holdable(b) {
     let tm = null, fired = false;
     return {
@@ -166,7 +236,9 @@
   $('now').onclick = () => { now(); draw(); };
   $('wx').onchange = () => { M._sim_set_weather(+$('wx').value); draw(); };
   $('lay').onchange = () => loadUrl($('lay').value);
-  for (const id of ['bName', 'bDate', 'bCal', 'cHny', 'cNy', 'cFitr', 'cAdha', 'sleepShow']) $(id).oninput = $(id).onchange = draw;
+  for (const id of ['bName', 'bDate', 'bCal', 'cHny', 'cNy', 'cFitr', 'cAdha']) $(id).oninput = $(id).onchange = draw;
+  // Show the sleep screen (as holding Down does): on a day to celebrate it is the celebration.
+  const showSleep = () => { draw(); if (M._sim_screen() !== 4) M._sim_hold(1); draw(); };
   // The next day of an occasion, from the date shown: turns it on and shows its screen.
   for (const b of document.querySelectorAll('.goDay')) b.onclick = () => {
     const k = +b.dataset.k, [y, m, d] = $('date').value.split('-').map(Number);
@@ -176,10 +248,12 @@
       const hit = k === 3 ? D.getUTCMonth() === 0 && D.getUTCDate() === 1 : k === 2 ? hm === 1 && hd === 1 : k === 4 ? hm === 10 && hd === 1 : hm === 12 && hd === 10;
       if (hit) { $('date').value = D.toISOString().slice(0, 10); break; }
     }
-    $('sleepShow').checked = true;
-    draw();
+    showSleep();
   };
-  $('bToday').onclick = () => { $('bDate').value = $('date').value; $('bCal').value = '0'; $('sleepShow').checked = true; draw(); };
+  // The birthday is today: show the sleep screen.
+  $('bToday').onclick = () => { $('bDate').value = $('date').value; $('bCal').value = '0'; showSleep(); };
+  $('radio').onchange = () => { M._sim_set_radio(+$('radio').value); draw(); };
+  $('updAvail').onchange = () => { const [p] = str($('updAvail').checked ? '0.2.0' : ''); M._sim_set_update(p); M._free(p); draw(); };
   $('months').onchange = () => { M._sim_set_months(+$('months').value); draw(); };
   $('citySearch').oninput = () => { listCities(); if ($('city').value !== '') { setCity(); draw(); } };
   $('city').onchange = () => { setCity(); now(); draw(); };
