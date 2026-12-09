@@ -39,7 +39,7 @@ export const T2 = {
   cn_wait: ['جارٍ الاتصال باللوحة…', 'Connecting to the panel…'],
   cn_none: ['لم يُختر أي جهاز. اضغط «اختيار الجهاز» واختر المنفذ.', 'No device was chosen. Press Choose device and pick the port.'],
   foundm: ['المعرّف', 'ID'],
-  e_sync: ['لم تستجب اللوحة. افصلها، واضغط الزر الأمامي مطولاً، ثم وصّلها وأنت ضاغط، وحاول مرة أخرى.', 'The panel didn’t answer. Unplug it, hold the front button, plug it back in while holding, and try again.'],
+  e_sync: ['لم تستجب اللوحة. افصلها، واضغط زر الاختيار مطولاً، ثم وصّلها وأنت ضاغط، وحاول مرة أخرى.', 'The panel didn’t answer. Unplug it, hold the front button, plug it back in while holding, and try again.'],
   e_chip: ['هذا الجهاز ليس لوحة NOTE4، فلم يُكتب عليه شيء.', 'This device isn’t a NOTE4, so nothing was written to it.'],
   e_busy: ['المنفذ مشغول. أغلق أي برنامج أو نافذة أخرى تستخدمه، ثم حاول مرة أخرى.', 'The port is busy. Close any other program or tab using it, then try again.'],
   e_gen: ['حدث خطأ. انسخ السجل في الأسفل لطلب المساعدة.', 'Something went wrong. Copy the log below to get help.'],

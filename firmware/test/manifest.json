@@ -1,16 +1,16 @@
 {
   "name": "NOTE4 Home",
   "channel": "test",
-  "version": "0.1.0-test.70",
-  "built": "2026-12-09T23:12:32Z",
-  "commit": "9d19f32",
+  "version": "0.1.0-test.77",
+  "built": "2026-12-09T23:47:32Z",
+  "commit": "c1b1362",
   "chip": "esp32s3",
   "parts": [
     {
       "file": "bootloader.bin",
       "offset": 0,
       "size": 21984,
-      "md5": "c4aeccb0882932b2abd0722930905f80"
+      "md5": "af61e9d0eaca2fa55b7dbf33c4fbef59"
     },
     {
       "file": "partition-table.bin",
@@ -27,8 +27,8 @@
     {
       "file": "note4_home.bin",
       "offset": 131072,
-      "size": 917280,
-      "md5": "f478d51982355b00ae82947dd018c306"
+      "size": 925408,
+      "md5": "5e07db79d4df91eacf3063c624ed9b98"
     }
   ]
 }
