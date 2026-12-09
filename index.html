@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOTE4 Home: التثبيت</title>
+<meta name="description" content="تثبيت NOTE4 Home على لوحة NOTE4 من Chrome أو Edge. Install NOTE4 Home on a NOTE4 panel from Chrome or Edge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='20' rx='3' fill='%231A1B1D'/%3E%3Crect x='6' y='9' width='20' height='14' fill='%23DEDDD4'/%3E%3C/svg%3E">
+</head>
+<body>
+<p class="note" id="note" hidden></p>
+<header class="bar">
+<span class="brand">NOTE4 Home</span>
+<span class="url" aria-hidden="true"></span>
+<div class="modes" id="modes" role="group" aria-label="Mode"></div>
+<button class="tbtn" id="lang" type="button">English</button>
+</header>
+<div class="wrap">
+<div class="mprog" id="mprog"></div>
+<nav class="rail" id="rail" aria-label="Steps"></nav>
+<main class="main" id="main" aria-live="polite"></main>
+<aside class="side"><div class="devw"><div class="dev"><div id="dev"></div><button class="fbtn" id="bF" type="button" aria-label="Front button"></button></div><button class="sbtn up" id="bU" type="button" aria-label="Up button"></button><button class="sbtn dn" id="bD" type="button" aria-label="Down and power button"></button></div><p class="cap" id="cap"></p><p class="usb" id="usb"><i></i><span></span></p></aside>
+</div>
+<input type="file" id="fwfile" accept=".zip,.bin">
+<input type="file" id="rsfile" accept=".bin">
+<noscript><p style="padding:20px">هذه الصفحة تحتاج JavaScript. This page needs JavaScript.</p></noscript>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
