@@ -42,7 +42,7 @@ kbd{border:1px solid #aaa;border-bottom-width:2px;border-radius:4px;padding:0 4p
     <canvas id="scr" width="400" height="300" aria-label="Panel screen · شاشة اللوحة"></canvas>
     <div class="btns">
       <button id="bUp">▲ أعلى · Up</button>
-      <button id="bFront">● أمامي · Front</button>
+      <button id="bFront">● اختيار · Front</button>
       <button id="bDown">▼ أسفل · Down</button>
     </div>
     <p class="hint" id="refInfo" aria-live="polite"></p>
@@ -105,6 +105,24 @@ kbd{border:1px solid #aaa;border-bottom-width:2px;border-radius:4px;padding:0 4p
         </select></label>
         <label style="flex-direction:row;gap:4px;align-self:flex-end"><input type="checkbox" id="updAvail">يوجد تحديث 0.2.0 · Update 0.2.0 ready</label>
       </div>
+      <div class="row" style="margin-top:8px">
+        <label>شاشات الإعداد · Setup screens<select id="setup">
+          <option value="0">— (لوحة التحكم · dashboard)</option>
+          <option value="1">ترحيب: أكمل على الكمبيوتر · Welcome: continue on the computer</option>
+          <option value="2">ترحيب: هدية، أكمل من الهاتف · Welcome: gift, finish on the phone</option>
+          <option value="3">رمز الشبكة · Network QR code</option>
+          <option value="4">تم اتصال الجوال · Phone connected</option>
+          <option value="5">متصلة بالشبكة · Online</option>
+          <option value="6">Philips Hue</option>
+          <option value="7">Sensibo</option>
+          <option value="8">اختر اللغة · Choose a language</option>
+          <option value="9">رمز تطبيق الجوال · Phone app code</option>
+        </select></label>
+        <label style="flex-direction:row;gap:4px;align-self:flex-end"><input type="checkbox" id="suPro">Bridge Pro</label>
+        <label style="flex-direction:row;gap:4px;align-self:flex-end"><input type="checkbox" id="suCount">30 s</label>
+        <label style="flex-direction:row;gap:4px;align-self:flex-end"><input type="checkbox" id="suLinked">Hue ✓</label>
+        <label style="flex-direction:row;gap:4px;align-self:flex-end"><input type="checkbox" id="suAc">AC ✓</label>
+      </div>
       <label style="flex-direction:row;gap:4px;margin-top:8px"><input type="checkbox" id="showRef" checked>أظهر كل تحديث للشاشة (كامل أو جزئي) · Show each screen refresh (full or partial)</label>
       <p class="hint">تظهر شاشة السكون بعد 30 ثانية بلا ضغط (يتغيّر من الإعدادات: اضغط مطولًا على أعلى). · The sleep screen comes after 30 s with no press (change it in Settings: hold Up).</p>
     </div>
@@ -146,7 +164,7 @@ kbd{border:1px solid #aaa;border-bottom-width:2px;border-radius:4px;padding:0 4p
     </div>
     <div class="box">
       <h2>الأزرار · Buttons</h2>
-      <p class="hint">أعلى وأسفل: البطاقة السابقة أو التالية، وبعد آخر بطاقة الصفحة التالية. الأمامي: تشغيل أو إطفاء. اضغط مطوّلًا (نصف ثانية) على الأمامي فوق بطاقة إضاءة لاختيار السطوع، أو فوق المكيف لاختيار الحرارة؛ ثم أعلى وأسفل للتغيير، والأمامي للتأكيد، والضغط المطوّل للإلغاء، ويُغلق وحده بعد 10 ثوانٍ. اضغط مطولًا على أعلى للإعدادات (ومرة أخرى للرجوع)، وعلى أسفل لشاشة السكون؛ ثم أي زر يوقظ اللوحة. لوحة المفاتيح: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> (أبقِ المفتاح مضغوطًا للضغط المطوّل)</p>
+      <p class="hint">أعلى وأسفل: البطاقة السابقة أو التالية، وبعد آخر بطاقة الصفحة التالية. زر الاختيار: تشغيل أو إطفاء. اضغط مطوّلًا (نصف ثانية) على زر الاختيار فوق بطاقة إضاءة لاختيار السطوع، أو فوق المكيف لاختيار الحرارة؛ ثم أعلى وأسفل للتغيير، وزر الاختيار للتأكيد، والضغط المطوّل للإلغاء، ويُغلق وحده بعد 10 ثوانٍ. اضغط مطولًا على أعلى للإعدادات (ومرة أخرى للرجوع)، وعلى أسفل لشاشة السكون؛ ثم أي زر يوقظ اللوحة. لوحة المفاتيح: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> (أبقِ المفتاح مضغوطًا للضغط المطوّل)</p>
       <p class="hint" dir="ltr">Up and Down: previous or next card; past the last card, the next page. Front: switch on or off. Hold Front (half a second) on a light for the brightness picker, or on the AC for the temperature picker; then Up and Down change it, Front sends it, a hold cancels, and it closes by itself after 10 s. Hold Up: Settings (hold again to go back). Hold Down: the sleep screen; then any button wakes the panel. Keyboard: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> (keep the key down to hold)</p>
     </div>
   </div>

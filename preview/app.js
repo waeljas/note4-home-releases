@@ -87,6 +87,7 @@
     setCelebrations();
     const cel = M._sim_celebration();
     $('celInfo').textContent = cel ? `اليوم: ${CEL[cel].split(" · ")[0]} · Today: ${CEL[cel].split(' · ')[1]}` : 'لا مناسبة اليوم · Nothing to celebrate today';
+    $('setup').value = String(M._sim_setup_step());
     const p = M._sim_draw(), px = M.HEAPU8.subarray(p, p + W * H), d = img.data;
     for (let i = 0; i < W * H; i++) { const c = LUT[px[i]]; d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = 255; }
     showRefresh(M.UTF8ToString(M._sim_refresh()));
@@ -135,7 +136,7 @@
 
   // What the panel sends after a press: the bridge answers lights in about a
   // third of a second, Sensibo in about 1.5 s. Updates run as the panel will.
-  const KIND = ['', 'light', 'all lights', 'scene', 'AC', 'setting saved', 'rejoin Wi-Fi', 'check for updates', 'install update'];
+  const KIND = ['', 'light', 'all lights', 'scene', 'AC', 'setting saved', 'rejoin Wi-Fi', 'check for updates', 'install update', 'setup network on', 'setup network off', 'set up again'];
   function logSent(t) {
     const li = document.createElement('li');
     li.textContent = t;
@@ -252,6 +253,10 @@
   };
   // The birthday is today: show the sleep screen.
   $('bToday').onclick = () => { $('bDate').value = $('date').value; $('bCal').value = '0'; showSleep(); };
+  // Setup screens: the step and the Hue and AC details the phone would send.
+  const setupInfo = () => { M._sim_setup_info(+$('suPro').checked, +$('suLinked').checked, $('suCount').checked ? 30 : 0, +$('suAc').checked); draw(); };
+  for (const id of ['suPro', 'suCount', 'suLinked', 'suAc']) $(id).onchange = setupInfo;
+  $('setup').onchange = () => { M._sim_setup(+$('setup').value); send(); draw(); };
   $('radio').onchange = () => { M._sim_set_radio(+$('radio').value); draw(); };
   $('updAvail').onchange = () => { const [p] = str($('updAvail').checked ? '0.2.0' : ''); M._sim_set_update(p); M._free(p); draw(); };
   $('months').onchange = () => { M._sim_set_months(+$('months').value); draw(); };
