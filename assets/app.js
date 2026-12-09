@@ -10,6 +10,7 @@ import { connectReal, webSerialAvailable } from './device-real.js';
 import { connectPractice } from './device-practice.js';
 import { loadPublished, fromFile, practiceFirmware, BadFirmware } from './firmware.js';
 import { panelView } from './panel.js';
+import { CITIES } from './cities.js';
 
 const SIZE = 16 * 1024 * 1024;
 const TEXT = { ...T, ...T2 };
@@ -21,7 +22,7 @@ if (L !== 'ar' && L !== 'en') L = 'ar';
 const t = (k, v = {}) => ((TEXT[k] || [k, k])[L === 'ar' ? 0 : 1]).replace(/\{(\w+)\}/g, (_, n) => esc(v[n] ?? ''));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-const STEPS = ['connect', 'backup', 'install', 'wifi', 'hue', 'sens', 'lang', 'phone'];
+const STEPS = ['connect', 'backup', 'install', 'wifi', 'place', 'hue', 'sens', 'lang', 'days', 'phone'];
 const RSTEPS = ['connect', 'backup', 'restore'];
 
 const fresh = () => ({
@@ -30,10 +31,11 @@ const fresh = () => ({
   inst: { st: 'idle', pct: 0, kind: '', err: '' },
   rs: { st: 'idle', pct: 0, data: null, name: '', kind: '', known: null, sure: false, err: '' },
   ho: 'welcome', net: 0, pw: '', wf: 0, hue: 0, cd: 30, sk: '', se: 0, pl: 'ar',
+  city: 0, cq: '', mn: 'auto', bds: [{ name: '', date: '', cal: 'g' }], hol: { hny: true, ny: true, fitr: true, adha: true },
 });
 const S = {
   mode: 'install', step: 'start', practice: false, dev: null, conn: 'idle', connErr: '', dlg: false,
-  fw: { st: 'idle', src: null, err: '' }, devopen: false, logOpen: false, copied: false,
+  fw: { st: 'idle', src: null, err: '' }, devopen: false, logOpen: false, copied: false, cityList: CITIES,
   ...fresh(),
 };
 
@@ -205,7 +207,7 @@ function setupView(s) {
   if (s === 'wifi') {
     const nets = [['Home-WiFi', 'strong', 1], ['Home-WiFi-Guest', 'fair', 1], ['Home-WiFi-5G', 'g5', 0]];
     let h = `<h1>${t('wf_h')}</h1><p class="lede">${t('wf_p')}</p><div class="nets">` + nets.map((n, i) => `<button class="net" data-a="net" data-i="${i}" aria-pressed="${S.net === i}" ${n[2] ? '' : 'disabled'}>${ic.wifi.replace('<svg', '<svg width="22" height="22"')}<span class="nm">${n[0]}</span><small>${t(n[1])}</small></button>`).join('') + '</div>';
-    if (S.wf === 2) return h + ok(t('wf_ok')) + acts(btn('go-hue', t('next')));
+    if (S.wf === 2) return h + ok(t('wf_ok')) + acts(btn('go-place', t('next')));
     h += `<label class="fl" for="pw">${t('pw')}</label><input class="in" id="pw" type="password" data-a="pw" value="${esc(S.pw)}" autocomplete="off"><p class="hint">${t('pwh')}</p>`;
     return h + acts(btn('join', S.wf === 1 ? t('joining') : t('join'), 'pri', S.pw.length >= 8 && S.wf !== 1 ? '' : 'disabled'));
   }
@@ -220,7 +222,30 @@ function setupView(s) {
     if (S.se === 2) return h + ok(t('se_ok')) + acts(btn('go-lang', t('next')));
     return h + acts(btn('se', S.se === 1 ? t('joining') : t('se_go'), 'pri', S.sk.length >= 6 && S.se !== 1 ? '' : 'disabled'), btn('go-lang', t('skip'), 'lnk'));
   }
-  if (s === 'lang') return `<h1>${t('la_h')}</h1><p class="lede">${t('la_p')}</p><div class="opts"><button class="opt" data-a="pl" data-v="ar" aria-pressed="${S.pl === 'ar'}"><b>${t('la_ar')}</b><small>${t('la_ars')}</small></button><button class="opt" data-a="pl" data-v="en" aria-pressed="${S.pl === 'en'}"><b>${t('la_en')}</b><small>${t('la_ens')}</small></button></div>` + acts(btn('go-phone', t('next')));
+  if (s === 'lang') return `<h1>${t('la_h')}</h1><p class="lede">${t('la_p')}</p><div class="opts"><button class="opt" data-a="pl" data-v="ar" aria-pressed="${S.pl === 'ar'}"><b>${t('la_ar')}</b><small>${t('la_ars')}</small></button><button class="opt" data-a="pl" data-v="en" aria-pressed="${S.pl === 'en'}"><b>${t('la_en')}</b><small>${t('la_ens')}</small></button></div>` + `<h2 class="sub">${t('mn_h')}</h2><div class="opts">` + [['auto', 'mn_auto'], ['hijri', 'mn_hj'], ['greg', 'mn_gr'], ['both', 'mn_both']].map(([v, k]) => `<button class="opt" data-a="mn" data-v="${v}" aria-pressed="${S.mn === v}"><b>${t(k)}</b><small>${t(k + 's')}</small></button>`).join('') + '</div>' + acts(btn('go-days', t('next')));
+  if (s === 'place') {
+    const q = fold(S.cq.trim()), hits = q ? CITIES.map((c, i) => [c, i]).filter(([c]) => fold(c[0]).includes(q) || fold(c[1]).includes(q))
+      .sort((a, b) => (fold(a[0][L === 'ar' ? 1 : 0]).startsWith(q) ? 0 : 1) - (fold(b[0][L === 'ar' ? 1 : 0]).startsWith(q) ? 0 : 1)).slice(0, 8) : [];
+    const c = CITIES[S.city];
+    let h = `<h1>${t('pl_h')}</h1><p class="lede">${t('pl_p')}</p><label class="fl" for="cq">${t('pl_s')}</label><input class="in" id="cq" type="search" data-a="cq" value="${esc(S.cq)}" autocomplete="off">`;
+    if (q) h += hits.length ? '<div class="nets">' + hits.map(([x, i]) => `<button class="net" data-a="city" data-i="${i}" aria-pressed="${S.city === i}"><span class="nm">${esc(L === 'ar' ? x[1] : x[0])}</span><small>${esc(L === 'ar' ? x[0] : x[1])}</small></button>`).join('') + '</div>' : `<p class="hint">${t('pl_none')}</p>`;
+    h += ok(t('pl_ok', { c: L === 'ar' ? c[1] : c[0], z: c[2] })) + `<p class="hint">${t('pl_def')}</p>`;
+    return h + acts(btn('go-hue', t('next')));
+  }
+  if (s === 'days') {
+    let h = `<h1>${t('dy_h')}</h1><p class="lede">${t('dy_p')}</p><h2 class="sub">${t('dy_bd')}</h2>`;
+    S.bds.forEach((b, i) => {
+      h += `<div class="bd"><label class="fl" for="bn${i}">${t('dy_name')}</label><input class="in" id="bn${i}" data-a="bdname" data-i="${i}" value="${esc(b.name)}" maxlength="30" autocomplete="off">`
+        + `<label class="fl" for="bt${i}">${t('dy_date')}</label><input class="in" id="bt${i}" type="date" data-a="bddate" data-i="${i}" value="${esc(b.date)}">`
+        + `<label class="fl" for="bc${i}">${t('dy_cal')}</label><select class="in" id="bc${i}" data-a="bdcal" data-i="${i}"><option value="g"${b.cal === 'g' ? ' selected' : ''}>${t('dy_gr')}</option><option value="h"${b.cal === 'h' ? ' selected' : ''}>${t('dy_hj')}</option></select>`
+        + (S.bds.length > 1 ? acts(btn('bdrm', t('dy_rm'), 'lnk').replace('data-a="bdrm"', `data-a="bdrm" data-i="${i}"`)) : '') + '</div>';
+    });
+    h += S.bds.length < 5 ? acts(btn('bdadd', t('dy_add'), 'sec')) : `<p class="hint">${t('dy_max')}</p>`;
+    h += `<h2 class="sub">${t('dy_hol')}</h2>` + [['hny', 'dy_hny'], ['ny', 'dy_ny'], ['fitr', 'dy_fitr'], ['adha', 'dy_adha']]
+      .map(([k, l]) => `<label class="chk"><input type="checkbox" data-a="hol" data-k="${k}"${S.hol[k] ? ' checked' : ''}> ${t(l)}</label>`).join('');
+    h += `<p class="hint">${t('dy_moon')}</p>`;
+    return h + acts(btn('go-phone', t('next')), btn('go-phone', t('skip'), 'lnk'));
+  }
   if (s === 'phone') return `<h1>${t('ph_h')}</h1><p class="lede">${t('ph_p')}</p>` + acts(btn('go-done', t('ph_done')), btn('go-done', t('skip'), 'lnk'));
   if (s === 'done') return `<h1>${t('dn_h')}</h1><p class="lede">${t('dn_p')}</p><ul class="keys"><li><span class="kbd">${t('k1')}</span><span>${t('k1d')}</span></li><li><span class="kbd">${t('k2')}</span><span>${t('k2d')}</span></li><li><span class="kbd">${t('k3')}</span><span>${t('k3d')}</span></li><li><span class="kbd">${t('k4')}</span><span>${t('k4d')}</span></li></ul>` + acts(btn('reset', t('dn_new'), 'sec'));
   return '';
@@ -524,13 +549,18 @@ function switchMode(m) {
   window.scrollTo({ top: 0 });
 }
 
+// City search, as the panel does it: case and Arabic letter forms (أ إ آ ة ى) and vowel marks ignored.
+function fold(x) {
+  return x.toLowerCase().replace(/[\u064B-\u0652\u0640\u0670]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+}
+
 /* ---------- events ---------- */
 let timer = null;
 const stopT = () => { if (timer) { clearInterval(timer); timer = null; } };
 function go(step) {
   stopT();
   const p = { step };
-  if (['hue', 'lang', 'phone', 'done', 'handoff', 'install'].includes(step)) p.flash = 1;
+  if (['place', 'hue', 'lang', 'days', 'phone', 'done', 'handoff', 'install'].includes(step)) p.flash = 1;
   if (step === 'handoff') p.ho = 'welcome';
   if (step === 'wifi' && !S.practice) p.step = 'later';
   set(p);
@@ -567,6 +597,10 @@ document.addEventListener('click', (e) => {
     case 'hueok': stopT(); set({ hue: 3 }); break;
     case 'se': set({ se: 1 }); setTimeout(() => set({ se: 2 }), 1200 / SPEED); break;
     case 'pl': set({ pl: el.dataset.v }); break;
+    case 'mn': set({ mn: el.dataset.v }); break;
+    case 'city': set({ city: +el.dataset.i }); break;
+    case 'bdadd': if (S.bds.length < 5) set({ bds: [...S.bds, { name: '', date: '', cal: 'g' }] }); break;
+    case 'bdrm': set({ bds: S.bds.filter((_, i) => i !== +el.dataset.i) }); break;
     default: break;
   }
 });
@@ -578,11 +612,21 @@ document.addEventListener('change', (e) => {
     if (rec) setRec(S.dev.info.mac, { ...rec, second: S.second });
     render();
   } else if (a === 'rssure') set({ rs: { ...S.rs, sure: e.target.checked } });
+  else if (a === 'hol') set({ hol: { ...S.hol, [e.target.dataset.k]: e.target.checked } });
+  else if (a === 'bdcal' || a === 'bddate') { const i = +e.target.dataset.i; S.bds[i] = { ...S.bds[i], [a === 'bdcal' ? 'cal' : 'date']: e.target.value }; render(); }
 });
 document.addEventListener('input', (e) => {
   const a = e.target.dataset && e.target.dataset.a;
   if (a === 'pw') set({ pw: e.target.value });
   else if (a === 'sk') set({ sk: e.target.value });
+  else if (a === 'cq' || a === 'bdname') {
+    // Typing must not lose the caret when the page redraws.
+    const id = e.target.id, pos = e.target.selectionStart;
+    if (a === 'cq') S.cq = e.target.value; else S.bds[+e.target.dataset.i] = { ...S.bds[+e.target.dataset.i], name: e.target.value };
+    render();
+    const el = document.getElementById(id);
+    if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (err) { /* type=search */ } }
+  }
 });
 document.addEventListener('toggle', (e) => {
   const a = e.target.dataset && e.target.dataset.a;

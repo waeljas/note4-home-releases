@@ -166,3 +166,6 @@ input[type=file]{display:none}
 .spin{display:inline-block;width:16px;height:16px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+/* Location, month names and celebrations steps */
+h2.sub{font-size:17px;margin:22px 0 4px}
+.bd{border:1.5px solid var(--line);border-radius:12px;padding:4px 14px 12px;margin-top:10px}

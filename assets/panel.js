@@ -20,8 +20,9 @@ const wifiIcon = (cx, cy) => `<g fill="none" stroke="${INK}" stroke-width="5" st
 function confetti(g) {
   const P0 = [[22, 44, 'r', 20], [52, 22, 'c', 0], [86, 48, 's', -25], [128, 18, 'r', 40], [300, 22, 'r', -30], [338, 46, 'c', 0], [372, 24, 's', 20], [24, 120, 'c', 0], [376, 112, 'r', 15], [16, 200, 's', 30], [384, 196, 'c', 0], [30, 276, 'r', -20], [370, 280, 'r', 35], [60, 244, 'c', 0], [342, 246, 's', -15]];
   const P = g ? P0.filter(([x, y]) => !(x > 300 && y > 230)) : P0;
-  let s = `<g fill="none" stroke="${INK}" stroke-width="1.6"><path d="M0 6 Q100 34 200 8 T400 6"/></g>`;
-  for (let i = 0; i < 9; i++) { const x = 12 + i * 46, y = 6 + Math.round(14 * Math.sin((i + 0.5) / 9 * Math.PI * 2) * -0.5 + 12 * Math.abs(Math.sin((i + 0.5) / 9 * Math.PI))); s += `<path d="M${x} ${y}l18 0l-9 16z" fill="${i % 2 ? INK : 'url(#gd)'}" stroke="${INK}" stroke-width="1"/>`; }
+  let s = `<g fill="none" stroke="${INK}" stroke-width="1.6"><path d="M0 4Q100 30 200 6Q300 30 400 4"/></g>`;
+  const by = (x) => { const a = x <= 200, t = a ? x / 200 : (x - 200) / 200, y0 = a ? 4 : 6, y1 = a ? 6 : 4; return (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * 30 + t * t * y1; };
+  for (let i = 0; i < 9; i++) { const x = 12 + i * 46, f = (v) => v.toFixed(1); s += `<path d="M${x} ${f(by(x))}L${x + 18} ${f(by(x + 18))}L${x + 9} ${f(by(x + 9) + 16)}z" fill="${i % 2 ? INK : 'url(#gd)'}" stroke="${INK}" stroke-width="1"/>`; }
   for (const [x, y, k, r] of P) {
     if (k === 'r') s += `<rect x="${x - 5}" y="${y - 2.5}" width="10" height="5" fill="${INK}" transform="rotate(${r} ${x} ${y})"/>`;
     else if (k === 'c') s += `<circle cx="${x}" cy="${y}" r="3.5" fill="url(#gd)" stroke="${INK}" stroke-width="1.2"/>`;
@@ -75,6 +76,19 @@ export function panelView(S, t, pt) {
     if (on) b += [[166, 108, 1.3], [200, 118, 1.3], [234, 108, 1.3], [182, 140, 1.3], [218, 146, 1.3], [148, 134, 0.8], [252, 134, 0.8], [200, 160, 0.8]].map(([x, y, s]) => fl(x, y, s)).join('');
     b += on ? tx(200, 202, pt('p_se1'), 28) + tx(200, 232, pt('p_se2'), 17, { w: 400 }) + tx(200, 274, '24°', 34, { cond: 1 }) : tx(200, 170, pt('p_se3'), 24, { w: 400 });
     return { svg: svg(b), cap: ['c_sens', 'c_sensd'] };
+  }
+  if (st === 'place') {
+    const c = S.cityList[S.city] || S.cityList[0], ar = S.pl === 'ar';
+    let b = sbar(pt('p_pl1'));
+    b += tx(200, 138, ar ? c[1] : c[0], 40) + tx(200, 178, ar ? c[0] : c[1], 18, { w: 400 }) + tx(200, 236, c[2], 16, { w: 400 });
+    return { svg: svg(b), cap: ['c_place', 'c_placed'] };
+  }
+  if (st === 'days') {
+    // The sleep screen on a birthday: the welcome screen's frame and the greeting.
+    const name = (S.bds.find((x) => x.name.trim()) || { name: '' }).name.trim(), ar = S.pl === 'ar';
+    let b = confetti() + tx(200, name ? 192 : 206, pt('p_dy1'), 30) + (name ? tx(200, 230, ar ? `يا ${name}` : name, 22) : '');
+    b += `<rect x="0" y="252" width="400" height="2" fill="${INK}"/>` + tx(12, 288, '4:47', 34, { a: 'left', cond: 1 });
+    return { svg: svg(b), cap: ['c_days', 'c_daysd'] };
   }
   if (st === 'lang') {
     let b = sbar(pt('p_la1'));
