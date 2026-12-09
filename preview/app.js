@@ -13,7 +13,7 @@
   const LAYOUTS = [
     ['layouts/default.json', 'الصفحات الأولى · Starting pages'],
     ['layouts/evening.json', 'المساء · Evening'],
-    ...['light', 'all_lights', 'scene', 'ac_switch', 'ac_controls', 'room_climate', 'clock', 'weather', 'prayer', 'agenda', 'picture', 'note']
+    ...['light', 'all_lights', 'scene', 'ac_switch', 'ac_controls', 'room_climate', 'clock', 'weather', 'prayer', 'agenda', 'picture', 'note', 'wisdom']
       .map(t => [`layouts/tests/${t}.json`, `اختبار: ${t} · Test: every size and look of ${t}`]),
   ];
   $('lay').innerHTML = LAYOUTS.map(([f, n]) => `<option value="${f}">${n}</option>`).join('');
@@ -41,14 +41,53 @@
     $('hijri').innerHTML = `الهجري (أم القرى) في اللوحة: <b dir="ltr">${panel}</b> · في Chrome: <b dir="ltr">${ref}</b> ` +
       (panel === ref ? '<span class="ok">✓ متطابق · same</span>' : '<span class="bad">✗ مختلف · different</span>');
   }
+  // "Now" is the time at the chosen city, as the panel's clock will show it.
   function now() {
-    const d = new Date(), two = n => String(n).padStart(2, '0');
-    $('date').value = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
-    $('time').value = `${two(d.getHours())}:${two(d.getMinutes())}`;
+    const city = +$('city').value, zone = city >= 0 ? M.UTF8ToString(M._sim_city_zone(city)) : undefined;
+    const p = new Intl.DateTimeFormat('en-GB', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date()).reduce((o, x) => (o[x.type] = x.value, o), {});
+    $('date').value = `${p.year}-${p.month}-${p.day}`;
+    $('time').value = `${p.hour}:${p.minute}`;
+  }
+
+  // Location: the built-in cities, filtered by the search box as on the setup page.
+  const cityName = (i, a) => M.UTF8ToString(M._sim_city_name(i, a ? 1 : 0));
+  function listCities() {
+    const q = $('citySearch').value.trim(), keep = $('city').value;
+    let idx;
+    if (q) { const [p] = str(q); idx = M.UTF8ToString(M._sim_city_search(p)).split(',').filter(Boolean).map(Number); M._free(p); }
+    else idx = Array.from({ length: M._sim_city_count() }, (_, i) => i);
+    $('city').innerHTML = (q ? '' : '<option value="-1">الرياض (عيّنة الاستوديو) · Riyadh (Studio sample)</option>') +
+      idx.map(i => `<option value="${i}">${cityName(i, true)} · ${cityName(i, false)}</option>`).join('') +
+      (q && !idx.length ? '<option value="-1" disabled>لا توجد مدينة بهذا الاسم · No city by that name</option>' : '');
+    if ([...$('city').options].some(o => o.value === keep)) $('city').value = keep;
+  }
+  function setCity() {
+    const i = +$('city').value;
+    M._sim_set_city(i);
+    $('cityInfo').textContent = i >= 0
+      ? `المنطقة الزمنية · Time zone: ${M.UTF8ToString(M._sim_city_zone(i))}. مواقيت الصلاة محسوبة بطريقة أم القرى · Prayer times worked out with the Umm al-Qura method.`
+      : "مواقيت الصلاة الثابتة في الاستوديو · The Studio's fixed prayer times.";
+  }
+  // Celebrations: one birthday (Gregorian date picked, or its Hijri day and
+  // month), the two new years and the two Eids.
+  const CEL = ['', 'عيد ميلاد · Birthday', 'رأس السنة الهجرية · Hijri new year', 'رأس السنة الميلادية · New Year', 'عيد الفطر · Eid al-Fitr', 'عيد الأضحى · Eid al-Adha'];
+  function setCelebrations() {
+    M._sim_set_celebrations(($('cHny').checked ? 1 : 0) | ($('cNy').checked ? 2 : 0) | ($('cFitr').checked ? 4 : 0) | ($('cAdha').checked ? 8 : 0));
+    const [y, mo, d] = $('bDate').value.split('-').map(Number);
+    if (!y) return;
+    let m = mo, dd = d;
+    if ($('bCal').value === '1') { const h = M._sim_hijri(y, mo, d); if (!h) return; m = Math.floor(h / 100) % 100; dd = h % 100; }
+    const [p] = str($('bName').value.trim());
+    M._sim_add_birthday(p, m, dd, +$('bCal').value);
+    M._free(p);
   }
   function draw() {
     setTime();
-    const p = M._sim_draw(), px = M.HEAPU8.subarray(p, p + W * H), d = img.data;
+    setCelebrations();
+    const cel = M._sim_celebration();
+    $('celInfo').textContent = cel ? `اليوم: ${CEL[cel]} · Today: ${CEL[cel].split(' · ')[1]}` : 'لا مناسبة اليوم · Nothing to celebrate today';
+    const p = $('sleepShow').checked && cel ? M._sim_draw_celebration() : M._sim_draw(), px = M.HEAPU8.subarray(p, p + W * H), d = img.data;
     for (let i = 0; i < W * H; i++) { const c = LUT[px[i]]; d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = 255; }
     g.putImageData(img, 0, 0);
     const n = M._sim_page_count();
@@ -73,7 +112,12 @@
   }
   $('cmp').onchange = () => {
     M._sim_show_focus($('cmp').checked ? 0 : 1);
-    if ($('cmp').checked) { $('date').value = '2026-12-09'; $('time').value = '16:47'; $('wx').value = '0'; M._sim_set_weather(0); }
+    if ($('cmp').checked) {
+      $('date').value = '2026-12-09'; $('time').value = '16:47'; $('wx').value = '0'; M._sim_set_weather(0);
+      $('months').value = '0'; M._sim_set_months(0);
+      $('citySearch').value = ''; listCities(); $('city').value = '-1'; setCity();
+      $('sleepShow').checked = false;
+    }
     draw();
   };
 
@@ -94,9 +138,16 @@
   $('now').onclick = () => { now(); draw(); };
   $('wx').onchange = () => { M._sim_set_weather(+$('wx').value); draw(); };
   $('lay').onchange = () => loadUrl($('lay').value);
+  for (const id of ['bName', 'bDate', 'bCal', 'cHny', 'cNy', 'cFitr', 'cAdha', 'sleepShow']) $(id).oninput = $(id).onchange = draw;
+  $('bToday').onclick = () => { $('bDate').value = $('date').value; $('bCal').value = '0'; $('sleepShow').checked = true; draw(); };
+  $('months').onchange = () => { M._sim_set_months(+$('months').value); draw(); };
+  $('citySearch').oninput = () => { listCities(); if ($('city').value !== '') { setCity(); draw(); } };
+  $('city').onchange = () => { setCity(); now(); draw(); };
   $('open').onclick = () => $('file').click();
   $('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) f.text().then(loadLayout); };
 
+  listCities();
+  setCity();
   now();
   M._sim_set_language(1);
   await loadUrl(LAYOUTS[0][0]);

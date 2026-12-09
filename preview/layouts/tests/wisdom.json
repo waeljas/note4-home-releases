@@ -1,0 +1,229 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "pages": [
+    {
+      "name": "quote 2x1",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "quote"
+        }
+      ]
+    },
+    {
+      "name": "plain 2x1",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "plain"
+        }
+      ]
+    },
+    {
+      "name": "quote 4x1",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "quote"
+        }
+      ]
+    },
+    {
+      "name": "plain 4x1",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "plain"
+        }
+      ]
+    },
+    {
+      "name": "framed 4x1",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "framed"
+        }
+      ]
+    },
+    {
+      "name": "quote 2x2",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "quote"
+        }
+      ]
+    },
+    {
+      "name": "plain 2x2",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "plain"
+        }
+      ]
+    },
+    {
+      "name": "framed 2x2",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "framed"
+        }
+      ]
+    },
+    {
+      "name": "quote 4x2",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "quote"
+        }
+      ]
+    },
+    {
+      "name": "plain 4x2",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "plain"
+        }
+      ]
+    },
+    {
+      "name": "framed 4x2",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "framed"
+        }
+      ]
+    },
+    {
+      "name": "quote 2x3",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "quote"
+        }
+      ]
+    },
+    {
+      "name": "plain 2x3",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "plain"
+        }
+      ]
+    },
+    {
+      "name": "framed 2x3",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "framed"
+        }
+      ]
+    },
+    {
+      "name": "quote 4x3",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "quote"
+        }
+      ]
+    },
+    {
+      "name": "plain 4x3",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "plain"
+        }
+      ]
+    },
+    {
+      "name": "framed 4x3",
+      "cards": [
+        {
+          "type": "wisdom",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "framed"
+        }
+      ]
+    }
+  ]
+}

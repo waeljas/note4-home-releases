@@ -59,6 +59,39 @@ kbd{border:1px solid #aaa;border-bottom-width:2px;border-radius:4px;padding:0 4p
         <button id="now">الآن · Now</button>
       </div>
       <p class="hint" id="hijri"></p>
+      <label style="margin-top:8px">أسماء الأشهر · Month names
+        <select id="months">
+          <option value="0">تلقائي: هجري بالعربية، ميلادي بالإنجليزية · Auto: Hijri in Arabic, Gregorian in English</option>
+          <option value="1">هجري · Hijri</option>
+          <option value="2">ميلادي · Gregorian</option>
+          <option value="3">الاثنان · Both</option>
+        </select>
+      </label>
+    </div>
+    <div class="box">
+      <h2>المناسبات · Celebrations</h2>
+      <div class="row">
+        <label>الاسم · Name<input type="text" id="bName" value="وائل" maxlength="30" style="width:110px"></label>
+        <label>عيد الميلاد · Birthday<input type="date" id="bDate"></label>
+        <label>التقويم · Calendar<select id="bCal"><option value="0">ميلادي · Gregorian</option><option value="1">هجري · Hijri</option></select></label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label style="flex-direction:row;gap:4px"><input type="checkbox" id="cHny" checked>رأس السنة الهجرية · Hijri new year</label>
+        <label style="flex-direction:row;gap:4px"><input type="checkbox" id="cNy" checked>١ يناير · 1 January</label>
+        <label style="flex-direction:row;gap:4px"><input type="checkbox" id="cFitr" checked>عيد الفطر · Eid al-Fitr</label>
+        <label style="flex-direction:row;gap:4px"><input type="checkbox" id="cAdha" checked>عيد الأضحى · Eid al-Adha</label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label style="flex-direction:row;gap:4px"><input type="checkbox" id="sleepShow">اعرض شاشة السكون · Show the sleep screen</label>
+        <button id="bToday">اجعل اليوم عيد ميلاد · Make today the birthday</button>
+      </div>
+      <p class="hint" id="celInfo"></p>
+    </div>
+    <div class="box">
+      <h2>الموقع · Location</h2>
+      <label>ابحث عن مدينة · Search for a city<input type="search" id="citySearch" placeholder="مثلًا: جدة · e.g. Jeddah" autocomplete="off"></label>
+      <select id="city" aria-label="City · المدينة" style="margin-top:8px"></select>
+      <p class="hint" id="cityInfo"></p>
     </div>
     <div class="box">
       <h2>الطقس · Weather</h2>
