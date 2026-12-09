@@ -85,6 +85,13 @@ kbd{border:1px solid #aaa;border-bottom-width:2px;border-radius:4px;padding:0 4p
         <label style="flex-direction:row;gap:4px"><input type="checkbox" id="sleepShow">اعرض شاشة السكون · Show the sleep screen</label>
         <button id="bToday">اجعل اليوم عيد ميلاد · Make today the birthday</button>
       </div>
+      <div class="row" style="margin-top:8px">
+        <span>انتقل إلى يوم · Go to the day of:</span>
+        <button class="goDay" data-k="2" data-box="cHny">رأس السنة الهجرية · Hijri New Year</button>
+        <button class="goDay" data-k="3" data-box="cNy">١ يناير · 1 January</button>
+        <button class="goDay" data-k="4" data-box="cFitr">عيد الفطر · Eid al-Fitr</button>
+        <button class="goDay" data-k="5" data-box="cAdha">عيد الأضحى · Eid al-Adha</button>
+      </div>
       <p class="hint" id="celInfo"></p>
     </div>
     <div class="box">

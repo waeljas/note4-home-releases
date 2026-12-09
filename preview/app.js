@@ -86,7 +86,7 @@
     setTime();
     setCelebrations();
     const cel = M._sim_celebration();
-    $('celInfo').textContent = cel ? `اليوم: ${CEL[cel]} · Today: ${CEL[cel].split(' · ')[1]}` : 'لا مناسبة اليوم · Nothing to celebrate today';
+    $('celInfo').textContent = cel ? `اليوم: ${CEL[cel].split(" · ")[0]} · Today: ${CEL[cel].split(' · ')[1]}` : 'لا مناسبة اليوم · Nothing to celebrate today';
     const p = $('sleepShow').checked && cel ? M._sim_draw_celebration() : M._sim_draw(), px = M.HEAPU8.subarray(p, p + W * H), d = img.data;
     for (let i = 0; i < W * H; i++) { const c = LUT[px[i]]; d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = 255; }
     g.putImageData(img, 0, 0);
@@ -167,6 +167,18 @@
   $('wx').onchange = () => { M._sim_set_weather(+$('wx').value); draw(); };
   $('lay').onchange = () => loadUrl($('lay').value);
   for (const id of ['bName', 'bDate', 'bCal', 'cHny', 'cNy', 'cFitr', 'cAdha', 'sleepShow']) $(id).oninput = $(id).onchange = draw;
+  // The next day of an occasion, from the date shown: turns it on and shows its screen.
+  for (const b of document.querySelectorAll('.goDay')) b.onclick = () => {
+    const k = +b.dataset.k, [y, m, d] = $('date').value.split('-').map(Number);
+    $(b.dataset.box).checked = true;
+    for (let t = Date.UTC(y, m - 1, d) + 864e5, end = t + 400 * 864e5; t < end; t += 864e5) {
+      const D = new Date(t), h = M._sim_hijri(D.getUTCFullYear(), D.getUTCMonth() + 1, D.getUTCDate()), hm = Math.floor(h / 100) % 100, hd = h % 100;
+      const hit = k === 3 ? D.getUTCMonth() === 0 && D.getUTCDate() === 1 : k === 2 ? hm === 1 && hd === 1 : k === 4 ? hm === 10 && hd === 1 : hm === 12 && hd === 10;
+      if (hit) { $('date').value = D.toISOString().slice(0, 10); break; }
+    }
+    $('sleepShow').checked = true;
+    draw();
+  };
   $('bToday').onclick = () => { $('bDate').value = $('date').value; $('bCal').value = '0'; $('sleepShow').checked = true; draw(); };
   $('months').onchange = () => { M._sim_set_months(+$('months').value); draw(); };
   $('citySearch').oninput = () => { listCities(); if ($('city').value !== '') { setCity(); draw(); } };
