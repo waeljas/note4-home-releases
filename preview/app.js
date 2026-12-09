@@ -122,15 +122,43 @@
   };
 
   if (!M._sim_init()) { $('err').textContent = 'Out of memory'; return; }
-  $('bUp').onclick = () => press(0);
-  $('bDown').onclick = () => press(1);
-  $('bFront').onclick = () => press(2);
-  document.addEventListener('keydown', e => {
-    if (e.target.closest('input,select')) return;
-    if (e.key === 'ArrowUp') { press(0); e.preventDefault(); }
-    else if (e.key === 'ArrowDown') { press(1); e.preventDefault(); }
-    else if (e.key === 'Enter' || e.key === ' ') { press(2); e.preventDefault(); }
+  // A press, or a hold of half a second or more (as on the panel): mouse,
+  // touch, or a key held down.
+  const HOLD_MS = 550;
+  const hold = b => { M._sim_hold(b); draw(); };
+  function holdable(b) {
+    let tm = null, fired = false;
+    return {
+      down() { if (tm !== null) return; fired = false; tm = setTimeout(() => { tm = null; fired = true; hold(b); }, HOLD_MS); },
+      up() { if (tm === null) { return; } clearTimeout(tm); tm = null; if (!fired) press(b); },
+      cancel() { if (tm !== null) clearTimeout(tm); tm = null; },
+    };
+  }
+  const BTN = [holdable(0), holdable(1), holdable(2)];
+  [['bUp', 0], ['bDown', 1], ['bFront', 2]].forEach(([id, b]) => {
+    const el = $(id);
+    el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); BTN[b].down(); });
+    el.addEventListener('pointerup', () => BTN[b].up());
+    el.addEventListener('pointercancel', () => BTN[b].cancel());
+    el.addEventListener('contextmenu', e => e.preventDefault());  // a long touch must not open a menu
   });
+  const KEYS = { ArrowUp: 0, ArrowDown: 1, Enter: 2, ' ': 2 };
+  const ownKey = e => e.target.closest('input,select') ||
+    (e.target.closest('button') && !/^b(Up|Down|Front)$/.test(e.target.id) && (e.key === 'Enter' || e.key === ' '));
+  document.addEventListener('keydown', e => {
+    if (ownKey(e)) return;
+    const b = KEYS[e.key];
+    if (b === undefined) return;
+    e.preventDefault();
+    if (!e.repeat) BTN[b].down();
+  });
+  document.addEventListener('keyup', e => {
+    if (ownKey(e)) return;
+    const b = KEYS[e.key];
+    if (b !== undefined) { e.preventDefault(); BTN[b].up(); }
+  });
+  // The panel's one-second clock: closes a picker after 10 s with no press.
+  setInterval(() => { if (M._sim_tick()) draw(); }, 1000);
   const lang = a => { $('lAr').setAttribute('aria-pressed', a); $('lEn').setAttribute('aria-pressed', !a); M._sim_set_language(a ? 1 : 0); draw(); };
   $('lAr').onclick = () => lang(true);
   $('lEn').onclick = () => lang(false);
