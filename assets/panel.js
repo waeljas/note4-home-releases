@@ -1,7 +1,7 @@
 // Drawings of what the panel's 400x300 e-paper shows at each step.
 // Copied from docs/reference/NOTE4-Setup-Preview.html (same shapes, 1-bit).
 
-import { QR, QRAP } from './qr.js';
+import { QR, QRAP, QRPAGE } from './qr.js';
 
 const INK = '#1A1B1D', PAP = '#DEDDD4';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -48,14 +48,27 @@ export function panelView(S, t, pt) {
     return svg(b);
   };
 
+  // The phone has joined: a second code opens the setup page if it didn't open by itself.
+  const joined = () => {
+    let b = tx(390, 22, 'NOTE4 Home', 19, { a: 'right', cond: 1 }) + `<rect x="0" y="30" width="400" height="2" fill="${INK}"/><rect x="14" y="44" width="190" height="190" fill="#F2F1EC"/>` + qrSvg(QRPAGE, 22, 52, 174);
+    b += tx(386, 76, 'تم اتصال الجوال', 23, { a: 'right' }) + tx(386, 100, 'Phone connected', 13.5, { a: 'right', w: 400 });
+    b += tx(386, 140, 'أكمل في الجوال', 15, { a: 'right' }) + tx(386, 160, 'Continue on the phone', 12, { a: 'right', w: 400 });
+    b += tx(386, 204, 'لم تُفتح الصفحة؟', 15, { a: 'right' }) + tx(386, 224, 'Page didn\u2019t open?', 12, { a: 'right', w: 400 });
+    b += tx(386, 248, 'امسح هذا الرمز', 15, { a: 'right' }) + tx(386, 268, 'Scan this code', 12, { a: 'right', w: 400 });
+    b += tx(109, 262, '192.168.4.1', 13, { w: 400 });
+    return svg(b);
+  };
+
   // Only Practice mode pretends to know what the panel shows after install.
   const after = S.practice && S.mode === 'install' && (S.inst.st === 'done' || !['start', 'connect', 'backup', 'install'].includes(S.step));
   if (!after) return { svg: factory(), cap: S.inst.st === 'done' || ['write', 'erase', 'check'].includes(S.inst.st) ? ['c_keep', 'c_keepd'] : ['c_factory', 'c_factoryd'] };
 
   const st = S.step;
-  if (st === 'install') return { svg: welcome(), cap: ['c_hello', 'c_hellod'] };
-  if (st === 'handoff') return S.ho === 'qr' ? { svg: ap(), cap: ['c_ap', 'c_apd'] } : { svg: gift(), cap: ['c_gift', 'c_giftd'] };
-  if (st === 'wifi') return S.wf === 2 ? { svg: online(), cap: ['c_wifi', 'c_wifid'] } : { svg: welcome(), cap: ['c_hello', 'c_hellod'] };
+  // Phone first: after Install the panel waits on the phone welcome screen.
+  if (st === 'install') return { svg: gift(), cap: ['c_gift', 'c_giftd'] };
+  if (st === 'handoff') return S.ho === 'qr' ? { svg: ap(), cap: ['c_ap', 'c_apd'] } : S.ho === 'joined' ? { svg: joined(), cap: ['c_joined', 'c_joinedd'] } : { svg: gift(), cap: ['c_gift', 'c_giftd'] };
+  if (st === 'wifi') return S.wf === 2 ? { svg: online(), cap: ['c_wifi', 'c_wifid'] } : S.via === 'phone' ? { svg: joined(), cap: ['c_joined', 'c_joinedd'] } : { svg: welcome(), cap: ['c_hello', 'c_hellod'] };
+  if (st === 'have') return { svg: online(), cap: ['c_wifi', 'c_wifid'] };
   if (st === 'hue') {
     let b = sbar('Philips Hue');
     b += `<rect x="152" y="66" width="96" height="96" rx="22" fill="none" stroke="${INK}" stroke-width="3"/>`;
@@ -80,7 +93,9 @@ export function panelView(S, t, pt) {
   if (st === 'place') {
     const c = S.cityList[S.city] || S.cityList[0], ar = S.pl === 'ar';
     let b = sbar(pt('p_pl1'));
-    b += tx(200, 138, ar ? c[1] : c[0], 40) + tx(200, 178, ar ? c[0] : c[1], 18, { w: 400 }) + tx(200, 236, c[2], 16, { w: 400 });
+    // As the panel draws it (setup.c, location): the city, the other name, its local time.
+    b += tx(200, 112, ar ? c[1] : c[0], 40) + tx(200, 150, ar ? c[0] : c[1], 18, { w: 400 }) + `<rect x="120" y="176" width="160" height="2" fill="${INK}"/>`;
+    b += tx(200, 246, '4:47', 52, { cond: 1, w: 600 }) + tx(200, 280, pt('p_pl2'), 15, { w: 400 });
     return { svg: svg(b), cap: ['c_place', 'c_placed'] };
   }
   if (st === 'days') {
@@ -90,6 +105,8 @@ export function panelView(S, t, pt) {
     b += `<rect x="0" y="252" width="400" height="2" fill="${INK}"/>` + tx(12, 288, '4:47', 34, { a: 'left', cond: 1 });
     return { svg: svg(b), cap: ['c_days', 'c_daysd'] };
   }
+  // On the phone, the Language step is when the page may not have opened by itself.
+  if (st === 'lang' && S.via === 'phone') return { svg: joined(), cap: ['c_joined', 'c_joinedd'] };
   if (st === 'lang') {
     let b = sbar(pt('p_la1'));
     const box = (y, lab, sub, on) => `<rect x="40" y="${y}" width="320" height="86" rx="12" fill="${on ? INK : 'none'}" stroke="${INK}" stroke-width="${on ? 3 : 2}"/>` + tx(200, y + 44, lab, 30, { fill: on ? PAP : INK }) + tx(200, y + 72, sub, 14, { w: 400, fill: on ? PAP : INK });

@@ -169,3 +169,4 @@ input[type=file]{display:none}
 /* Location, month names and celebrations steps */
 h2.sub{font-size:17px;margin:22px 0 4px}
 .bd{border:1.5px solid var(--line);border-radius:12px;padding:4px 14px 12px;margin-top:10px}
+.onphone{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin:0 0 10px}

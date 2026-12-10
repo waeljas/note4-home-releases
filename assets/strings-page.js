@@ -3,7 +3,21 @@
 
 export const T2 = {
   // Location, month names and celebrations (setup steps; Practice mode until the firmware supports them)
-  st_p: ['عشر خطوات قصيرة، قرابة عشر دقائق. بعدها تعمل اللوحة وحدها دون الحاجة إلى جوال.', 'Ten short steps, about ten minutes. After that the panel works on its own, no phone needed.'],
+  st_p: ['ثلاث خطوات على الكمبيوتر، ثم تُكمل الإعداد من جوالك (أو من هنا). قرابة عشر دقائق. بعدها تعمل اللوحة وحدها دون الحاجة إلى جوال.', 'Three steps on the computer, then you finish setup on your phone (or here). About ten minutes. After that the panel works on its own, no phone needed.'],
+  // Phone first (Wael, 10 December 2026)
+  in_phone: ['أكمل من الجوال', 'Finish on your phone'],
+  in_phoned: ['الطريقة الأسهل: تكتب وتختار كل شيء في الجوال، واللوحة تعرض التقدّم. تصلح للإهداء أيضاً، فلا يُحفظ في اللوحة شيء من بيتك.', 'The easiest way: you type and choose everything on the phone, and the panel shows the progress. Good for a gift too: nothing from your home is stored on the panel.'],
+  in_here: ['أو أكمل هنا على الكمبيوتر', 'Or continue here on the computer'],
+  ho_h: ['أكمل من الجوال', 'Finish on your phone'],
+  ho_p: ['يمكنك فصل الكابل الآن. اضغط زر الاختيار في اللوحة فيظهر رمز. امسحه بكاميرا الجوال: ينضم الجوال إلى شبكة اللوحة وتُفتح صفحة الإعداد، دون تثبيت أي تطبيق.', 'You can unplug the cable now. Press the front button on the panel and a code appears. Scan it with the phone\u2019s camera: the phone joins the panel\u2019s network and the setup page opens, with no app to install.'],
+  pscan: ['تجربة: مسح الجوال الرمز', 'Practice: the phone scans the code'],
+  hj_h: ['انضم الجوال إلى اللوحة', 'The phone joined the panel'],
+  hj_p: ['تُفتح صفحة الإعداد في الجوال وحدها. إن لم تُفتح، امسح الرمز الثاني الذي تعرضه اللوحة. الخطوات التالية هي ما يعرضه الجوال.', 'The setup page opens on the phone by itself. If it doesn\u2019t, scan the second code the panel shows. The next steps are what the phone shows.'],
+  onphone: ['في الجوال', 'On the phone'],
+  c_joined: ['تم اتصال الجوال', 'Phone connected'], c_joinedd: ['إن لم تُفتح صفحة الإعداد وحدها، يفتحها هذا الرمز.', 'If the setup page didn\u2019t open by itself, this code opens it.'],
+  s_have: ['ماذا في بيتك', 'What\u2019s in your home'], d_have: ['Hue وSensibo', 'Hue and Sensibo'],
+  lt_p: ['اللغة والواي فاي وHue وSensibo والموقع والمناسبات تحتاج إصداراً لاحقاً من برنامج اللوحة. عندما يصل، تُكمل هذه الصفحة من هنا. يمكنك تجربتها الآن في وضع التجربة.', 'Language, Wi-Fi, Hue, Sensibo, Location and Celebrations need a later version of the panel software. When it arrives, this page continues from here. You can try them now in Practice mode.'],
+  p_pl2: ['الوقت المحلي', 'Local time'],
   s_place: ['الموقع', 'Location'], d_place: ['مدينتك', 'Your city'],
   s_days: ['المناسبات', 'Celebrations'], d_days: ['أعياد الميلاد والأعياد', 'Birthdays and holidays'],
   pl_h: ['أين اللوحة؟', 'Where is the panel?'],
@@ -27,7 +41,7 @@ export const T2 = {
   dy_fitr: ['عيد الفطر (1 إلى 3 شوال)', 'Eid al-Fitr (1 to 3 Shawwal)'], dy_adha: ['عيد الأضحى (10 إلى 12 ذو الحجة)', 'Eid al-Adha (10 to 12 Dhu al-Hijjah)'],
   dy_moon: ['الأيام الهجرية من تقويم أم القرى، وقد تختلف يوماً عن رؤية الهلال المعلنة.', 'Hijri days come from the Umm al-Qura calendar and may differ by a day from the announced moon sighting.'],
   p_pl1: ['الموقع', 'Location'], p_dy1: ['كل عام وأنت بخير', 'Happy birthday'],
-  c_place: ['اختيار المدينة', 'Choosing the city'], c_placed: ['تُظهر اللوحة المدينة ومنطقتها الزمنية.', 'The panel shows the city and its time zone.'],
+  c_place: ['اختيار المدينة', 'Choosing the city'], c_placed: ['تُظهر اللوحة المدينة ووقتها المحلي، فيظهر فوراً إن كانت المنطقة الزمنية خطأ.', 'The panel shows the city and its local time, so a wrong time zone shows at once.'],
   c_days: ['المناسبات', 'Celebrations'], c_daysd: ['هكذا تبدو شاشة السكون في يوم مناسبة.', 'This is how the sleep screen looks on a day to celebrate.'],
   title: ['NOTE4 Home: التثبيت', 'NOTE4 Home: install'],
   m_install: ['تثبيت', 'Install'],

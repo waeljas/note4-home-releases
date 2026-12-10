@@ -22,7 +22,9 @@ if (L !== 'ar' && L !== 'en') L = 'ar';
 const t = (k, v = {}) => ((TEXT[k] || [k, k])[L === 'ar' ? 0 : 1]).replace(/\{(\w+)\}/g, (_, n) => esc(v[n] ?? ''));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-const STEPS = ['connect', 'backup', 'install', 'wifi', 'place', 'hue', 'sens', 'lang', 'days', 'phone'];
+// Phone first (Wael, 10 December 2026): after Install the phone is the main way;
+// the computer goes through the same steps, in the same order.
+const STEPS = ['connect', 'backup', 'install', 'lang', 'wifi', 'have', 'hue', 'sens', 'place', 'days', 'phone'];
 const RSTEPS = ['connect', 'backup', 'restore'];
 
 const fresh = () => ({
@@ -30,7 +32,7 @@ const fresh = () => ({
   second: false, redo: false,
   inst: { st: 'idle', pct: 0, kind: '', err: '' },
   rs: { st: 'idle', pct: 0, data: null, name: '', kind: '', known: null, sure: false, err: '' },
-  ho: 'welcome', net: 0, pw: '', wf: 0, hue: 0, cd: 30, sk: '', se: 0, pl: 'ar',
+  ho: 'welcome', via: 'pc', have: { hue: true, sens: true }, net: 0, pw: '', wf: 0, hue: 0, cd: 30, sk: '', se: 0, pl: 'ar',
   city: 0, cq: '', mn: 'auto', bds: [{ name: '', date: '', cal: 'g' }], hol: { hny: true, ny: true, fitr: true, adha: true },
 });
 const S = {
@@ -182,7 +184,8 @@ function installView() {
   if (i.st === 'err') h += err(`${t('in_err')}<br><span class="mono">${esc(i.err)}</span>`);
   if (i.st === 'done') {
     h += ok(S.practice ? t('in_done') : t('in_donex'));
-    h += `<p style="font-weight:700;margin:22px 0 0">${t('in_two')}</p><div class="acts" style="margin-top:10px;flex-direction:column;align-items:stretch;max-width:420px">${btn('go-wifi', t('in_here'), 'sec')}<div style="display:flex;align-items:center;gap:12px;flex-wrap:nowrap">${btn('go-handoff', t('in_later'), 'gift', 'style="flex:1"')}<span class="pointer" aria-hidden="true"><svg viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M28 11H4M11 4L4 11l7 7"/></svg>${t('gift_hint')}</span></div></div>`;
+    // Phone first: the phone is the big button; the computer is the second way.
+    h += `<p style="font-weight:700;margin:22px 0 0">${t('in_two')}</p><div class="acts" style="margin-top:10px;flex-direction:column;align-items:stretch;max-width:420px">${btn('go-handoff', t('in_phone'))}<p class="hint" style="margin:2px 0 6px">${t('in_phoned')}</p>${btn('go-lang', t('in_here'), 'sec')}</div>`;
     return h;
   }
   if (i.st === 'idle' || i.st === 'err') {
@@ -216,33 +219,46 @@ function restoreView() {
   return h;
 }
 
+const afterHave = () => (S.have.hue ? 'hue' : S.have.sens ? 'sens' : 'place');
+const afterHue = () => (S.have.sens ? 'sens' : 'place');
 function setupView(s) {
+  const h = setupStep(s);
+  // Practice of the phone way: the page stands in for the phone's setup page.
+  return S.via === 'phone' && ['lang', 'wifi', 'have', 'hue', 'sens', 'place', 'days'].includes(s) ? `<p class="onphone">${t('onphone')}</p>` + h : h;
+}
+function setupStep(s) {
   // Wi-Fi, Hue, Sensibo, Language and Phone: Practice mode only until the firmware can do them.
   if (s === 'later') return `<h1>${t('lt_h')}</h1><p class="lede">${t('lt_p')}</p>` + acts(btn('practice', t('pr_try'), 'pri'));
   if (s === 'handoff') {
+    if (S.ho === 'joined') return `<h1>${t('hj_h')}</h1><p class="lede">${t('hj_p')}</p>` + acts(btn('go-lang', t('next')));
     return `<h1>${t('ho_h')}</h1><p class="lede">${t('ho_p')}</p>` + ok(t('ho_n'))
-      + (S.practice ? `<p class="hint" style="font-weight:700;color:var(--ink)">${t('try_f')}</p>` : `<p class="hint">${t('ho_lt')}</p>`)
-      + acts(btn('reset', t('dn_new'), 'sec'));
+      + (S.practice ? `<p class="hint" style="font-weight:700;color:var(--ink)">${t('try_f')}</p>` + (S.ho === 'qr' ? acts(btn('pscan', t('pscan'), 'sec')) : '') : `<p class="hint">${t('ho_lt')}</p>`)
+      + acts(btn('reset', t('dn_new'), 'lnk'));
   }
   if (s === 'wifi') {
     const nets = [['Home-WiFi', 'strong', 1], ['Home-WiFi-Guest', 'fair', 1], ['Home-WiFi-5G', 'g5', 0]];
     let h = `<h1>${t('wf_h')}</h1><p class="lede">${t('wf_p')}</p><div class="nets">` + nets.map((n, i) => `<button class="net" data-a="net" data-i="${i}" aria-pressed="${S.net === i}" ${n[2] ? '' : 'disabled'}>${ic.wifi.replace('<svg', '<svg width="22" height="22"')}<span class="nm">${n[0]}</span><small>${t(n[1])}</small></button>`).join('') + '</div>';
-    if (S.wf === 2) return h + ok(t('wf_ok')) + acts(btn('go-place', t('next')));
+    if (S.wf === 2) return h + ok(t('wf_ok')) + acts(btn('go-have', t('next')));
     h += `<label class="fl" for="pw">${t('pw')}</label><input class="in" id="pw" type="password" data-a="pw" value="${esc(S.pw)}" autocomplete="off"><p class="hint">${t('pwh')}</p>`;
     return h + acts(btn('join', S.wf === 1 ? t('joining') : t('join'), 'pri', S.pw.length >= 8 && S.wf !== 1 ? '' : 'disabled'));
   }
+  if (s === 'have') {
+    return `<h1>${t('hv_h')}</h1><p class="lede">${t('hv_p')}</p><div class="opts">` + [['hue', 'hv_hue', 'hv_hues'], ['sens', 'hv_se', 'hv_ses']]
+      .map(([k, a, b]) => `<button class="opt" data-a="have" data-k="${k}" aria-pressed="${S.have[k]}"><b>${t(a)}</b><small>${t(b)}</small></button>`).join('') + '</div>'
+      + acts(btn('go-' + afterHave(), t('next')));
+  }
   if (s === 'hue') {
     const h = `<h1>${t('hu_h')}</h1><p class="lede">${t('hu_p')}</p><ul class="req"><li>${ic.ok.replace('stroke-width="2.4"', 'stroke-width="2"')}<div><b>${t('hu_br')}</b><span class="file">192.168.1.20</span></div></li></ul>`;
-    if (!S.hue) return h + `<p class="hint">${t('hu_later')}</p>` + acts(btn('hue', t('hu_go')), btn('go-sens', t('skip'), 'lnk'));
+    if (!S.hue) return h + `<p class="hint">${t('hu_later')}</p>` + acts(btn('hue', t('hu_go')), btn('go-' + afterHue(), t('skip'), 'lnk'));
     if (S.hue === 2) return h + `<p style="font-weight:700;font-size:20px;margin:0">${t('hu_press')}</p><p><span class="big">${S.cd}</span> ${t('hu_left')}</p>` + acts(btn('hueok', t('hu_sim'), 'sec'));
-    return h + ok(t('hu_ok')) + acts(btn('go-sens', t('next')));
+    return h + ok(t('hu_ok')) + acts(btn('go-' + afterHue(), t('next')));
   }
   if (s === 'sens') {
     const h = `<h1>${t('se_h')}</h1><p class="lede">${t('se_p')}</p><label class="fl" for="sk">${t('se_k')}</label><input class="in" id="sk" data-a="sk" value="${esc(S.sk)}" placeholder="aBcD1234" autocomplete="off"><p class="hint">${t('se_where')}</p>`;
-    if (S.se === 2) return h + ok(t('se_ok')) + acts(btn('go-lang', t('next')));
-    return h + `<p class="hint">${t('se_later')}</p>` + acts(btn('se', S.se === 1 ? t('joining') : t('se_go'), 'pri', S.sk.length >= 6 && S.se !== 1 ? '' : 'disabled'), btn('go-lang', t('skip'), 'lnk'));
+    if (S.se === 2) return h + ok(t('se_ok')) + acts(btn('go-place', t('next')));
+    return h + `<p class="hint">${t('se_later')}</p>` + acts(btn('se', S.se === 1 ? t('joining') : t('se_go'), 'pri', S.sk.length >= 6 && S.se !== 1 ? '' : 'disabled'), btn('go-place', t('skip'), 'lnk'));
   }
-  if (s === 'lang') return `<h1>${t('la_h')}</h1><p class="lede">${t('la_p')}</p><div class="opts"><button class="opt" data-a="pl" data-v="ar" aria-pressed="${S.pl === 'ar'}"><b>${t('la_ar')}</b><small>${t('la_ars')}</small></button><button class="opt" data-a="pl" data-v="en" aria-pressed="${S.pl === 'en'}"><b>${t('la_en')}</b><small>${t('la_ens')}</small></button></div>` + `<h2 class="sub">${t('mn_h')}</h2><div class="opts">` + [['auto', 'mn_auto'], ['hijri', 'mn_hj'], ['greg', 'mn_gr'], ['both', 'mn_both']].map(([v, k]) => `<button class="opt" data-a="mn" data-v="${v}" aria-pressed="${S.mn === v}"><b>${t(k)}</b><small>${t(k + 's')}</small></button>`).join('') + '</div>' + acts(btn('go-days', t('next')));
+  if (s === 'lang') return `<h1>${t('la_h')}</h1><p class="lede">${t('la_p')}</p><div class="opts"><button class="opt" data-a="pl" data-v="ar" aria-pressed="${S.pl === 'ar'}"><b>${t('la_ar')}</b><small>${t('la_ars')}</small></button><button class="opt" data-a="pl" data-v="en" aria-pressed="${S.pl === 'en'}"><b>${t('la_en')}</b><small>${t('la_ens')}</small></button></div>` + `<h2 class="sub">${t('mn_h')}</h2><div class="opts">` + [['auto', 'mn_auto'], ['hijri', 'mn_hj'], ['greg', 'mn_gr'], ['both', 'mn_both']].map(([v, k]) => `<button class="opt" data-a="mn" data-v="${v}" aria-pressed="${S.mn === v}"><b>${t(k)}</b><small>${t(k + 's')}</small></button>`).join('') + '</div>' + acts(btn('go-wifi', t('next')));
   if (s === 'place') {
     const q = fold(S.cq.trim()), hits = q ? CITIES.map((c, i) => [c, i]).filter(([c]) => fold(c[0]).includes(q) || fold(c[1]).includes(q))
       .sort((a, b) => (fold(a[0][L === 'ar' ? 1 : 0]).startsWith(q) ? 0 : 1) - (fold(b[0][L === 'ar' ? 1 : 0]).startsWith(q) ? 0 : 1)).slice(0, 8) : [];
@@ -250,7 +266,7 @@ function setupView(s) {
     let h = `<h1>${t('pl_h')}</h1><p class="lede">${t('pl_p')}</p><label class="fl" for="cq">${t('pl_s')}</label><input class="in" id="cq" type="search" data-a="cq" value="${esc(S.cq)}" autocomplete="off">`;
     if (q) h += hits.length ? '<div class="nets">' + hits.map(([x, i]) => `<button class="net" data-a="city" data-i="${i}" aria-pressed="${S.city === i}"><span class="nm">${esc(L === 'ar' ? x[1] : x[0])}</span><small>${esc(L === 'ar' ? x[0] : x[1])}</small></button>`).join('') + '</div>' : `<p class="hint">${t('pl_none')}</p>`;
     h += ok(t('pl_ok', { c: L === 'ar' ? c[1] : c[0], z: c[2] })) + `<p class="hint">${t('pl_def')}</p>`;
-    return h + acts(btn('go-hue', t('next')));
+    return h + acts(btn('go-days', t('next')));
   }
   if (s === 'days') {
     let h = `<h1>${t('dy_h')}</h1><p class="lede">${t('dy_p')}</p><h2 class="sub">${t('dy_bd')}</h2>`;
@@ -580,9 +596,10 @@ const stopT = () => { if (timer) { clearInterval(timer); timer = null; } };
 function go(step) {
   stopT();
   const p = { step };
-  if (['place', 'hue', 'lang', 'days', 'phone', 'done', 'handoff', 'install'].includes(step)) p.flash = 1;
-  if (step === 'handoff') p.ho = 'welcome';
-  if (step === 'wifi' && !S.practice) p.step = 'later';
+  if (['place', 'have', 'hue', 'sens', 'lang', 'days', 'phone', 'done', 'handoff', 'install'].includes(step)) p.flash = 1;
+  if (step === 'handoff') Object.assign(p, { ho: 'welcome', via: 'phone' });
+  if (step === 'lang' && S.step === 'install') p.via = 'pc';
+  if (step === 'lang' && !S.practice) p.step = 'later';
   set(p);
   if (step === 'install') loadDefaultFirmware();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -619,6 +636,8 @@ document.addEventListener('click', (e) => {
     case 'hueok': stopT(); set({ hue: 3 }); break;
     case 'se': set({ se: 1 }); setTimeout(() => set({ se: 2 }), 1200 / SPEED); break;
     case 'pl': set({ pl: el.dataset.v }); break;
+    case 'have': set({ have: { ...S.have, [el.dataset.k]: !S.have[el.dataset.k] } }); break;
+    case 'pscan': set({ ho: 'joined', flash: 1 }); break;
     case 'mn': set({ mn: el.dataset.v }); break;
     case 'city': set({ city: +el.dataset.i }); break;
     case 'bdadd': if (S.bds.length < 5) set({ bds: [...S.bds, { name: '', date: '', cal: 'g' }] }); break;
