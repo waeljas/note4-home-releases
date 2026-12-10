@@ -213,14 +213,14 @@ function setupView(s) {
   }
   if (s === 'hue') {
     const h = `<h1>${t('hu_h')}</h1><p class="lede">${t('hu_p')}</p><ul class="req"><li>${ic.ok.replace('stroke-width="2.4"', 'stroke-width="2"')}<div><b>${t('hu_br')}</b><span class="file">192.168.1.20</span></div></li></ul>`;
-    if (!S.hue) return h + acts(btn('hue', t('hu_go')), btn('go-sens', t('skip'), 'lnk'));
+    if (!S.hue) return h + `<p class="hint">${t('hu_later')}</p>` + acts(btn('hue', t('hu_go')), btn('go-sens', t('skip'), 'lnk'));
     if (S.hue === 2) return h + `<p style="font-weight:700;font-size:20px;margin:0">${t('hu_press')}</p><p><span class="big">${S.cd}</span> ${t('hu_left')}</p>` + acts(btn('hueok', t('hu_sim'), 'sec'));
     return h + ok(t('hu_ok')) + acts(btn('go-sens', t('next')));
   }
   if (s === 'sens') {
     const h = `<h1>${t('se_h')}</h1><p class="lede">${t('se_p')}</p><label class="fl" for="sk">${t('se_k')}</label><input class="in" id="sk" data-a="sk" value="${esc(S.sk)}" placeholder="aBcD1234" autocomplete="off"><p class="hint">${t('se_where')}</p>`;
     if (S.se === 2) return h + ok(t('se_ok')) + acts(btn('go-lang', t('next')));
-    return h + acts(btn('se', S.se === 1 ? t('joining') : t('se_go'), 'pri', S.sk.length >= 6 && S.se !== 1 ? '' : 'disabled'), btn('go-lang', t('skip'), 'lnk'));
+    return h + `<p class="hint">${t('se_later')}</p>` + acts(btn('se', S.se === 1 ? t('joining') : t('se_go'), 'pri', S.sk.length >= 6 && S.se !== 1 ? '' : 'disabled'), btn('go-lang', t('skip'), 'lnk'));
   }
   if (s === 'lang') return `<h1>${t('la_h')}</h1><p class="lede">${t('la_p')}</p><div class="opts"><button class="opt" data-a="pl" data-v="ar" aria-pressed="${S.pl === 'ar'}"><b>${t('la_ar')}</b><small>${t('la_ars')}</small></button><button class="opt" data-a="pl" data-v="en" aria-pressed="${S.pl === 'en'}"><b>${t('la_en')}</b><small>${t('la_ens')}</small></button></div>` + `<h2 class="sub">${t('mn_h')}</h2><div class="opts">` + [['auto', 'mn_auto'], ['hijri', 'mn_hj'], ['greg', 'mn_gr'], ['both', 'mn_both']].map(([v, k]) => `<button class="opt" data-a="mn" data-v="${v}" aria-pressed="${S.mn === v}"><b>${t(k)}</b><small>${t(k + 's')}</small></button>`).join('') + '</div>' + acts(btn('go-days', t('next')));
   if (s === 'place') {
