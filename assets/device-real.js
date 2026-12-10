@@ -109,4 +109,46 @@ class RealDevice {
   }
 }
 
+// The panel's own messages (its log over USB), for the first-day test and for
+// pasting into a bug report. Restarts the panel first (as esptool does for the
+// ESP32-S3's own USB), so the log starts at the beginning. Writes nothing to
+// the panel. Returns a function that stops reading.
+export async function readMessages(onLine) {
+  const port = await navigator.serial.requestPort({ filters: FILTERS });
+  await port.open({ baudRate: 115200 });
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  try {
+    await port.setSignals({ dataTerminalReady: false, requestToSend: true });
+    await pause(100);
+    await port.setSignals({ dataTerminalReady: false, requestToSend: false });
+  } catch (_) { /* some bridges have no reset lines */ }
+  let stopped = false, reader = null, line = '';
+  const dec = new TextDecoder();
+  (async () => {
+    while (!stopped) {
+      try {
+        reader = port.readable.getReader();
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          line += dec.decode(value, { stream: true });
+          const parts = line.split(/\r?\n/);
+          line = parts.pop();
+          for (const p of parts) onLine(p.replace(/\x1b\[[0-9;]*m/g, ''));
+        }
+      } catch (_) {
+        await pause(300);  // the panel restarted: its USB comes back by itself
+      } finally {
+        try { reader && reader.releaseLock(); } catch (_) { /* gone */ }
+      }
+      if (!port.readable) break;
+    }
+  })();
+  return async () => {
+    stopped = true;
+    try { await reader.cancel(); } catch (_) { /* gone */ }
+    try { await port.close(); } catch (_) { /* gone */ }
+  };
+}
+
 export const SIZE_16MB = 16 * MB;

@@ -6,7 +6,7 @@
 import { T } from './strings.js';
 import { T2 } from './strings-page.js';
 import { md5hex } from './md5.js';
-import { connectReal, webSerialAvailable } from './device-real.js';
+import { connectReal, webSerialAvailable, readMessages } from './device-real.js';
 import { connectPractice } from './device-practice.js';
 import { loadPublished, fromFile, practiceFirmware, BadFirmware } from './firmware.js';
 import { panelView } from './panel.js';
@@ -35,7 +35,7 @@ const fresh = () => ({
 });
 const S = {
   mode: 'install', step: 'start', practice: false, dev: null, conn: 'idle', connErr: '', dlg: false,
-  fw: { st: 'idle', src: null, err: '' }, devopen: false, logOpen: false, copied: false, cityList: CITIES,
+  fw: { st: 'idle', src: null, err: '' }, devopen: false, logOpen: false, copied: false, cityList: CITIES, msgStop: null,
   ...fresh(),
 };
 
@@ -50,6 +50,25 @@ function log(s, noNewline) {
   if (el) { el.textContent = LOG.join('\n'); el.scrollTop = el.scrollHeight; }
 }
 log(`NOTE4 Home install page. ${navigator.userAgent}`);
+
+/* ---------- the panel's own messages (For developers) ---------- */
+async function startMessages() {
+  if (!webSerialAvailable()) return;
+  if (S.dev) { await S.dev.close(); S.dev = null; }  // the port can only be open once
+  try {
+    log('--- Panel messages ---');
+    const stop = await readMessages((line) => log('panel: ' + line));
+    set({ msgStop: stop, devopen: true, logOpen: true });
+  } catch (e) {
+    log(`Panel messages: ${e && e.message}`);
+  }
+}
+async function stopMessages() {
+  const stop = S.msgStop;
+  set({ msgStop: null });
+  if (stop) await stop();
+  log('--- End of panel messages ---');
+}
 
 /* ---------- backups remembered by this browser, one per panel (by its MAC) ---------- */
 const practiceBackups = {};
@@ -106,6 +125,7 @@ function devBox() {
   return `<details class="devx" data-a="devd" ${S.devopen ? 'open' : ''}><summary>${t('dev')}</summary><p>${t('devp')}</p>`
     + `<div class="devrow">${btn('devtest', t('dev_test'), 'sec', busy ? 'disabled' : '')}${btn('devfile', t('dev_file'), 'sec', busy ? 'disabled' : '')}</div>`
     + (S.fw.src ? `<p class="hint">${t('dev_using')} ${srcLabel(S.fw.src)}</p>` : '')
+    + (S.practice ? '' : `<p class="hint">${t('dev_msgp')}</p><div class="devrow">${S.msgStop ? btn('devmsgstop', t('dev_msgstop'), 'sec') : btn('devmsg', t('dev_msg'), 'sec', busy ? 'disabled' : '')}</div>`)
     + '</details>';
 }
 
@@ -586,6 +606,8 @@ document.addEventListener('click', (e) => {
     case 'inst': runInstall(); break;
     case 'devtest': S.devopen = true; loadTest(); break;
     case 'devfile': S.devopen = true; document.getElementById('fwfile').click(); break;
+    case 'devmsg': startMessages(); break;
+    case 'devmsgstop': stopMessages(); break;
     case 'rspick': document.getElementById('rsfile').click(); break;
     case 'rs': runRestore(); break;
     case 'copylog': navigator.clipboard.writeText(LOG.join('\n')).then(() => { set({ copied: true }); setTimeout(() => set({ copied: false }), 2000); }); break;
