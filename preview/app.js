@@ -136,7 +136,7 @@
 
   // What the panel sends after a press: the bridge answers lights in about a
   // third of a second, Sensibo in about 1.5 s. Updates run as the panel will.
-  const KIND = ['', 'light', 'all lights', 'scene', 'AC', 'setting saved', 'rejoin Wi-Fi', 'check for updates', 'install update', 'setup network on', 'setup network off', 'set up again'];
+  const KIND = ['', 'light', 'all lights', 'scene', 'AC', 'setting saved', 'rejoin Wi-Fi', 'check for updates', 'install update', 'setup network on', 'setup network off', 'set up again', 'skip setup step'];
   function logSent(t) {
     const li = document.createElement('li');
     li.textContent = t;
@@ -152,6 +152,7 @@
       else if (kind === 4) setTimeout(done, 1500);
       else if (kind === 7) setTimeout(() => { $('updAvail').checked = true; $('updAvail').onchange(); logSent('← 0.2.0 is available'); }, 1300);
       else if (kind === 8) installUpdate();
+      else if (kind === 12) setTimeout(() => { M._sim_setup(+room ? 8 : 7); draw(); }, 400);  // the phone moves on: Hue to AC, AC to language
     }
   }
   async function installUpdate() {
