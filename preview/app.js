@@ -152,7 +152,7 @@
       else if (kind === 4) setTimeout(done, 1500);
       else if (kind === 7) setTimeout(() => { $('updAvail').checked = true; $('updAvail').onchange(); logSent('← 0.2.0 is available'); }, 1300);
       else if (kind === 8) installUpdate();
-      else if (kind === 12) setTimeout(() => { M._sim_setup(+room ? 8 : 7); draw(); }, 400);  // the phone moves on: Hue to AC, AC to language
+      else if (kind === 12) setTimeout(() => { M._sim_setup(+room ? 11 : 7); draw(); }, 400);  // the phone moves on: Hue to AC, AC to Location
     }
   }
   async function installUpdate() {
