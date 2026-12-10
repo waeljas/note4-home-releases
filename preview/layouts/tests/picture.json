@@ -31,7 +31,7 @@
       ]
     },
     {
-      "name": "desert 1x1",
+      "name": "corniche 1x1",
       "cards": [
         {
           "type": "picture",
@@ -39,7 +39,7 @@
           "row": 0,
           "cols": 1,
           "rows": 1,
-          "look": "desert"
+          "look": "corniche"
         }
       ]
     },
@@ -70,7 +70,7 @@
       ]
     },
     {
-      "name": "oasis 1x1",
+      "name": "tarut 1x1",
       "cards": [
         {
           "type": "picture",
@@ -78,12 +78,12 @@
           "row": 0,
           "cols": 1,
           "rows": 1,
-          "look": "oasis"
+          "look": "tarut"
         }
       ]
     },
     {
-      "name": "mountains 1x1",
+      "name": "harbour 1x1",
       "cards": [
         {
           "type": "picture",
@@ -91,7 +91,7 @@
           "row": 0,
           "cols": 1,
           "rows": 1,
-          "look": "mountains"
+          "look": "harbour"
         }
       ]
     },
@@ -122,7 +122,7 @@
       ]
     },
     {
-      "name": "desert 2x1",
+      "name": "corniche 2x1",
       "cards": [
         {
           "type": "picture",
@@ -130,7 +130,7 @@
           "row": 0,
           "cols": 2,
           "rows": 1,
-          "look": "desert"
+          "look": "corniche"
         }
       ]
     },
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "name": "oasis 2x1",
+      "name": "tarut 2x1",
       "cards": [
         {
           "type": "picture",
@@ -169,12 +169,12 @@
           "row": 0,
           "cols": 2,
           "rows": 1,
-          "look": "oasis"
+          "look": "tarut"
         }
       ]
     },
     {
-      "name": "mountains 2x1",
+      "name": "harbour 2x1",
       "cards": [
         {
           "type": "picture",
@@ -182,7 +182,7 @@
           "row": 0,
           "cols": 2,
           "rows": 1,
-          "look": "mountains"
+          "look": "harbour"
         }
       ]
     },
@@ -213,7 +213,7 @@
       ]
     },
     {
-      "name": "desert 2x2",
+      "name": "corniche 2x2",
       "cards": [
         {
           "type": "picture",
@@ -221,7 +221,7 @@
           "row": 0,
           "cols": 2,
           "rows": 2,
-          "look": "desert"
+          "look": "corniche"
         }
       ]
     },
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "name": "oasis 2x2",
+      "name": "tarut 2x2",
       "cards": [
         {
           "type": "picture",
@@ -260,12 +260,12 @@
           "row": 0,
           "cols": 2,
           "rows": 2,
-          "look": "oasis"
+          "look": "tarut"
         }
       ]
     },
     {
-      "name": "mountains 2x2",
+      "name": "harbour 2x2",
       "cards": [
         {
           "type": "picture",
@@ -273,7 +273,7 @@
           "row": 0,
           "cols": 2,
           "rows": 2,
-          "look": "mountains"
+          "look": "harbour"
         }
       ]
     },
@@ -304,7 +304,7 @@
       ]
     },
     {
-      "name": "desert 4x1",
+      "name": "corniche 4x1",
       "cards": [
         {
           "type": "picture",
@@ -312,7 +312,7 @@
           "row": 0,
           "cols": 4,
           "rows": 1,
-          "look": "desert"
+          "look": "corniche"
         }
       ]
     },
@@ -343,7 +343,7 @@
       ]
     },
     {
-      "name": "oasis 4x1",
+      "name": "tarut 4x1",
       "cards": [
         {
           "type": "picture",
@@ -351,12 +351,12 @@
           "row": 0,
           "cols": 4,
           "rows": 1,
-          "look": "oasis"
+          "look": "tarut"
         }
       ]
     },
     {
-      "name": "mountains 4x1",
+      "name": "harbour 4x1",
       "cards": [
         {
           "type": "picture",
@@ -364,7 +364,7 @@
           "row": 0,
           "cols": 4,
           "rows": 1,
-          "look": "mountains"
+          "look": "harbour"
         }
       ]
     },
@@ -395,7 +395,7 @@
       ]
     },
     {
-      "name": "desert 4x2",
+      "name": "corniche 4x2",
       "cards": [
         {
           "type": "picture",
@@ -403,7 +403,7 @@
           "row": 0,
           "cols": 4,
           "rows": 2,
-          "look": "desert"
+          "look": "corniche"
         }
       ]
     },
@@ -434,7 +434,7 @@
       ]
     },
     {
-      "name": "oasis 4x2",
+      "name": "tarut 4x2",
       "cards": [
         {
           "type": "picture",
@@ -442,12 +442,12 @@
           "row": 0,
           "cols": 4,
           "rows": 2,
-          "look": "oasis"
+          "look": "tarut"
         }
       ]
     },
     {
-      "name": "mountains 4x2",
+      "name": "harbour 4x2",
       "cards": [
         {
           "type": "picture",
@@ -455,7 +455,7 @@
           "row": 0,
           "cols": 4,
           "rows": 2,
-          "look": "mountains"
+          "look": "harbour"
         }
       ]
     },
@@ -486,7 +486,7 @@
       ]
     },
     {
-      "name": "desert 2x3",
+      "name": "corniche 2x3",
       "cards": [
         {
           "type": "picture",
@@ -494,7 +494,7 @@
           "row": 0,
           "cols": 2,
           "rows": 3,
-          "look": "desert"
+          "look": "corniche"
         }
       ]
     },
@@ -525,7 +525,7 @@
       ]
     },
     {
-      "name": "oasis 2x3",
+      "name": "tarut 2x3",
       "cards": [
         {
           "type": "picture",
@@ -533,12 +533,12 @@
           "row": 0,
           "cols": 2,
           "rows": 3,
-          "look": "oasis"
+          "look": "tarut"
         }
       ]
     },
     {
-      "name": "mountains 2x3",
+      "name": "harbour 2x3",
       "cards": [
         {
           "type": "picture",
@@ -546,7 +546,7 @@
           "row": 0,
           "cols": 2,
           "rows": 3,
-          "look": "mountains"
+          "look": "harbour"
         }
       ]
     },
@@ -577,7 +577,7 @@
       ]
     },
     {
-      "name": "desert 4x3",
+      "name": "corniche 4x3",
       "cards": [
         {
           "type": "picture",
@@ -585,7 +585,7 @@
           "row": 0,
           "cols": 4,
           "rows": 3,
-          "look": "desert"
+          "look": "corniche"
         }
       ]
     },
@@ -616,7 +616,7 @@
       ]
     },
     {
-      "name": "oasis 4x3",
+      "name": "tarut 4x3",
       "cards": [
         {
           "type": "picture",
@@ -624,12 +624,12 @@
           "row": 0,
           "cols": 4,
           "rows": 3,
-          "look": "oasis"
+          "look": "tarut"
         }
       ]
     },
     {
-      "name": "mountains 4x3",
+      "name": "harbour 4x3",
       "cards": [
         {
           "type": "picture",
@@ -637,7 +637,7 @@
           "row": 0,
           "cols": 4,
           "rows": 3,
-          "look": "mountains"
+          "look": "harbour"
         }
       ]
     }
