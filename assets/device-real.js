@@ -4,6 +4,7 @@
 
 import { ESPLoader, Transport } from '../vendor/esptool-js/esptool.js';
 import { md5hex } from './md5.js';
+import { Listener, restartFromFlasher, seenRunning, OURS, ANY_SOFTWARE, DOWNLOAD_MODE } from './restart.js';
 
 const MB = 1024 * 1024;
 const CHUNK = 256 * 1024; // esptool-js copies its buffer on every packet, so read in pieces
@@ -35,7 +36,7 @@ export async function connectReal(log) {
   const mac = await loader.chip.readMac(loader);
   const size = await loader.detectFlashSize();
   const flashMB = size ? parseInt(size, 10) : 0;
-  const dev = new RealDevice(loader, transport);
+  const dev = new RealDevice(loader, transport, log);
   dev.info = { chip, name, features: Array.isArray(features) ? features.join(', ') : String(features), mac, flashMB };
   log(`Connected: ${chip}, ${dev.info.features}, flash ${size}, MAC ${mac}`);
   if (name !== 'ESP32-S3') throw Object.assign(new Error(`This is a ${name}, not a NOTE4 (ESP32-S3).`), { code: 'wrong-chip', dev });
@@ -44,7 +45,8 @@ export async function connectReal(log) {
 }
 
 class RealDevice {
-  constructor(loader, transport) {
+  constructor(loader, transport, log) {
+    this.log = log;
     this.loader = loader;
     this.transport = transport;
     this.practice = false;
@@ -99,9 +101,23 @@ class RealDevice {
     }
   }
 
-  async restart() {
-    try { await this.loader.after('hard_reset'); } catch (e) { this.loader.info('Restart: ' + e.message); }
-    await this.close();
+  reboot(onLine) {
+    return restartFromFlasher({
+      loader: this.loader, port: this.transport.device, disconnect: () => this.close(),
+      log: this.log, onLine,
+    });
+  }
+
+  // Restarts the panel and waits until its software is seen running (ours after
+  // an install, any after a restore). If it isn't, keeps listening: onSeen is
+  // called when it starts later, for example after the reset hole is pressed.
+  async restart({ anySoftware, onSeen }) {
+    const expect = anySoftware ? ANY_SOFTWARE : OURS;
+    const l = await this.reboot((s) => this.log('panel: ' + s));
+    if (await seenRunning(l, expect)) { await l.stop(); return { ok: true, stop() {} }; }
+    this.log('Restart: the panel was not seen starting');
+    l.waitFor(expect, 0).then(async (s) => { if (s) { await l.stop(); onSeen(); } });
+    return { ok: false, stop: () => l.stop() };
   }
 
   async close() {
@@ -110,45 +126,16 @@ class RealDevice {
 }
 
 // The panel's own messages (its log over USB), for the first-day test and for
-// pasting into a bug report. Restarts the panel first (as esptool does for the
-// ESP32-S3's own USB), so the log starts at the beginning. Writes nothing to
-// the panel. Returns a function that stops reading.
-export async function readMessages(onLine) {
+// pasting into a bug report. Restarts the panel first, so the log starts at the
+// beginning. Writes nothing to the panel. dev: the panel if it is connected (it
+// is then in download mode). Returns a function that stops reading.
+export async function readMessages(onLine, dev, onDownloadMode) {
+  const line = (s) => { onLine(s); if (DOWNLOAD_MODE.test(s)) onDownloadMode(); };
+  if (dev) { const l = await dev.reboot(line); return () => l.stop(); }
   const port = await navigator.serial.requestPort({ filters: FILTERS });
-  await port.open({ baudRate: 115200 });
-  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
-  try {
-    await port.setSignals({ dataTerminalReady: false, requestToSend: true });
-    await pause(100);
-    await port.setSignals({ dataTerminalReady: false, requestToSend: false });
-  } catch (_) { /* some bridges have no reset lines */ }
-  let stopped = false, reader = null, line = '';
-  const dec = new TextDecoder();
-  (async () => {
-    while (!stopped) {
-      try {
-        reader = port.readable.getReader();
-        for (;;) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          line += dec.decode(value, { stream: true });
-          const parts = line.split(/\r?\n/);
-          line = parts.pop();
-          for (const p of parts) onLine(p.replace(/\x1b\[[0-9;]*m/g, ''));
-        }
-      } catch (_) {
-        await pause(300);  // the panel restarted: its USB comes back by itself
-      } finally {
-        try { reader && reader.releaseLock(); } catch (_) { /* gone */ }
-      }
-      if (!port.readable) break;
-    }
-  })();
-  return async () => {
-    stopped = true;
-    try { await reader.cancel(); } catch (_) { /* gone */ }
-    try { await port.close(); } catch (_) { /* gone */ }
-  };
+  const l = new Listener(port, line);
+  await l.pulse();
+  return () => l.stop();
 }
 
 export const SIZE_16MB = 16 * MB;

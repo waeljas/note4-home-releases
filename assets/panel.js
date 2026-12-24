@@ -59,9 +59,10 @@ export function panelView(S, t, pt) {
     return svg(b);
   };
 
+  if (S.inst.st === 'help' || S.rs.st === 'help') return { svg: factory(), cap: ['c_hole', 'c_holed'] };
   // Only Practice mode pretends to know what the panel shows after install.
   const after = S.practice && S.mode === 'install' && (S.inst.st === 'done' || !['start', 'connect', 'backup', 'install'].includes(S.step));
-  if (!after) return { svg: factory(), cap: S.inst.st === 'done' || ['write', 'erase', 'check'].includes(S.inst.st) ? ['c_keep', 'c_keepd'] : ['c_factory', 'c_factoryd'] };
+  if (!after) return { svg: factory(), cap: S.inst.st === 'done' || ['write', 'erase', 'check', 'restart'].includes(S.inst.st) ? ['c_keep', 'c_keepd'] : ['c_factory', 'c_factoryd'] };
 
   const st = S.step;
   // Phone first: after Install the panel waits on the phone welcome screen.

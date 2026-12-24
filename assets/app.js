@@ -37,7 +37,7 @@ const fresh = () => ({
 });
 const S = {
   mode: 'install', step: 'start', practice: false, dev: null, conn: 'idle', connErr: '', dlg: false,
-  fw: { st: 'idle', src: null, err: '' }, devopen: false, logOpen: false, copied: false, cityList: CITIES, msgStop: null,
+  fw: { st: 'idle', src: null, err: '' }, devopen: false, logOpen: false, copied: false, cityList: CITIES, msgStop: null, watch: null,
   ...fresh(),
 };
 
@@ -56,10 +56,12 @@ log(`NOTE4 Home install page. ${navigator.userAgent}`);
 /* ---------- the panel's own messages (For developers) ---------- */
 async function startMessages() {
   if (!webSerialAvailable()) return;
-  if (S.dev) { await S.dev.close(); S.dev = null; }  // the port can only be open once
+  await stopWatch();
+  const dev = S.dev;  // already connected: restart that one, no need to choose it again
+  S.dev = null;
   try {
     log('--- Panel messages ---');
-    const stop = await readMessages((line) => log('panel: ' + line));
+    const stop = await readMessages((line) => log('panel: ' + line), dev, () => log(TEXT.dl_mode.join(' / ')));
     set({ msgStop: stop, devopen: true, logOpen: true });
   } catch (e) {
     log(`Panel messages: ${e && e.message}`);
@@ -70,6 +72,31 @@ async function stopMessages() {
   set({ msgStop: null });
   if (stop) await stop();
   log('--- End of panel messages ---');
+}
+
+/* ---------- after an install or restore: still waiting to see the panel start ---------- */
+async function stopWatch() {
+  const w = S.watch;
+  S.watch = null;
+  if (w) await w.stop();
+}
+// Restarts the panel; job is S.inst or S.rs. "done" only once its software was
+// seen running; until then "help" shows how to restart it by hand.
+async function restartAndSee(job, dev, anySoftware, doneLog) {
+  job.st = 'restart'; job.pct = 98; job.byHand = false; render();
+  if (!S.practice) S.dev = null;
+  const done = () => { S.watch = null; Object.assign(job, { st: 'done', pct: 100 }); S.flash = 1; log(doneLog); };
+  const w = await dev.restart({ anySoftware, onSeen: () => { if (job.st === 'help') { done(); render(); } } });
+  if (w.ok) done();
+  else { S.watch = w; job.st = 'help'; }
+}
+// The person says the screen changed, though the page didn't see it.
+async function byHand(job) {
+  await stopWatch();
+  log('The person confirmed that the panel started');
+  Object.assign(job, { st: 'done', pct: 100, byHand: true });
+  S.flash = 1;
+  render();
 }
 
 /* ---------- backups remembered by this browser, one per panel (by its MAC) ---------- */
@@ -165,6 +192,12 @@ function backupView() {
   return h + acts(btn(next, t('next'), 'pri', S.second ? '' : 'disabled'));
 }
 
+// Shown when the panel wasn't seen starting: the reset hole, and the page notices by itself.
+function helpView(a, text) {
+  return ok(t(text)) + `<div class="warn"><b>${t('rh_h')}</b><ol class="rh"><li>${t('rh_1')}</li><li>${t('rh_2')}</li><li>${t('rh_3')}</li></ol><p style="margin:8px 0 0">${spin} ${t('rh_wait')}</p></div>`
+    + `<p class="hint">${t('rh_else')}</p>` + acts(btn(a, t('rh_ok'), 'sec'));
+}
+
 function installView() {
   const i = S.inst, src = S.fw.src;
   let h = `<h1>${t('in_h')}</h1>`;
@@ -181,9 +214,10 @@ function installView() {
     h += bar(i.pct, `<b>${t(phase)}</b>`);
     if (i.kind) h += `<p class="hint">${t(i.kind === 'update' ? 'in_upd' : 'in_first')}</p>`;
   }
+  if (i.st === 'help') return h + helpView('insthand', 'rh_in') + devBox();
   if (i.st === 'err') h += err(`${t('in_err')}<br><span class="mono">${esc(i.err)}</span>`);
   if (i.st === 'done') {
-    h += ok(S.practice ? t('in_done') : t('in_donex'));
+    h += ok(S.practice ? t('in_done') : i.byHand ? t('in_doneh') : t('in_donex'));
     // Phone first: the phone is the big button; the computer is the second way.
     h += `<p style="font-weight:700;margin:22px 0 0">${t('in_two')}</p><div class="acts" style="margin-top:10px;flex-direction:column;align-items:stretch;max-width:420px">${btn('go-handoff', t('in_phone'))}<p class="hint" style="margin:2px 0 6px">${t('in_phoned')}</p>${btn('go-lang', t('in_here'), 'sec')}</div>`;
     return h;
@@ -202,9 +236,10 @@ function restoreView() {
   let h = `<h1>${t('rs_h')}</h1><p class="lede">${t('rs_p2')}</p>`;
   if (r.st === 'write' || r.st === 'erase' || r.st === 'check' || r.st === 'restart' || r.st === 'done') {
     h += `<div class="srcc"><span class="file">${esc(r.name)}</span></div>` + bar(r.pct, `<b>${t({ erase: 'ph2', write: 'ph3', check: 'ph4', restart: 'ph5', done: 'ph5' }[r.st])}</b>`);
-    if (r.st === 'done') h += ok(S.practice ? t('rs_ok') : t('rs_okx')) + acts(btn('tomode-install', t('m_install'), 'sec'));
+    if (r.st === 'done') h += ok(S.practice ? t('rs_ok') : r.byHand ? t('rs_okh') : t('rs_okx')) + acts(btn('tomode-install', t('m_install'), 'sec'));
     return h;
   }
+  if (r.st === 'help') return h + `<div class="srcc"><span class="file">${esc(r.name)}</span></div>` + helpView('rshand', 'rh_rs');
   h += acts(btn('rspick', t('rs_pick'), r.data ? 'sec' : 'pri'));
   if (r.err) h += err(r.err);
   if (r.data) {
@@ -345,6 +380,7 @@ function render() {
   const gw = S.practice && S.step === 'handoff' && S.ho === 'welcome', qw = S.practice && S.step === 'handoff' && S.ho === 'qr';
   document.getElementById('bF').className = 'fbtn' + (gw ? ' hint' : '');
   document.getElementById('bD').className = 'sbtn dn' + (qw ? ' hint' : '');
+  document.getElementById('rh').hidden = S.inst.st !== 'help' && S.rs.st !== 'help';
   const u = document.getElementById('usb');
   u.className = 'usb' + (S.dev ? ' on' : '');
   u.querySelector('span').textContent = S.dev ? (S.practice ? t('usb_pr') : t('usb_on')) : t('usb_off');
@@ -357,9 +393,11 @@ const isBusy = () => S.conn === 'busy' || ['read', 'check'].includes(S.bk.st) ||
 
 /* ---------- connect ---------- */
 async function connect() {
+  await stopWatch();  // the port can only be open once
+  if (S.msgStop) await stopMessages();
   set({ conn: 'busy', connErr: '' });
   try {
-    const dev = S.practice ? connectPractice(log, { speed: SPEED }) : await connectReal(log);
+    const dev = S.practice ? connectPractice(log, { speed: SPEED, stuck: params.get('stuck') === '1' }) : await connectReal(log);
     set({ dev, conn: 'idle', redo: false, second: false, bk: fresh().bk });
   } catch (e) {
     log(`Connect failed: ${e && e.message}`);
@@ -511,12 +549,8 @@ async function runInstall() {
     log(`Install ${src.version}: ${kind === 'update' ? 'update, settings kept' : 'first install, erasing everything'}`);
     const map = phasePct(kind === 'first');
     await dev.write(src.parts, { eraseAll: kind === 'first' }, (ph, f) => { i.st = ph; i.pct = map[ph](f); later(); });
-    i.st = 'restart'; i.pct = 98; render();
-    await dev.restart();
-    if (!S.practice) S.dev = null;
-    Object.assign(i, { st: 'done', pct: 100 });
-    S.flash = 1;
-    log('Install finished and checked');
+    log('Install: written and checked');
+    await restartAndSee(i, dev, false, 'Install finished: NOTE4 Home is running on the panel');
   } catch (e) {
     log(`Install failed: ${e && e.message}`);
     Object.assign(i, { st: 'err', err: e && e.message || String(e) });
@@ -550,11 +584,8 @@ async function runRestore() {
     log(`Restore ${r.name} at 0x0${erase ? ', erasing everything first' : ''}`);
     const map = phasePct(erase);
     await dev.write([{ data: r.data, address: 0 }], { eraseAll: erase }, (ph, f) => { r.st = ph; r.pct = map[ph](f); later(); });
-    r.st = 'restart'; r.pct = 98; render();
-    await dev.restart();
-    if (!S.practice) S.dev = null;
-    Object.assign(r, { st: 'done', pct: 100 });
-    log('Restore finished and checked');
+    log('Restore: written and checked');
+    await restartAndSee(r, dev, true, 'Restore finished: the panel started');
   } catch (e) {
     log(`Restore failed: ${e && e.message}`);
     Object.assign(r, { st: 'err', rerr: e && e.message || String(e) });
@@ -564,6 +595,7 @@ async function runRestore() {
 
 /* ---------- modes ---------- */
 async function enterPractice() {
+  await stopWatch();
   if (S.dev && !S.practice) await S.dev.close();
   Object.assign(S, fresh(), { practice: true, dev: null, mode: S.mode, step: 'connect', connErr: '', fw: { st: 'idle', src: null, err: '' } });
   log('--- Practice mode ---');
@@ -572,6 +604,7 @@ async function enterPractice() {
   window.scrollTo({ top: 0 });
 }
 function leavePractice() {
+  stopWatch();
   Object.assign(S, fresh(), { practice: false, dev: null, step: 'start', connErr: '', fw: { st: 'idle', src: null, err: '' } });
   log('--- Practice mode ended ---');
   lastPanel = '';
@@ -579,6 +612,7 @@ function leavePractice() {
 }
 function switchMode(m) {
   if (isBusy()) return;
+  stopWatch();
   Object.assign(S, { mode: m, step: S.dev ? 'connect' : 'start', rs: fresh().rs, inst: fresh().inst, bk: fresh().bk, redo: false });
   lastPanel = '';
   render();
@@ -621,6 +655,8 @@ document.addEventListener('click', (e) => {
     case 'redo': set({ redo: true, bk: fresh().bk, second: false }); break;
     case 'save': saveBackup(); break;
     case 'inst': runInstall(); break;
+    case 'insthand': byHand(S.inst); break;
+    case 'rshand': byHand(S.rs); break;
     case 'devtest': S.devopen = true; loadTest(); break;
     case 'devfile': S.devopen = true; document.getElementById('fwfile').click(); break;
     case 'devmsg': startMessages(); break;

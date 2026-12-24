@@ -10,7 +10,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // The pretend panel keeps its memory while the page is open, like a real one.
 let flash = null;
 
-export function connectPractice(log, { speed = 1 } = {}) {
+export function connectPractice(log, { speed = 1, stuck = false } = {}) {
   if (!flash) {
     flash = new Uint8Array(16 * MB).fill(0xff);
     // Some recognisable "factory" content: a boot header and patterned data.
@@ -18,7 +18,7 @@ export function connectPractice(log, { speed = 1 } = {}) {
     let x = 12345;
     for (let i = 16; i < 3 * MB; i++) { x = (x * 1103515245 + 12345) >>> 0; flash[i] = x >>> 24; }
   }
-  const dev = new PracticeDevice(flash, log, speed);
+  const dev = new PracticeDevice(flash, log, speed, stuck);
   dev.info = { chip: 'ESP32-S3 (QFN56) (revision v0.2)', name: 'ESP32-S3', features: 'Wi-Fi, BLE, Embedded PSRAM 8MB (practice)', mac: 'PRACTICE', flashMB: 16 };
   log('Practice mode: a pretend panel. Nothing is sent to a real device.');
   log(`Connected: ${dev.info.chip}, flash 16MB`);
@@ -26,7 +26,8 @@ export function connectPractice(log, { speed = 1 } = {}) {
 }
 
 class PracticeDevice {
-  constructor(flash, log, speed) {
+  constructor(flash, log, speed, stuck) {
+    this.stuck = stuck; // for tests: the panel doesn't restart until "the reset hole is pressed"
     this.flash = flash;
     this.log = log;
     this.practice = true;
@@ -75,6 +76,11 @@ class PracticeDevice {
     }
   }
 
-  async restart() { await wait(400); this.log('Practice: panel restarted'); }
+  async restart({ onSeen }) {
+    await wait(400);
+    if (!this.stuck) { this.log('Practice: panel restarted'); return { ok: true, stop() {} }; }
+    window.practiceReset = onSeen;
+    return { ok: false, stop() { window.practiceReset = null; } };
+  }
   async close() {}
 }
