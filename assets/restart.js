@@ -30,7 +30,8 @@ async function lines(port, reset) {
 // Reads what the panel prints, and finds its USB port again whenever it goes
 // away and comes back (it does on every full restart).
 export class Listener {
-  constructor(port, onLine, serial = navigator.serial) {
+  constructor(port, onLine, serial = navigator.serial, quietMs = 6000) {
+    this.quietMs = this.patience = quietMs;
     this.port = port;
     this.onLine = onLine;
     this.serial = serial;
@@ -53,7 +54,7 @@ export class Listener {
   async open() {
     for (const p of await this.candidates()) {
       try {
-        await p.open({ baudRate: 115200 });
+        await p.open({ baudRate: 115200, bufferSize: 65536 });  // the start prints faster than the default 255 bytes can take
       } catch (_) { continue; } // not back yet
       this.port = p;
       // Opening may raise the lines; settle them so that closing can't restart
@@ -71,22 +72,32 @@ export class Listener {
       if (!ok) { await pause(200); continue; }
       this.isOpen = true;
       const dec = new TextDecoder();
-      let rest = '';
-      while (!this.stopped && this.port.readable) {
+      let rest = '', quiet = false;
+      while (!this.stopped && !quiet && this.port.readable) {
         const reader = this.reader = this.port.readable.getReader();
+        // On some computers the port goes silent when the panel's Wi-Fi starts,
+        // though the panel goes on. Opening it again brings the messages back,
+        // and doesn't restart the panel.
+        let timer = 0;
+        const wait = () => { clearTimeout(timer); timer = setTimeout(() => { quiet = true; reader.cancel().catch(() => {}); }, this.patience); };
         try {
+          wait();
           for (;;) {
             const { value, done } = await reader.read();
             if (done) break;
+            this.patience = this.quietMs;
+            wait();
             const parts = (rest + dec.decode(value, { stream: true })).split(/\r?\n/);
             rest = parts.pop();
             for (const s of parts) this.line(s.replace(/\x1b\[[0-9;]*m/g, ''));
           }
-        } catch (_) { /* unplugged or restarted */ } finally { reader.releaseLock(); }
+        } catch (_) { /* unplugged or restarted */ } finally { clearTimeout(timer); reader.releaseLock(); }
         await pause(50);
       }
       this.isOpen = false;
-      try { await this.port.close(); } catch (_) { /* gone */ }
+      if (quiet) this.patience = Math.min(this.patience * 2, 60000);  // nothing to say, perhaps: ask less often
+      // Closing a port that broke can wait for ever.
+      await Promise.race([this.port.close().catch(() => {}), pause(2000)]);
     }
   }
 
