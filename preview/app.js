@@ -136,7 +136,7 @@
 
   // What the panel sends after a press: the bridge answers lights in about a
   // third of a second, Sensibo in about 1.5 s. Updates run as the panel will.
-  const KIND = ['', 'light', 'all lights', 'scene', 'AC', 'setting saved', 'rejoin Wi-Fi', 'check for updates', 'install update', 'setup network on', 'setup network off', 'set up again', 'skip setup step'];
+  const KIND = ['', 'light', 'all lights', 'scene', 'AC', 'setting saved', 'rejoin Wi-Fi', 'check for updates', 'install update', 'setup network on', 'setup network off', 'cancel the Hue step', 'second code: done'];
   function logSent(t) {
     const li = document.createElement('li');
     li.textContent = t;
@@ -152,7 +152,7 @@
       else if (kind === 4) setTimeout(done, 1500);
       else if (kind === 7) setTimeout(() => { $('updAvail').checked = true; $('updAvail').onchange(); logSent('← 0.2.0 is available'); }, 1300);
       else if (kind === 8) installUpdate();
-      else if (kind === 12) setTimeout(() => { M._sim_setup(+room ? 11 : 7); draw(); }, 400);  // the phone moves on: Hue to AC, AC to Location
+      else if (kind === 11) setTimeout(() => { M._sim_setup(0); draw(); }, 400);
     }
   }
   async function installUpdate() {
@@ -255,9 +255,9 @@
   // The birthday is today: show the sleep screen.
   $('bToday').onclick = () => { $('bDate').value = $('date').value; $('bCal').value = '0'; showSleep(); };
   // Setup screens: the step and the Hue and AC details the phone would send.
-  const setupInfo = () => { M._sim_setup_info(+$('suPro').checked, +$('suLinked').checked, $('suCount').checked ? 30 : 0, +$('suAc').checked); draw(); };
-  for (const id of ['suPro', 'suCount', 'suLinked', 'suAc']) $(id).onchange = setupInfo;
-  $('setup').onchange = () => { M._sim_setup(+$('setup').value); send(); draw(); };
+  const setupInfo = () => { M._sim_setup_info(+$('suPro').checked, +$('suLinked').checked, $('suCount').checked ? 30 : 0, +$('suWhy').value, +!$('suLate').checked); draw(); };
+  for (const id of ['suPro', 'suCount', 'suLinked', 'suWhy', 'suLate']) $(id).onchange = setupInfo;
+  $('setup').onchange = () => { setupInfo(); M._sim_setup(+$('setup').value); send(); draw(); };
   $('battery').onchange = () => { const c = +$('battery').value; M._sim_set_battery(c === 2 ? 100 : 87, c, 0, 0); draw(); };
   $('radio').onchange = () => { M._sim_set_radio(+$('radio').value); draw(); };
   $('updAvail').onchange = () => { const [p] = str($('updAvail').checked ? '0.2.0' : ''); M._sim_set_update(p); M._free(p); draw(); };
