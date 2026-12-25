@@ -258,6 +258,7 @@
   const setupInfo = () => { M._sim_setup_info(+$('suPro').checked, +$('suLinked').checked, $('suCount').checked ? 30 : 0, +$('suAc').checked); draw(); };
   for (const id of ['suPro', 'suCount', 'suLinked', 'suAc']) $(id).onchange = setupInfo;
   $('setup').onchange = () => { M._sim_setup(+$('setup').value); send(); draw(); };
+  $('battery').onchange = () => { const c = +$('battery').value; M._sim_set_battery(c === 2 ? 100 : 87, c, 0, 0); draw(); };
   $('radio').onchange = () => { M._sim_set_radio(+$('radio').value); draw(); };
   $('updAvail').onchange = () => { const [p] = str($('updAvail').checked ? '0.2.0' : ''); M._sim_set_update(p); M._free(p); draw(); };
   $('months').onchange = () => { M._sim_set_months(+$('months').value); draw(); };
