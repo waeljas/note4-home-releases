@@ -41,9 +41,9 @@ kbd{border:1px solid #aaa;border-bottom-width:2px;border-radius:4px;padding:0 4p
   <div class="device">
     <canvas id="scr" width="400" height="300" aria-label="Panel screen · شاشة اللوحة"></canvas>
     <div class="btns">
-      <button id="bUp">▲ أعلى · Up</button>
-      <button id="bFront">● اختيار · Front</button>
-      <button id="bDown">▼ أسفل · Down</button>
+      <button id="bUp">▲ زر أعلى · Up</button>
+      <button id="bFront">● زر الاختيار · Select</button>
+      <button id="bDown">▼ زر أسفل · Down</button>
     </div>
     <p class="hint" id="refInfo" aria-live="polite"></p>
     <ol id="sent" class="hint" dir="ltr" style="margin:4px 0 0;padding-inline-start:18px"></ol>
@@ -126,7 +126,7 @@ kbd{border:1px solid #aaa;border-bottom-width:2px;border-radius:4px;padding:0 4p
         <label style="flex-direction:row;gap:4px;align-self:flex-end"><input type="checkbox" id="suAc">AC ✓</label>
       </div>
       <label style="flex-direction:row;gap:4px;margin-top:8px"><input type="checkbox" id="showRef" checked>أظهر كل تحديث للشاشة (كامل أو جزئي) · Show each screen refresh (full or partial)</label>
-      <p class="hint">تظهر شاشة السكون بعد 30 ثانية بلا ضغط (يتغيّر من الإعدادات: اضغط مطولًا على أعلى). · The sleep screen comes after 30 s with no press (change it in Settings: hold Up).</p>
+      <p class="hint">تظهر شاشة السكون بعد 30 ثانية بلا ضغط (يتغيّر من الإعدادات: زر أعلى مطوّلًا). · The sleep screen comes after 30 s with no press (change it in Settings: hold Up).</p>
     </div>
     <div class="box">
       <h2>الموقع · Location</h2>
@@ -143,6 +143,12 @@ kbd{border:1px solid #aaa;border-bottom-width:2px;border-radius:4px;padding:0 4p
         <option value="3">غائم · Cloudy</option>
         <option value="4">مطر · Rain</option>
         <option value="5">عاصفة رملية · Sandstorm</option>
+        <option value="6">غائم جزئيًا · Partly cloudy</option>
+        <option value="7">غائم جزئيًا ليلًا · Partly cloudy night</option>
+        <option value="8">ضباب · Fog</option>
+        <option value="9">ثلج · Snow</option>
+        <option value="10">عاصفة رعدية · Thunderstorm</option>
+        <option value="11">غبار · Dust</option>
       </select>
     </div>
     <div class="box">
@@ -166,8 +172,8 @@ kbd{border:1px solid #aaa;border-bottom-width:2px;border-radius:4px;padding:0 4p
     </div>
     <div class="box">
       <h2>الأزرار · Buttons</h2>
-      <p class="hint">أعلى وأسفل: البطاقة السابقة أو التالية، وبعد آخر بطاقة الصفحة التالية. زر الاختيار: تشغيل أو إطفاء. اضغط مطوّلًا (نصف ثانية) على زر الاختيار فوق بطاقة إضاءة لاختيار السطوع، أو فوق المكيف لاختيار الحرارة؛ ثم أعلى وأسفل للتغيير، وزر الاختيار للتأكيد، والضغط المطوّل للإلغاء، ويُغلق وحده بعد 10 ثوانٍ. اضغط مطولًا على أعلى للإعدادات (ومرة أخرى للرجوع)، وعلى أسفل لشاشة السكون؛ ثم أي زر يوقظ اللوحة. لوحة المفاتيح: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> (أبقِ المفتاح مضغوطًا للضغط المطوّل)</p>
-      <p class="hint" dir="ltr">Up and Down: previous or next card; past the last card, the next page. Front: switch on or off. Hold Front (half a second) on a light for the brightness picker, or on the AC for the temperature picker; then Up and Down change it, Front sends it, a hold cancels, and it closes by itself after 10 s. Hold Up: Settings (hold again to go back). Hold Down: the sleep screen; then any button wakes the panel. Keyboard: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> (keep the key down to hold)</p>
+      <p class="hint">أعلى وأسفل: البطاقة السابقة أو التالية، وبعد آخر بطاقة الصفحة التالية. زر الاختيار: تشغيل أو إطفاء. اضغط مطوّلًا (نصف ثانية) على زر الاختيار فوق بطاقة إضاءة لاختيار السطوع، أو فوق المكيف لاختيار الحرارة؛ ثم أعلى وأسفل للتغيير، وزر الاختيار للتأكيد، والضغط المطوّل للإلغاء، ويُغلق وحده بعد 10 ثوانٍ. زر أعلى مطوّلًا للإعدادات (ومرة أخرى للرجوع)، وعلى أسفل لشاشة السكون؛ ثم أي زر يوقظ اللوحة. لوحة المفاتيح: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> (أبقِ المفتاح مضغوطًا للضغط المطوّل)</p>
+      <p class="hint" dir="ltr">Up and Down: previous or next card; past the last card, the next page. Select: switch on or off. Hold Select (half a second) on a light for the brightness picker, or on the AC for the temperature picker; then Up and Down change it, Select sends it, Hold Up goes back without sending, and it closes by itself after 10 s. Hold Up: Settings; everywhere else it goes back. Hold Down: the sleep screen; then any button wakes the panel. Keyboard: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> (keep the key down to hold)</p>
     </div>
   </div>
 </main>
