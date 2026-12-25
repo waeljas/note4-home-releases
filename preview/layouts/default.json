@@ -17,7 +17,7 @@
           "row": 0,
           "cols": 2,
           "rows": 2,
-          "look": "postcard"
+          "look": "forecast"
         },
         {
           "type": "light",
@@ -205,7 +205,7 @@
           "row": 0,
           "cols": 4,
           "rows": 2,
-          "look": "poster"
+          "look": "forecast"
         },
         {
           "type": "prayer",

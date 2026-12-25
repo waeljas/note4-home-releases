@@ -13,7 +13,7 @@
   const LAYOUTS = [
     ['layouts/default.json', 'الصفحات الأولى · Starting pages'],
     ['layouts/evening.json', 'المساء · Evening'],
-    ...['light', 'all_lights', 'scene', 'ac_switch', 'ac_controls', 'room_climate', 'clock', 'weather', 'prayer', 'agenda', 'picture', 'note', 'wisdom']
+    ...['light', 'all_lights', 'scene', 'ac_switch', 'ac_controls', 'room_climate', 'clock', 'weather', 'prayer', 'agenda', 'picture', 'note', 'wisdom', 'air_purifier']
       .map(t => [`layouts/tests/${t}.json`, `اختبار: ${t} · Test: every size and look of ${t}`]),
   ];
   $('lay').innerHTML = LAYOUTS.map(([f, n]) => `<option value="${f}">${n}</option>`).join('');
