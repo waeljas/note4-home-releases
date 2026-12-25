@@ -113,22 +113,21 @@ kbd{border:1px solid #aaa;border-bottom-width:2px;border-radius:4px;padding:0 4p
       <div class="row" style="margin-top:8px">
         <label>شاشات الإعداد · Setup screens<select id="setup">
           <option value="0">— (لوحة التحكم · dashboard)</option>
-          <option value="2">ترحيب: أكمل من الهاتف · Welcome: finish on the phone</option>
-          <option value="1">ترحيب: أكمل على الكمبيوتر · Welcome: continue on the computer</option>
-          <option value="3">رمز الشبكة · Network QR code</option>
-          <option value="4">تم اتصال الجوال · Phone connected</option>
-          <option value="8">اختر اللغة · Choose a language</option>
-          <option value="5">متصلة بالشبكة · Online</option>
-          <option value="6">Philips Hue</option>
-          <option value="7">Sensibo</option>
-          <option value="11">الموقع · Location</option>
-          <option value="10">الأزرار · Buttons</option>
-          <option value="9">رمز تطبيق الجوال · Phone app code</option>
+          <option value="2">الرمز الأول · First code</option>
+          <option value="3">جوالك متصل · Phone connected</option>
+          <option value="5">الرمز الثاني · Second code</option>
+          <option value="4">Philips Hue</option>
+          <option value="1">ترحيب، بلا رمز · Welcome, code put away</option>
         </select></label>
         <label style="flex-direction:row;gap:4px;align-self:flex-end"><input type="checkbox" id="suPro">Bridge Pro</label>
         <label style="flex-direction:row;gap:4px;align-self:flex-end"><input type="checkbox" id="suCount">30 s</label>
         <label style="flex-direction:row;gap:4px;align-self:flex-end"><input type="checkbox" id="suLinked">Hue ✓</label>
-        <label style="flex-direction:row;gap:4px;align-self:flex-end"><input type="checkbox" id="suAc">AC ✓</label>
+        <label>السبب · Why<select id="suWhy">
+          <option value="0">لوحة جديدة · New panel</option>
+          <option value="1">تغيير الواي فاي · Change the Wi-Fi</option>
+          <option value="2">الشبكة مفقودة · Wi-Fi not found</option>
+        </select></label>
+        <label style="flex-direction:row;gap:4px;align-self:flex-end"><input type="checkbox" id="suLate">لم تُفتح الصفحة · Page didn’t open</label>
       </div>
       <label style="flex-direction:row;gap:4px;margin-top:8px"><input type="checkbox" id="showRef" checked>أظهر كل تحديث للشاشة (كامل أو جزئي) · Show each screen refresh (full or partial)</label>
       <p class="hint">تظهر شاشة السكون بعد 30 ثانية بلا ضغط (يتغيّر من الإعدادات: زر أعلى مطوّلًا). · The sleep screen comes after 30 s with no press (change it in Settings: hold Up).</p>

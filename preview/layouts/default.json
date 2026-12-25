@@ -25,8 +25,7 @@
           "row": 0,
           "cols": 1,
           "rows": 1,
-          "look": "tile",
-          "room": 0
+          "look": "tile"
         },
         {
           "type": "light",
@@ -34,8 +33,7 @@
           "row": 0,
           "cols": 1,
           "rows": 1,
-          "look": "tile",
-          "room": 1
+          "look": "tile"
         },
         {
           "type": "light",
@@ -43,8 +41,7 @@
           "row": 1,
           "cols": 1,
           "rows": 1,
-          "look": "tile",
-          "room": 2
+          "look": "tile"
         },
         {
           "type": "light",
@@ -52,8 +49,7 @@
           "row": 1,
           "cols": 1,
           "rows": 1,
-          "look": "tile",
-          "room": 3
+          "look": "tile"
         },
         {
           "type": "clock",
@@ -94,8 +90,7 @@
           "row": 0,
           "cols": 1,
           "rows": 2,
-          "look": "level",
-          "room": 0
+          "look": "level"
         },
         {
           "type": "light",
@@ -103,8 +98,7 @@
           "row": 0,
           "cols": 1,
           "rows": 2,
-          "look": "level",
-          "room": 1
+          "look": "level"
         },
         {
           "type": "light",
@@ -112,8 +106,7 @@
           "row": 0,
           "cols": 1,
           "rows": 2,
-          "look": "level",
-          "room": 2
+          "look": "level"
         },
         {
           "type": "light",
@@ -121,8 +114,7 @@
           "row": 0,
           "cols": 1,
           "rows": 2,
-          "look": "level",
-          "room": 3
+          "look": "level"
         },
         {
           "type": "scene",

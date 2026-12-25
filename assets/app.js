@@ -1,5 +1,5 @@
 // NOTE4 Home install page.
-// Steps: Connect, Back up (required once per panel), Install, then setup.
+// Steps: Connect, Back up (required once per panel), Install; then the phone does the setup.
 // The hard rule: nothing is written to a panel until a full 16 MB backup of it
 // has been read, checked against the panel, saved, and a second copy confirmed.
 
@@ -10,7 +10,6 @@ import { connectReal, webSerialAvailable, readMessages } from './device-real.js'
 import { connectPractice } from './device-practice.js';
 import { loadPublished, fromFile, practiceFirmware, BadFirmware } from './firmware.js';
 import { panelView } from './panel.js';
-import { CITIES } from './cities.js';
 
 const SIZE = 16 * 1024 * 1024;
 const TEXT = { ...T, ...T2 };
@@ -24,7 +23,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 // Phone first (Wael, 10 December 2026): after Install the phone is the main way;
 // the computer goes through the same steps, in the same order.
-const STEPS = ['connect', 'backup', 'install', 'lang', 'wifi', 'have', 'hue', 'sens', 'place', 'days', 'phone'];
+const STEPS = ['connect', 'backup', 'install', 'phone'];
 const RSTEPS = ['connect', 'backup', 'restore'];
 
 const fresh = () => ({
@@ -32,12 +31,11 @@ const fresh = () => ({
   second: false, redo: false,
   inst: { st: 'idle', pct: 0, kind: '', err: '' },
   rs: { st: 'idle', pct: 0, data: null, name: '', kind: '', known: null, sure: false, err: '' },
-  ho: 'welcome', via: 'pc', have: { hue: true, sens: true }, net: 0, pw: '', wf: 0, hue: 0, cd: 30, sk: '', se: 0, pl: 'ar',
-  city: 0, cq: '', mn: 'auto', bds: [{ name: '', date: '', cal: 'g' }], hol: { hny: true, ny: true, fitr: true, adha: true },
+  ho: 'code',
 });
 const S = {
   mode: 'install', step: 'start', practice: false, dev: null, conn: 'idle', connErr: '', dlg: false,
-  fw: { st: 'idle', src: null, err: '' }, devopen: false, logOpen: false, copied: false, cityList: CITIES, msgStop: null, watch: null,
+  fw: { st: 'idle', src: null, err: '' }, devopen: false, logOpen: false, copied: false, msgStop: null, watch: null,
   ...fresh(),
 };
 
@@ -217,9 +215,10 @@ function installView() {
   if (i.st === 'help') return h + helpView('insthand', 'rh_in') + devBox();
   if (i.st === 'err') h += err(`${t('in_err')}<br><span class="mono">${esc(i.err)}</span>`);
   if (i.st === 'done') {
-    h += ok(S.practice ? t('in_done') : i.byHand ? t('in_doneh') : t('in_donex'));
-    // Phone first: the phone is the big button; the computer is the second way.
-    h += `<p style="font-weight:700;margin:22px 0 0">${t('in_two')}</p><div class="acts" style="margin-top:10px;flex-direction:column;align-items:stretch;max-width:420px">${btn('go-handoff', t('in_phone'))}<p class="hint" style="margin:2px 0 6px">${t('in_phoned')}</p>${btn('go-lang', t('in_here'), 'sec')}</div>`;
+    h += ok(S.practice && i.kind !== 'update' ? t('in_done') : i.byHand ? t('in_doneh') : t('in_donex'));
+    // An update keeps the Wi-Fi and everything linked: nothing to set up.
+    if (i.kind === 'update') h += `<p class="hint">${t('up_p')}</p>` + acts(btn('reset', t('dn_new'), 'sec'));
+    else h += acts(btn('go-phone', t('next')));
     return h;
   }
   if (i.st === 'idle' || i.st === 'err') {
@@ -254,72 +253,10 @@ function restoreView() {
   return h;
 }
 
-const afterHave = () => (S.have.hue ? 'hue' : S.have.sens ? 'sens' : 'place');
-const afterHue = () => (S.have.sens ? 'sens' : 'place');
-function setupView(s) {
-  const h = setupStep(s);
-  // Practice of the phone way: the page stands in for the phone's setup page.
-  return S.via === 'phone' && ['lang', 'wifi', 'have', 'hue', 'sens', 'place', 'days'].includes(s) ? `<p class="onphone">${t('onphone')}</p>` + h : h;
-}
-function setupStep(s) {
-  // Wi-Fi, Hue, Sensibo, Language and Phone: Practice mode only until the firmware can do them.
-  if (s === 'later') return `<h1>${t('lt_h')}</h1><p class="lede">${t('lt_p')}</p>` + acts(btn('practice', t('pr_try'), 'pri'));
-  if (s === 'handoff') {
-    if (S.ho === 'joined') return `<h1>${t('hj_h')}</h1><p class="lede">${t('hj_p')}</p>` + acts(btn('go-lang', t('next')));
-    return `<h1>${t('ho_h')}</h1><p class="lede">${t('ho_p')}</p>` + ok(t('ho_n'))
-      + (S.practice ? `<p class="hint" style="font-weight:700;color:var(--ink)">${t('try_f')}</p>` + (S.ho === 'qr' ? acts(btn('pscan', t('pscan'), 'sec')) : '') : `<p class="hint">${t('ho_lt')}</p>`)
-      + acts(btn('reset', t('dn_new'), 'lnk'));
-  }
-  if (s === 'wifi') {
-    const nets = [['Home-WiFi', 'strong', 1], ['Home-WiFi-Guest', 'fair', 1], ['Home-WiFi-5G', 'g5', 0]];
-    let h = `<h1>${t('wf_h')}</h1><p class="lede">${t('wf_p')}</p><div class="nets">` + nets.map((n, i) => `<button class="net" data-a="net" data-i="${i}" aria-pressed="${S.net === i}" ${n[2] ? '' : 'disabled'}>${ic.wifi.replace('<svg', '<svg width="22" height="22"')}<span class="nm">${n[0]}</span><small>${t(n[1])}</small></button>`).join('') + '</div>';
-    if (S.wf === 2) return h + ok(t('wf_ok')) + acts(btn('go-have', t('next')));
-    h += `<label class="fl" for="pw">${t('pw')}</label><input class="in" id="pw" type="password" data-a="pw" value="${esc(S.pw)}" autocomplete="off"><p class="hint">${t('pwh')}</p>`;
-    return h + acts(btn('join', S.wf === 1 ? t('joining') : t('join'), 'pri', S.pw.length >= 8 && S.wf !== 1 ? '' : 'disabled'));
-  }
-  if (s === 'have') {
-    return `<h1>${t('hv_h')}</h1><p class="lede">${t('hv_p')}</p><div class="opts">` + [['hue', 'hv_hue', 'hv_hues'], ['sens', 'hv_se', 'hv_ses']]
-      .map(([k, a, b]) => `<button class="opt" data-a="have" data-k="${k}" aria-pressed="${S.have[k]}"><b>${t(a)}</b><small>${t(b)}</small></button>`).join('') + '</div>'
-      + acts(btn('go-' + afterHave(), t('next')));
-  }
-  if (s === 'hue') {
-    const h = `<h1>${t('hu_h')}</h1><p class="lede">${t('hu_p')}</p><ul class="req"><li>${ic.ok.replace('stroke-width="2.4"', 'stroke-width="2"')}<div><b>${t('hu_br')}</b><span class="file">192.168.1.20</span></div></li></ul>`;
-    if (!S.hue) return h + `<p class="hint">${t('hu_later')}</p>` + acts(btn('hue', t('hu_go')), btn('go-' + afterHue(), t('skip'), 'lnk'));
-    if (S.hue === 2) return h + `<p style="font-weight:700;font-size:20px;margin:0">${t('hu_press')}</p><p><span class="big">${S.cd}</span> ${t('hu_left')}</p>` + acts(btn('hueok', t('hu_sim'), 'sec'));
-    return h + ok(t('hu_ok')) + acts(btn('go-' + afterHue(), t('next')));
-  }
-  if (s === 'sens') {
-    const h = `<h1>${t('se_h')}</h1><p class="lede">${t('se_p')}</p><label class="fl" for="sk">${t('se_k')}</label><input class="in" id="sk" data-a="sk" value="${esc(S.sk)}" placeholder="aBcD1234" autocomplete="off"><p class="hint">${t('se_where')}</p>`;
-    if (S.se === 2) return h + ok(t('se_ok')) + acts(btn('go-place', t('next')));
-    return h + `<p class="hint">${t('se_later')}</p>` + acts(btn('se', S.se === 1 ? t('joining') : t('se_go'), 'pri', S.sk.length >= 6 && S.se !== 1 ? '' : 'disabled'), btn('go-place', t('skip'), 'lnk'));
-  }
-  if (s === 'lang') return `<h1>${t('la_h')}</h1><p class="lede">${t('la_p')}</p><div class="opts"><button class="opt" data-a="pl" data-v="ar" aria-pressed="${S.pl === 'ar'}"><b>${t('la_ar')}</b><small>${t('la_ars')}</small></button><button class="opt" data-a="pl" data-v="en" aria-pressed="${S.pl === 'en'}"><b>${t('la_en')}</b><small>${t('la_ens')}</small></button></div>` + `<h2 class="sub">${t('mn_h')}</h2><div class="opts">` + [['auto', 'mn_auto'], ['hijri', 'mn_hj'], ['greg', 'mn_gr'], ['both', 'mn_both']].map(([v, k]) => `<button class="opt" data-a="mn" data-v="${v}" aria-pressed="${S.mn === v}"><b>${t(k)}</b><small>${t(k + 's')}</small></button>`).join('') + '</div>' + acts(btn('go-wifi', t('next')));
-  if (s === 'place') {
-    const q = fold(S.cq.trim()), hits = q ? CITIES.map((c, i) => [c, i]).filter(([c]) => fold(c[0]).includes(q) || fold(c[1]).includes(q))
-      .sort((a, b) => (fold(a[0][L === 'ar' ? 1 : 0]).startsWith(q) ? 0 : 1) - (fold(b[0][L === 'ar' ? 1 : 0]).startsWith(q) ? 0 : 1)).slice(0, 8) : [];
-    const c = CITIES[S.city];
-    let h = `<h1>${t('pl_h')}</h1><p class="lede">${t('pl_p')}</p><label class="fl" for="cq">${t('pl_s')}</label><input class="in" id="cq" type="search" data-a="cq" value="${esc(S.cq)}" autocomplete="off">`;
-    if (q) h += hits.length ? '<div class="nets">' + hits.map(([x, i]) => `<button class="net" data-a="city" data-i="${i}" aria-pressed="${S.city === i}"><span class="nm">${esc(L === 'ar' ? x[1] : x[0])}</span><small>${esc(L === 'ar' ? x[0] : x[1])}</small></button>`).join('') + '</div>' : `<p class="hint">${t('pl_none')}</p>`;
-    h += ok(t('pl_ok', { c: L === 'ar' ? c[1] : c[0], z: c[2] })) + `<p class="hint">${t('pl_def')}</p>`;
-    return h + acts(btn('go-days', t('next')));
-  }
-  if (s === 'days') {
-    let h = `<h1>${t('dy_h')}</h1><p class="lede">${t('dy_p')}</p><h2 class="sub">${t('dy_bd')}</h2>`;
-    S.bds.forEach((b, i) => {
-      h += `<div class="bd"><label class="fl" for="bn${i}">${t('dy_name')}</label><input class="in" id="bn${i}" data-a="bdname" data-i="${i}" value="${esc(b.name)}" maxlength="30" autocomplete="off">`
-        + `<label class="fl" for="bt${i}">${t('dy_date')}</label><input class="in" id="bt${i}" type="date" data-a="bddate" data-i="${i}" value="${esc(b.date)}">`
-        + `<label class="fl" for="bc${i}">${t('dy_cal')}</label><select class="in" id="bc${i}" data-a="bdcal" data-i="${i}"><option value="g"${b.cal === 'g' ? ' selected' : ''}>${t('dy_gr')}</option><option value="h"${b.cal === 'h' ? ' selected' : ''}>${t('dy_hj')}</option></select>`
-        + (S.bds.length > 1 ? acts(btn('bdrm', t('dy_rm'), 'lnk').replace('data-a="bdrm"', `data-a="bdrm" data-i="${i}"`)) : '') + '</div>';
-    });
-    h += S.bds.length < 5 ? acts(btn('bdadd', t('dy_add'), 'sec')) : `<p class="hint">${t('dy_max')}</p>`;
-    h += `<h2 class="sub">${t('dy_hol')}</h2>` + [['hny', 'dy_hny'], ['ny', 'dy_ny'], ['fitr', 'dy_fitr'], ['adha', 'dy_adha']]
-      .map(([k, l]) => `<label class="chk"><input type="checkbox" data-a="hol" data-k="${k}"${S.hol[k] ? ' checked' : ''}> ${t(l)}</label>`).join('');
-    h += `<p class="hint">${t('dy_moon')}</p>`;
-    return h + acts(btn('go-phone', t('next')), btn('go-phone', t('skip'), 'lnk'));
-  }
-  if (s === 'phone') return `<h1>${t('ph_h')}</h1><p class="lede">${t('ph_p')}</p>` + acts(btn('go-done', t('ph_done')), btn('go-done', t('skip'), 'lnk'));
-  if (s === 'done') return `<h1>${t('dn_h')}</h1><p class="lede">${t('dn_p')}</p><ul class="keys"><li><span class="kbd">${t('k1')}</span><span>${t('k1d')}</span></li><li><span class="kbd">${t('k2')}</span><span>${t('k2d')}</span></li><li><span class="kbd">${t('k3')}</span><span>${t('k3d')}</span></li><li><span class="kbd">${t('k4')}</span><span>${t('k4d')}</span></li></ul>` + acts(btn('reset', t('dn_new'), 'sec'));
-  return '';
+// The panel shows its first code by itself; the rest happens on the phone.
+function phoneView() {
+  return `<h1>${t('go_h')}</h1><p class="lede">${t('go_p')}</p><ol class="rh">${['go_1', 'go_2', 'go_3', 'go_4'].map((k) => `<li>${t(k)}</li>`).join('')}</ol><p class="hint">${t('go_gift')}</p>`
+    + acts(S.practice ? btn('pscan', t(S.ho === 'code' ? 'pr_app' : 'pr_code'), 'sec') : '', btn('reset', t('dn_new'), 'lnk'));
 }
 
 function page() {
@@ -332,18 +269,17 @@ function page() {
   if (s === 'backup') return S.dev ? backupView() : connectView();
   if (s === 'install') return installView();
   if (s === 'restore') return restoreView();
-  return setupView(s);
+  return phoneView();
 }
 
 function rail() {
   const list = S.mode === 'restore' ? RSTEPS : STEPS, k = S.step;
-  const di = k === 'done' ? list.length : k === 'start' ? -1 : (k === 'handoff' || k === 'later') ? 3 : list.indexOf(k);
-  const hand = k === 'handoff' || k === 'later';
-  return '<ol>' + list.map((s, i) => { const c = i < di ? 'done' : (i === di && !hand) ? 'now' : ''; return `<li class="${c}"><i>${i < di ? '✓' : i + 1}</i><span>${t('s_' + s)}<small>${t('d_' + s)}</small></span></li>`; }).join('') + '</ol>';
+  const di = k === 'start' ? -1 : list.indexOf(k);
+  return '<ol>' + list.map((s, i) => { const c = i < di ? 'done' : i === di ? 'now' : ''; return `<li class="${c}"><i>${i < di ? '✓' : i + 1}</i><span>${t('s_' + s)}<small>${t('d_' + s)}</small></span></li>`; }).join('') + '</ol>';
 }
 function mprog() {
   const list = S.mode === 'restore' ? RSTEPS : STEPS, k = S.step, n = list.length;
-  const cur = k === 'done' ? n : k === 'start' ? 0 : (k === 'handoff' || k === 'later') ? 3 : list.indexOf(k) + 1;
+  const cur = k === 'start' ? 0 : list.indexOf(k) + 1;
   const lab = cur > 0 && cur <= n ? t('s_' + list[cur - 1]) : t(S.mode === 'restore' ? 'rs_h' : 'st_h');
   return `<p>${cur > 0 ? `${t('step')} ${cur} ${t('of')} ${n}: ` : ''}${lab}</p><div class="bar2"><div style="width:${cur / n * 100}%"></div></div>`;
 }
@@ -361,14 +297,11 @@ function render() {
   document.getElementById('modes').innerHTML = [['install', 'm_install'], ['restore', 'restore']].map(([m, k]) => `<button class="tbtn" data-m="${m}" aria-pressed="${S.mode === m}">${t(k)}</button>`).join('');
   document.getElementById('rail').innerHTML = rail();
   document.getElementById('mprog').innerHTML = mprog();
-  const act = document.activeElement && document.activeElement.id;
   const m = document.getElementById('main');
   m.innerHTML = page() + logBox();
   const lt = document.getElementById('logtext');
   if (lt) lt.scrollTop = lt.scrollHeight;
-  if (act) { const e = document.getElementById(act); if (e && e.tagName === 'INPUT') { e.focus(); const v = e.value; e.value = ''; e.value = v; } }
-  const pt = (k) => (TEXT[k] || [k, k])[S.pl === 'ar' ? 0 : 1];
-  const pv = panelView(S, t, pt);
+  const pv = panelView(S, t);
   const d = document.getElementById('dev');
   if (pv.svg !== lastPanel) {
     d.innerHTML = pv.svg;
@@ -377,9 +310,6 @@ function render() {
     lastPanel = pv.svg;
   }
   document.getElementById('cap').innerHTML = `<b>${t(pv.cap[0])}</b>${t(pv.cap[1])}`;
-  const gw = S.practice && S.step === 'handoff' && S.ho === 'welcome', qw = S.practice && S.step === 'handoff' && S.ho === 'qr';
-  document.getElementById('bF').className = 'fbtn' + (gw ? ' hint' : '');
-  document.getElementById('bD').className = 'sbtn dn' + (qw ? ' hint' : '');
   document.getElementById('rh').hidden = S.inst.st !== 'help' && S.rs.st !== 'help';
   const u = document.getElementById('usb');
   u.className = 'usb' + (S.dev ? ' on' : '');
@@ -619,22 +549,9 @@ function switchMode(m) {
   window.scrollTo({ top: 0 });
 }
 
-// City search, as the panel does it: case and Arabic letter forms (أ إ آ ة ى) and vowel marks ignored.
-function fold(x) {
-  return x.toLowerCase().replace(/[\u064B-\u0652\u0640\u0670]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
-}
-
 /* ---------- events ---------- */
-let timer = null;
-const stopT = () => { if (timer) { clearInterval(timer); timer = null; } };
 function go(step) {
-  stopT();
-  const p = { step };
-  if (['place', 'have', 'hue', 'sens', 'lang', 'days', 'phone', 'done', 'handoff', 'install'].includes(step)) p.flash = 1;
-  if (step === 'handoff') Object.assign(p, { ho: 'welcome', via: 'phone' });
-  if (step === 'lang' && S.step === 'install') p.via = 'pc';
-  if (step === 'lang' && !S.practice) p.step = 'later';
-  set(p);
+  set(step === 'phone' ? { step, ho: 'code', flash: 1 } : step === 'install' ? { step, flash: 1 } : { step });
   if (step === 'install') loadDefaultFirmware();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -664,20 +581,8 @@ document.addEventListener('click', (e) => {
     case 'rspick': document.getElementById('rsfile').click(); break;
     case 'rs': runRestore(); break;
     case 'copylog': navigator.clipboard.writeText(LOG.join('\n')).then(() => { set({ copied: true }); setTimeout(() => set({ copied: false }), 2000); }); break;
-    case 'reset': stopT(); Object.assign(S, fresh(), { step: S.practice ? 'connect' : 'start', dev: S.practice ? null : S.dev, flash: 1, inst: fresh().inst }); lastPanel = ''; render(); break;
-    // Practice-only setup steps (copied from the reference preview)
-    case 'net': set({ net: +el.dataset.i }); break;
-    case 'join': set({ wf: 1 }); setTimeout(() => set({ wf: 2 }), 1400 / SPEED); break;
-    case 'hue': set({ hue: 2, cd: 30 }); stopT(); timer = setInterval(() => { S.cd--; if (S.cd <= 24) { stopT(); S.hue = 3; } render(); }, 700 / SPEED); break;
-    case 'hueok': stopT(); set({ hue: 3 }); break;
-    case 'se': set({ se: 1 }); setTimeout(() => set({ se: 2 }), 1200 / SPEED); break;
-    case 'pl': set({ pl: el.dataset.v }); break;
-    case 'have': set({ have: { ...S.have, [el.dataset.k]: !S.have[el.dataset.k] } }); break;
-    case 'pscan': set({ ho: 'joined', flash: 1 }); break;
-    case 'mn': set({ mn: el.dataset.v }); break;
-    case 'city': set({ city: +el.dataset.i }); break;
-    case 'bdadd': if (S.bds.length < 5) set({ bds: [...S.bds, { name: '', date: '', cal: 'g' }] }); break;
-    case 'bdrm': set({ bds: S.bds.filter((_, i) => i !== +el.dataset.i) }); break;
+    case 'reset': Object.assign(S, fresh(), { step: S.practice ? 'connect' : 'start', dev: S.practice ? null : S.dev, flash: 1, inst: fresh().inst }); lastPanel = ''; render(); break;
+    case 'pscan': set({ ho: S.ho === 'code' ? 'app' : 'code', flash: 1 }); break;
     default: break;
   }
 });
@@ -689,21 +594,6 @@ document.addEventListener('change', (e) => {
     if (rec) setRec(S.dev.info.mac, { ...rec, second: S.second });
     render();
   } else if (a === 'rssure') set({ rs: { ...S.rs, sure: e.target.checked } });
-  else if (a === 'hol') set({ hol: { ...S.hol, [e.target.dataset.k]: e.target.checked } });
-  else if (a === 'bdcal' || a === 'bddate') { const i = +e.target.dataset.i; S.bds[i] = { ...S.bds[i], [a === 'bdcal' ? 'cal' : 'date']: e.target.value }; render(); }
-});
-document.addEventListener('input', (e) => {
-  const a = e.target.dataset && e.target.dataset.a;
-  if (a === 'pw') set({ pw: e.target.value });
-  else if (a === 'sk') set({ sk: e.target.value });
-  else if (a === 'cq' || a === 'bdname') {
-    // Typing must not lose the caret when the page redraws.
-    const id = e.target.id, pos = e.target.selectionStart;
-    if (a === 'cq') S.cq = e.target.value; else S.bds[+e.target.dataset.i] = { ...S.bds[+e.target.dataset.i], name: e.target.value };
-    render();
-    const el = document.getElementById(id);
-    if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (err) { /* type=search */ } }
-  }
 });
 document.addEventListener('toggle', (e) => {
   const a = e.target.dataset && e.target.dataset.a;
@@ -714,8 +604,6 @@ document.getElementById('fwfile').addEventListener('change', (e) => { const f = 
 document.getElementById('rsfile').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) pickRestore(f); });
 document.getElementById('lang').onclick = () => { L = L === 'ar' ? 'en' : 'ar'; localStorage.setItem('note4-lang', L); lastPanel = ''; render(); };
 document.getElementById('modes').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b && b.dataset.m !== S.mode) switchMode(b.dataset.m); });
-document.getElementById('bF').addEventListener('click', () => { if (S.practice && S.step === 'handoff' && S.ho === 'welcome') set({ ho: 'qr', flash: 1 }); });
-document.getElementById('bD').addEventListener('click', () => { if (S.practice && S.step === 'handoff' && S.ho === 'qr') set({ ho: 'welcome', flash: 1 }); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.dlg) set({ dlg: false }); });
 
 if (params.get('practice') === '1') enterPractice(); else render();
