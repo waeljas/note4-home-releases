@@ -1,21 +1,25 @@
 {
   "name": "NOTE4 Home",
   "channel": "test",
-  "version": "0.1.0-test.174",
-  "built": "2026-12-27T22:16:49Z",
-  "commit": "8147a7a",
+  "version": "0.1.0-test.180",
+  "built": "2026-12-27T23:25:08Z",
+  "commit": "84dda31",
   "chip": "esp32s3",
   "app": {
-    "file": "note4_home-0.1.0-test.174.bin",
-    "size": 3011632,
-    "sha256": "7287d658151b66eada9f4f232ec3371cb89288358c4daf4093dc8f8e42f7aefd"
+    "file": "note4_home-0.1.0-test.180.bin",
+    "size": 3116288,
+    "sha256": "681310c93743bdc2277435c96e803ec32d3c3144ce5ca694f22da2b2368a6ede"
   },
   "notes": {
     "ar": [
-      "تنقّل أسرع عند الضغط المتتابع"
+      "قرّب جوالك من اللوحة لتشغيل الأنوار أو إطفائها",
+      "إعدادات التطبيق أبسط، في أزرار قليلة",
+      "تاريخ الشريط العلوي: هجري أو ميلادي أو الاثنان"
     ],
     "en": [
-      "Faster moving around when you press quickly"
+      "Hold your phone near for lights on or off",
+      "Simpler Settings in the phone app",
+      "Top bar date: Hijri, Gregorian or both"
     ]
   },
   "parts": [
@@ -23,7 +27,7 @@
       "file": "bootloader.bin",
       "offset": 0,
       "size": 21984,
-      "md5": "4f3cc7f434cca7210a70f4de74334d56"
+      "md5": "b41f78a6da6276821f0a46b109f9dd30"
     },
     {
       "file": "partition-table.bin",
@@ -38,10 +42,10 @@
       "md5": "84d04c9d6cc8ef35bf825d51a5277699"
     },
     {
-      "file": "note4_home-0.1.0-test.174.bin",
+      "file": "note4_home-0.1.0-test.180.bin",
       "offset": 131072,
-      "size": 3011632,
-      "md5": "696efa4c5c572559df42565e4fafdaee"
+      "size": 3116288,
+      "md5": "0b83748bdfbe199e0b6fc8c4a8edd123"
     }
   ]
 }
