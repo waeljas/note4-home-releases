@@ -1,25 +1,25 @@
 {
   "name": "NOTE4 Home",
   "channel": "test",
-  "version": "0.1.0-test.169",
-  "built": "2026-12-27T13:53:30Z",
-  "commit": "08e6016",
+  "version": "0.1.0-test.172",
+  "built": "2026-12-27T16:28:35Z",
+  "commit": "bfa8cd5",
   "chip": "esp32s3",
   "app": {
-    "file": "note4_home-0.1.0-test.169.bin",
-    "size": 3006944,
-    "sha256": "4946a24f22f1f944e9a5061c29167f1cecfe0f9fead3bfae4a8f61c50b7bdd18"
+    "file": "note4_home-0.1.0-test.172.bin",
+    "size": 3010816,
+    "sha256": "adac42f1b5734d6ae8b69662b1700eb8785693fe6a83a5c194f24ed4a0c5ade7"
   },
   "notes": {
     "ar": [
-      "التحديث عبر الواي فاي من اللوحة والتطبيق",
-      "إذا لم تنجح نسخة جديدة تعود السابقة وحدها",
-      "ضبط أدق لساعة اللوحة"
+      "التاريخ مع الساعة، وفي الشريط العلوي إن أضفته",
+      "خيارات جديدة للبطاقات في التطبيق",
+      "تنبيه «بلا واي فاي» يظهر في كل صفحة"
     ],
     "en": [
-      "Updates over Wi-Fi, from the panel and the app",
-      "A version that doesn't work goes back by itself",
-      "The panel's clock is set more reliably"
+      "The date on the clock, and in the top bar if added",
+      "New options for the cards, in the app",
+      "The \"No Wi-Fi\" notice shows on every page"
     ]
   },
   "parts": [
@@ -27,7 +27,7 @@
       "file": "bootloader.bin",
       "offset": 0,
       "size": 21984,
-      "md5": "08440fdb232944dd36b18bdbd0dea554"
+      "md5": "9b546c2f869ffb9883a6058f3024012c"
     },
     {
       "file": "partition-table.bin",
@@ -42,10 +42,10 @@
       "md5": "84d04c9d6cc8ef35bf825d51a5277699"
     },
     {
-      "file": "note4_home-0.1.0-test.169.bin",
+      "file": "note4_home-0.1.0-test.172.bin",
       "offset": 131072,
-      "size": 3006944,
-      "md5": "a8566cafb8c2e347ab957f80164c2221"
+      "size": 3010816,
+      "md5": "b45662159f146d78c0ae73a28cd9bd58"
     }
   ]
 }

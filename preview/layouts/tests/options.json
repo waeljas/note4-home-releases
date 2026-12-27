@@ -1,0 +1,721 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "statusDate": true,
+  "pages": [
+    {
+      "name": "poster 1x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "poster",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "big 1x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "big",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "forecast 2x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "forecast",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "poster 2x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "poster",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "big 2x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "big",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "forecast 2x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "forecast",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "postcard 2x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "postcard",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "poster 2x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "poster",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "big 2x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "big",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "forecast 4x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "forecast",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "postcard 4x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "postcard",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "poster 4x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "poster",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "big 4x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "big",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "forecast 4x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "forecast",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "postcard 4x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "postcard",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "poster 4x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "poster",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "big 4x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "big",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "forecast 4x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "forecast",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "postcard 4x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "postcard",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "poster 4x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "poster",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "big 4x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "big",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "forecast 2x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "forecast",
+          "every": 1
+        }
+      ]
+    },
+    {
+      "name": "forecast 2x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "forecast",
+          "every": 1
+        }
+      ]
+    },
+    {
+      "name": "forecast 4x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "forecast",
+          "every": 1
+        }
+      ]
+    },
+    {
+      "name": "forecast 4x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "forecast",
+          "every": 1
+        }
+      ]
+    },
+    {
+      "name": "forecast 4x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "forecast",
+          "every": 1
+        }
+      ]
+    },
+    {
+      "name": "forecast 2x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "forecast",
+          "every": 2
+        }
+      ]
+    },
+    {
+      "name": "forecast 2x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "forecast",
+          "every": 2
+        }
+      ]
+    },
+    {
+      "name": "forecast 4x1",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "forecast",
+          "every": 2
+        }
+      ]
+    },
+    {
+      "name": "forecast 4x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "forecast",
+          "every": 2
+        }
+      ]
+    },
+    {
+      "name": "forecast 4x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "forecast",
+          "every": 2
+        }
+      ]
+    },
+    {
+      "name": "timeline 4x1",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "timeline",
+          "sunrise": true
+        }
+      ]
+    },
+    {
+      "name": "list 2x2",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "list",
+          "sunrise": true
+        }
+      ]
+    },
+    {
+      "name": "list 2x3",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "list",
+          "sunrise": true
+        }
+      ]
+    },
+    {
+      "name": "timeline 4x2",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "timeline",
+          "sunrise": true
+        }
+      ]
+    },
+    {
+      "name": "list 4x2",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "list",
+          "sunrise": true
+        }
+      ]
+    },
+    {
+      "name": "tile 1x1",
+      "cards": [
+        {
+          "type": "ac_switch",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "tile",
+          "big": "room"
+        }
+      ]
+    },
+    {
+      "name": "tile 2x1",
+      "cards": [
+        {
+          "type": "ac_switch",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "tile",
+          "big": "room"
+        }
+      ]
+    },
+    {
+      "name": "tile 1x1",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "tile",
+          "room": 0,
+          "name": "مصباح السرير"
+        }
+      ]
+    },
+    {
+      "name": "ring 1x1",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "ring",
+          "room": 0,
+          "name": "مصباح السرير"
+        }
+      ]
+    },
+    {
+      "name": "level 1x1",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "level",
+          "room": 0,
+          "name": "مصباح السرير"
+        }
+      ]
+    },
+    {
+      "name": "tile 2x1",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "tile",
+          "room": 0,
+          "name": "مصباح السرير"
+        }
+      ]
+    },
+    {
+      "name": "ring 2x1",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "ring",
+          "room": 0,
+          "name": "مصباح السرير"
+        }
+      ]
+    },
+    {
+      "name": "level 2x1",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "level",
+          "room": 0,
+          "name": "مصباح السرير"
+        }
+      ]
+    },
+    {
+      "name": "tile 1x2",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 2,
+          "look": "tile",
+          "room": 0,
+          "name": "مصباح السرير"
+        }
+      ]
+    },
+    {
+      "name": "ring 1x2",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 2,
+          "look": "ring",
+          "room": 0,
+          "name": "مصباح السرير"
+        }
+      ]
+    },
+    {
+      "name": "level 1x2",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 2,
+          "look": "level",
+          "room": 0,
+          "name": "مصباح السرير"
+        }
+      ]
+    },
+    {
+      "name": "tile 2x2",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "tile",
+          "room": 0,
+          "name": "مصباح السرير"
+        }
+      ]
+    },
+    {
+      "name": "ring 2x2",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "ring",
+          "room": 0,
+          "name": "مصباح السرير"
+        }
+      ]
+    },
+    {
+      "name": "level 2x2",
+      "cards": [
+        {
+          "type": "light",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "level",
+          "room": 0,
+          "name": "مصباح السرير"
+        }
+      ]
+    }
+  ]
+}
