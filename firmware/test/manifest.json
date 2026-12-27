@@ -1,25 +1,21 @@
 {
   "name": "NOTE4 Home",
   "channel": "test",
-  "version": "0.1.0-test.180",
-  "built": "2026-12-27T23:25:08Z",
-  "commit": "84dda31",
+  "version": "0.1.0-test.182",
+  "built": "2026-12-27T23:41:03Z",
+  "commit": "c2032fb",
   "chip": "esp32s3",
   "app": {
-    "file": "note4_home-0.1.0-test.180.bin",
-    "size": 3116288,
-    "sha256": "681310c93743bdc2277435c96e803ec32d3c3144ce5ca694f22da2b2368a6ede"
+    "file": "note4_home-0.1.0-test.182.bin",
+    "size": 3112624,
+    "sha256": "2e47e38045a3348e4e36c5745e144141dc5e96385d2d0ae8d75101c370b926e8"
   },
   "notes": {
     "ar": [
-      "قرّب جوالك من اللوحة لتشغيل الأنوار أو إطفائها",
-      "إعدادات التطبيق أبسط، في أزرار قليلة",
-      "تاريخ الشريط العلوي: هجري أو ميلادي أو الاثنان"
+      "الصور في شاشة السكون فقط، لا على الصفحات"
     ],
     "en": [
-      "Hold your phone near for lights on or off",
-      "Simpler Settings in the phone app",
-      "Top bar date: Hijri, Gregorian or both"
+      "Photos only on the sleep screen, not pages"
     ]
   },
   "parts": [
@@ -27,7 +23,7 @@
       "file": "bootloader.bin",
       "offset": 0,
       "size": 21984,
-      "md5": "b41f78a6da6276821f0a46b109f9dd30"
+      "md5": "d02613465526a408f6bbaf84243a85af"
     },
     {
       "file": "partition-table.bin",
@@ -42,10 +38,10 @@
       "md5": "84d04c9d6cc8ef35bf825d51a5277699"
     },
     {
-      "file": "note4_home-0.1.0-test.180.bin",
+      "file": "note4_home-0.1.0-test.182.bin",
       "offset": 131072,
-      "size": 3116288,
-      "md5": "0b83748bdfbe199e0b6fc8c4a8edd123"
+      "size": 3112624,
+      "md5": "78abf337facce5aac2c26ae7128dd181"
     }
   ]
 }
