@@ -1,0 +1,86 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "pages": [
+    {
+      "name": "countdown 4x1",
+      "cards": [
+        {
+          "type": "ramadan",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "countdown"
+        }
+      ]
+    },
+    {
+      "name": "day 4x1",
+      "cards": [
+        {
+          "type": "ramadan",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 1,
+          "look": "day"
+        }
+      ]
+    },
+    {
+      "name": "table 4x2",
+      "cards": [
+        {
+          "type": "ramadan",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 2,
+          "look": "table"
+        }
+      ]
+    },
+    {
+      "name": "table 4x3",
+      "cards": [
+        {
+          "type": "ramadan",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "table"
+        }
+      ]
+    },
+    {
+      "name": "next 2x1",
+      "cards": [
+        {
+          "type": "ramadan",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "next"
+        }
+      ]
+    },
+    {
+      "name": "next 1x1",
+      "cards": [
+        {
+          "type": "ramadan",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "next"
+        }
+      ]
+    }
+  ]
+}
