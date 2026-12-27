@@ -1,16 +1,33 @@
 {
   "name": "NOTE4 Home",
   "channel": "test",
-  "version": "0.1.0-test.166",
-  "built": "2026-12-27T01:07:46Z",
-  "commit": "2508d84",
+  "version": "0.1.0-test.169",
+  "built": "2026-12-27T13:53:30Z",
+  "commit": "08e6016",
   "chip": "esp32s3",
+  "app": {
+    "file": "note4_home-0.1.0-test.169.bin",
+    "size": 3006944,
+    "sha256": "4946a24f22f1f944e9a5061c29167f1cecfe0f9fead3bfae4a8f61c50b7bdd18"
+  },
+  "notes": {
+    "ar": [
+      "التحديث عبر الواي فاي من اللوحة والتطبيق",
+      "إذا لم تنجح نسخة جديدة تعود السابقة وحدها",
+      "ضبط أدق لساعة اللوحة"
+    ],
+    "en": [
+      "Updates over Wi-Fi, from the panel and the app",
+      "A version that doesn't work goes back by itself",
+      "The panel's clock is set more reliably"
+    ]
+  },
   "parts": [
     {
       "file": "bootloader.bin",
       "offset": 0,
       "size": 21984,
-      "md5": "2f0e7d1d120fd81494b4f75ea7b87198"
+      "md5": "08440fdb232944dd36b18bdbd0dea554"
     },
     {
       "file": "partition-table.bin",
@@ -25,10 +42,10 @@
       "md5": "84d04c9d6cc8ef35bf825d51a5277699"
     },
     {
-      "file": "note4_home.bin",
+      "file": "note4_home-0.1.0-test.169.bin",
       "offset": 131072,
-      "size": 2989280,
-      "md5": "5c8c4de56ef9ea94a71849fa29e80687"
+      "size": 3006944,
+      "md5": "a8566cafb8c2e347ab957f80164c2221"
     }
   ]
 }
