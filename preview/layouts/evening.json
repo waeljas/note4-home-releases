@@ -11,12 +11,12 @@
       },
       "cards": [
         {
-          "type": "picture",
+          "type": "wisdom",
           "col": 0,
           "row": 0,
           "cols": 2,
           "rows": 3,
-          "look": "tarut"
+          "look": "quote"
         },
         {
           "type": "clock",

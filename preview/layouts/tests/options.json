@@ -6,20 +6,6 @@
   "statusDate": true,
   "pages": [
     {
-      "name": "poster 1x1",
-      "cards": [
-        {
-          "type": "weather",
-          "col": 0,
-          "row": 0,
-          "cols": 1,
-          "rows": 1,
-          "look": "poster",
-          "city": false
-        }
-      ]
-    },
-    {
       "name": "big 1x1",
       "cards": [
         {
@@ -43,20 +29,6 @@
           "cols": 2,
           "rows": 1,
           "look": "forecast",
-          "city": false
-        }
-      ]
-    },
-    {
-      "name": "poster 2x1",
-      "cards": [
-        {
-          "type": "weather",
-          "col": 0,
-          "row": 0,
-          "cols": 2,
-          "rows": 1,
-          "look": "poster",
           "city": false
         }
       ]
@@ -90,34 +62,6 @@
       ]
     },
     {
-      "name": "postcard 2x2",
-      "cards": [
-        {
-          "type": "weather",
-          "col": 0,
-          "row": 0,
-          "cols": 2,
-          "rows": 2,
-          "look": "postcard",
-          "city": false
-        }
-      ]
-    },
-    {
-      "name": "poster 2x2",
-      "cards": [
-        {
-          "type": "weather",
-          "col": 0,
-          "row": 0,
-          "cols": 2,
-          "rows": 2,
-          "look": "poster",
-          "city": false
-        }
-      ]
-    },
-    {
       "name": "big 2x2",
       "cards": [
         {
@@ -141,34 +85,6 @@
           "cols": 4,
           "rows": 1,
           "look": "forecast",
-          "city": false
-        }
-      ]
-    },
-    {
-      "name": "postcard 4x1",
-      "cards": [
-        {
-          "type": "weather",
-          "col": 0,
-          "row": 0,
-          "cols": 4,
-          "rows": 1,
-          "look": "postcard",
-          "city": false
-        }
-      ]
-    },
-    {
-      "name": "poster 4x1",
-      "cards": [
-        {
-          "type": "weather",
-          "col": 0,
-          "row": 0,
-          "cols": 4,
-          "rows": 1,
-          "look": "poster",
           "city": false
         }
       ]
@@ -202,34 +118,6 @@
       ]
     },
     {
-      "name": "postcard 4x2",
-      "cards": [
-        {
-          "type": "weather",
-          "col": 0,
-          "row": 0,
-          "cols": 4,
-          "rows": 2,
-          "look": "postcard",
-          "city": false
-        }
-      ]
-    },
-    {
-      "name": "poster 4x2",
-      "cards": [
-        {
-          "type": "weather",
-          "col": 0,
-          "row": 0,
-          "cols": 4,
-          "rows": 2,
-          "look": "poster",
-          "city": false
-        }
-      ]
-    },
-    {
       "name": "big 4x2",
       "cards": [
         {
@@ -253,34 +141,6 @@
           "cols": 4,
           "rows": 3,
           "look": "forecast",
-          "city": false
-        }
-      ]
-    },
-    {
-      "name": "postcard 4x3",
-      "cards": [
-        {
-          "type": "weather",
-          "col": 0,
-          "row": 0,
-          "cols": 4,
-          "rows": 3,
-          "look": "postcard",
-          "city": false
-        }
-      ]
-    },
-    {
-      "name": "poster 4x3",
-      "cards": [
-        {
-          "type": "weather",
-          "col": 0,
-          "row": 0,
-          "cols": 4,
-          "rows": 3,
-          "look": "poster",
           "city": false
         }
       ]
