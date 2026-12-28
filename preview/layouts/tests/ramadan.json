@@ -81,6 +81,45 @@
           "look": "next"
         }
       ]
+    },
+    {
+      "name": "next 2x2",
+      "cards": [
+        {
+          "type": "ramadan",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "next"
+        }
+      ]
+    },
+    {
+      "name": "table 2x3",
+      "cards": [
+        {
+          "type": "ramadan",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "table"
+        }
+      ]
+    },
+    {
+      "name": "next 2x3",
+      "cards": [
+        {
+          "type": "ramadan",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "next"
+        }
+      ]
     }
   ]
 }
