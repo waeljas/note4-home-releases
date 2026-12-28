@@ -1,23 +1,25 @@
 {
   "name": "NOTE4 Home",
   "channel": "test",
-  "version": "0.1.0-test.190",
-  "built": "2026-12-28T01:17:10Z",
-  "commit": "ddd038a",
+  "version": "0.1.0-test.196",
+  "built": "2026-12-28T21:38:57Z",
+  "commit": "4cc2d5d",
   "chip": "esp32s3",
   "app": {
-    "file": "note4_home-0.1.0-test.190.bin",
-    "size": 3187680,
-    "sha256": "9cc26d59717b5c634b27928b4671c722a01df7d7aba44bf55e5208c9e4026447"
+    "file": "note4_home-0.1.0-test.196.bin",
+    "size": 3215792,
+    "sha256": "cd0c1ecd67b6ad1a6d9be501bb1085f6a94f91b8a45ba0909c1ee85eeb9e9a20"
   },
   "notes": {
     "ar": [
-      "قرّب الجوال ثانية خلال دقيقة للتراجع",
-      "صوت تقريب الجوال أضمن"
+      "إمساكية رمضان الآن بمقاس 4 و6 خانات",
+      "366 حكمة جديدة، لا تتكرر قبل سنة",
+      "رموز طقس أوضح، والعدّ إلى الشروق، وساعة أضمن"
     ],
     "en": [
-      "Hold your phone again within a minute to undo",
-      "The phone tap's sound is more reliable"
+      "The Ramadan card now fills 4 or 6 squares",
+      "366 new sayings, none repeats for a year",
+      "Clearer weather, sunrise countdown, surer clock"
     ]
   },
   "parts": [
@@ -25,7 +27,7 @@
       "file": "bootloader.bin",
       "offset": 0,
       "size": 21984,
-      "md5": "bbba05373069cebc4361bb1962aee353"
+      "md5": "d125493021571bb308e9845716233d48"
     },
     {
       "file": "partition-table.bin",
@@ -40,10 +42,10 @@
       "md5": "84d04c9d6cc8ef35bf825d51a5277699"
     },
     {
-      "file": "note4_home-0.1.0-test.190.bin",
+      "file": "note4_home-0.1.0-test.196.bin",
       "offset": 131072,
-      "size": 3187680,
-      "md5": "58cc7d924bab6510cc82b34263f1a3e5"
+      "size": 3215792,
+      "md5": "c6f8e560d576219d13a1f84538876a28"
     }
   ]
 }
