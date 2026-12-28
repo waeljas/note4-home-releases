@@ -1,25 +1,23 @@
 {
   "name": "NOTE4 Home",
   "channel": "test",
-  "version": "0.1.0-test.188",
-  "built": "2026-12-28T00:49:37Z",
-  "commit": "7d05e8c",
+  "version": "0.1.0-test.190",
+  "built": "2026-12-28T01:17:10Z",
+  "commit": "ddd038a",
   "chip": "esp32s3",
   "app": {
-    "file": "note4_home-0.1.0-test.188.bin",
-    "size": 3184832,
-    "sha256": "607951d93c387789fbe141bef97d3a63211f130d68fe7a8ee0f73a564d454842"
+    "file": "note4_home-0.1.0-test.190.bin",
+    "size": 3187680,
+    "sha256": "9cc26d59717b5c634b27928b4671c722a01df7d7aba44bf55e5208c9e4026447"
   },
   "notes": {
     "ar": [
-      "تقريب الجوال: بلا إشعار zectrix.com وتراجع أضمن",
-      "البطارية تدوم أكثر: تصحو اللوحة أقل وهي نائمة",
-      "صف كل مصباح يبقى في التطبيق بعد التحديث"
+      "قرّب الجوال ثانية خلال دقيقة للتراجع",
+      "صوت تقريب الجوال أضمن"
     ],
     "en": [
-      "Phone tap: no zectrix.com notice, surer undo",
-      "Longer battery: wakes less often while asleep",
-      "Each light keeps its row after an update"
+      "Hold your phone again within a minute to undo",
+      "The phone tap's sound is more reliable"
     ]
   },
   "parts": [
@@ -27,7 +25,7 @@
       "file": "bootloader.bin",
       "offset": 0,
       "size": 21984,
-      "md5": "6a2cea5542656ddc47fec77b5b28f810"
+      "md5": "bbba05373069cebc4361bb1962aee353"
     },
     {
       "file": "partition-table.bin",
@@ -42,10 +40,10 @@
       "md5": "84d04c9d6cc8ef35bf825d51a5277699"
     },
     {
-      "file": "note4_home-0.1.0-test.188.bin",
+      "file": "note4_home-0.1.0-test.190.bin",
       "offset": 131072,
-      "size": 3184832,
-      "md5": "63e4984c8ea3e11e91386f08aff43119"
+      "size": 3187680,
+      "md5": "58cc7d924bab6510cc82b34263f1a3e5"
     }
   ]
 }
