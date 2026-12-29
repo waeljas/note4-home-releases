@@ -171,6 +171,20 @@
           "showDate": true
         }
       ]
+    },
+    {
+      "name": "month 2x3",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "month",
+          "showDate": true
+        }
+      ]
     }
   ]
 }

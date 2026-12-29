@@ -70,6 +70,19 @@
       ]
     },
     {
+      "name": "large 2x2",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "large"
+        }
+      ]
+    },
+    {
       "name": "list 2x3",
       "cards": [
         {
@@ -92,6 +105,19 @@
           "cols": 2,
           "rows": 3,
           "look": "next"
+        }
+      ]
+    },
+    {
+      "name": "large 2x3",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "large"
         }
       ]
     },

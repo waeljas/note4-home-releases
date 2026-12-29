@@ -1,0 +1,456 @@
+{
+  "$schema": "../../docs/layout.schema.json",
+  "format": "note4-layout",
+  "version": 1,
+  "style": "glow",
+  "statusDate": true,
+  "pages": [
+    {
+      "name": "large 2x2",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "large",
+          "sunrise": true
+        }
+      ]
+    },
+    {
+      "name": "large 2x3",
+      "cards": [
+        {
+          "type": "prayer",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "large",
+          "sunrise": true
+        }
+      ]
+    },
+    {
+      "name": "large 2x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "large",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "days 2x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "days",
+          "city": false
+        }
+      ]
+    },
+    {
+      "name": "forecast 4x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 4,
+          "rows": 3,
+          "look": "forecast",
+          "every": 1
+        }
+      ]
+    },
+    {
+      "name": "forecast 2x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "forecast",
+          "every": 1
+        }
+      ]
+    },
+    {
+      "name": "month 2x3",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "month",
+          "showDate": true,
+          "calendar": "hijri",
+          "ampm": false
+        }
+      ]
+    },
+    {
+      "name": "month 2x3",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "month",
+          "showDate": true,
+          "calendar": "gregorian"
+        }
+      ]
+    },
+    {
+      "name": "month 2x3",
+      "cards": [
+        {
+          "type": "clock",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "month",
+          "showDate": true,
+          "calendar": "both"
+        }
+      ]
+    },
+    {
+      "name": "scenes 2x3",
+      "cards": [
+        {
+          "type": "all_lights",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "scenes",
+          "scenes": [
+            "Movie",
+            "Night light"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "large 1x1",
+      "cards": [
+        {
+          "type": "countdown",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "large",
+          "days": [
+            {
+              "day": "own",
+              "name": "رحلة لندن",
+              "date": "2027-03-20"
+            },
+            {
+              "day": "eid_adha"
+            },
+            {
+              "day": "own",
+              "name": "Sara",
+              "date": "2015-01-01",
+              "yearly": true
+            },
+            {
+              "day": "own",
+              "name": "Over",
+              "date": "2020-05-05"
+            },
+            {
+              "day": "ramadan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "large 2x1",
+      "cards": [
+        {
+          "type": "countdown",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "large",
+          "days": [
+            {
+              "day": "own",
+              "name": "رحلة لندن",
+              "date": "2027-03-20"
+            },
+            {
+              "day": "eid_adha"
+            },
+            {
+              "day": "own",
+              "name": "Sara",
+              "date": "2015-01-01",
+              "yearly": true
+            },
+            {
+              "day": "own",
+              "name": "Over",
+              "date": "2020-05-05"
+            },
+            {
+              "day": "ramadan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "large 2x2",
+      "cards": [
+        {
+          "type": "countdown",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "large",
+          "days": [
+            {
+              "day": "own",
+              "name": "رحلة لندن",
+              "date": "2027-03-20"
+            },
+            {
+              "day": "eid_adha"
+            },
+            {
+              "day": "own",
+              "name": "Sara",
+              "date": "2015-01-01",
+              "yearly": true
+            },
+            {
+              "day": "own",
+              "name": "Over",
+              "date": "2020-05-05"
+            },
+            {
+              "day": "ramadan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "large 2x3",
+      "cards": [
+        {
+          "type": "countdown",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "large",
+          "days": [
+            {
+              "day": "own",
+              "name": "رحلة لندن",
+              "date": "2027-03-20"
+            },
+            {
+              "day": "eid_adha"
+            },
+            {
+              "day": "own",
+              "name": "Sara",
+              "date": "2015-01-01",
+              "yearly": true
+            },
+            {
+              "day": "own",
+              "name": "Over",
+              "date": "2020-05-05"
+            },
+            {
+              "day": "ramadan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "large 1x1",
+      "cards": [
+        {
+          "type": "countdown",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "large",
+          "days": [
+            {
+              "day": "new_year"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "large 2x1",
+      "cards": [
+        {
+          "type": "countdown",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "large",
+          "days": [
+            {
+              "day": "new_year"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "large 2x2",
+      "cards": [
+        {
+          "type": "countdown",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "large",
+          "days": [
+            {
+              "day": "new_year"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "large 2x3",
+      "cards": [
+        {
+          "type": "countdown",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "large",
+          "days": [
+            {
+              "day": "new_year"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "large 1x1",
+      "cards": [
+        {
+          "type": "countdown",
+          "col": 0,
+          "row": 0,
+          "cols": 1,
+          "rows": 1,
+          "look": "large",
+          "days": [
+            {
+              "day": "own",
+              "name": "Over",
+              "date": "2020-05-05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "large 2x1",
+      "cards": [
+        {
+          "type": "countdown",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 1,
+          "look": "large",
+          "days": [
+            {
+              "day": "own",
+              "name": "Over",
+              "date": "2020-05-05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "large 2x2",
+      "cards": [
+        {
+          "type": "countdown",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "large",
+          "days": [
+            {
+              "day": "own",
+              "name": "Over",
+              "date": "2020-05-05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "large 2x3",
+      "cards": [
+        {
+          "type": "countdown",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "large",
+          "days": [
+            {
+              "day": "own",
+              "name": "Over",
+              "date": "2020-05-05"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

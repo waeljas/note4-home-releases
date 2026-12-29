@@ -71,9 +71,9 @@
   }
   // Celebrations: one birthday (Gregorian date picked, or its Hijri day and
   // month), the two new years and the two Eids.
-  const CEL = ['', 'عيد ميلاد · Birthday', 'رأس السنة الهجرية · Hijri new year', 'رأس السنة الميلادية · New Year', 'عيد الفطر · Eid al-Fitr', 'عيد الأضحى · Eid al-Adha'];
+  const CEL = ['', 'عيد ميلاد · Birthday', 'رأس السنة الهجرية · Hijri new year', 'رأس السنة الميلادية · New Year', 'عيد الفطر · Eid al-Fitr', 'عيد الأضحى · Eid al-Adha', 'رمضان · Ramadan'];
   function setCelebrations() {
-    M._sim_set_celebrations(($('cHny').checked ? 1 : 0) | ($('cNy').checked ? 2 : 0) | ($('cFitr').checked ? 4 : 0) | ($('cAdha').checked ? 8 : 0));
+    M._sim_set_celebrations(($('cHny').checked ? 1 : 0) | ($('cNy').checked ? 2 : 0) | ($('cFitr').checked ? 4 : 0) | ($('cAdha').checked ? 8 : 0) | ($('cRam').checked ? 16 : 0));
     const [y, mo, d] = $('bDate').value.split('-').map(Number);
     if (!y) return;
     let m = mo, dd = d;
@@ -238,7 +238,7 @@
   $('now').onclick = () => { now(); draw(); };
   $('wx').onchange = () => { M._sim_set_weather(+$('wx').value); draw(); };
   $('lay').onchange = () => loadUrl($('lay').value);
-  for (const id of ['bName', 'bDate', 'bCal', 'cHny', 'cNy', 'cFitr', 'cAdha']) $(id).oninput = $(id).onchange = draw;
+  for (const id of ['bName', 'bDate', 'bCal', 'cHny', 'cNy', 'cFitr', 'cAdha', 'cRam']) $(id).oninput = $(id).onchange = draw;
   // Show the sleep screen (as holding Down does): on a day to celebrate it is the celebration.
   const showSleep = () => { draw(); if (M._sim_screen() !== 4) M._sim_hold(1); draw(); };
   // The next day of an occasion, from the date shown: turns it on and shows its screen.
@@ -247,7 +247,7 @@
     $(b.dataset.box).checked = true;
     for (let t = Date.UTC(y, m - 1, d) + 864e5, end = t + 400 * 864e5; t < end; t += 864e5) {
       const D = new Date(t), h = M._sim_hijri(D.getUTCFullYear(), D.getUTCMonth() + 1, D.getUTCDate()), hm = Math.floor(h / 100) % 100, hd = h % 100;
-      const hit = k === 3 ? D.getUTCMonth() === 0 && D.getUTCDate() === 1 : k === 2 ? hm === 1 && hd === 1 : k === 4 ? hm === 10 && hd === 1 : hm === 12 && hd === 10;
+      const hit = k === 3 ? D.getUTCMonth() === 0 && D.getUTCDate() === 1 : k === 2 ? hm === 1 && hd === 1 : k === 6 ? hm === 9 && hd === 1 : k === 4 ? hm === 10 && hd === 1 : hm === 12 && hd === 10;
       if (hit) { $('date').value = D.toISOString().slice(0, 10); break; }
     }
     showSleep();

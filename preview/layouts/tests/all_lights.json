@@ -68,6 +68,32 @@
           "look": "rooms"
         }
       ]
+    },
+    {
+      "name": "scenes 2x3",
+      "cards": [
+        {
+          "type": "all_lights",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "scenes"
+        }
+      ]
+    },
+    {
+      "name": "rooms 2x3",
+      "cards": [
+        {
+          "type": "all_lights",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "rooms"
+        }
+      ]
     }
   ]
 }

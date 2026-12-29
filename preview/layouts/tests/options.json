@@ -160,6 +160,20 @@
       ]
     },
     {
+      "name": "forecast 2x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "forecast",
+          "city": false
+        }
+      ]
+    },
+    {
       "name": "forecast 2x1",
       "cards": [
         {
@@ -230,6 +244,20 @@
       ]
     },
     {
+      "name": "forecast 2x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "forecast",
+          "every": 1
+        }
+      ]
+    },
+    {
       "name": "forecast 2x1",
       "cards": [
         {
@@ -293,6 +321,20 @@
           "col": 0,
           "row": 0,
           "cols": 4,
+          "rows": 3,
+          "look": "forecast",
+          "every": 2
+        }
+      ]
+    },
+    {
+      "name": "forecast 2x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
           "rows": 3,
           "look": "forecast",
           "every": 2
