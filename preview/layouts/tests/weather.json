@@ -109,6 +109,19 @@
       ]
     },
     {
+      "name": "large 2x2",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 2,
+          "look": "large"
+        }
+      ]
+    },
+    {
       "name": "icon 4x1",
       "cards": [
         {
@@ -222,6 +235,32 @@
           "cols": 4,
           "rows": 3,
           "look": "forecast"
+        }
+      ]
+    },
+    {
+      "name": "forecast 2x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "forecast"
+        }
+      ]
+    },
+    {
+      "name": "days 2x3",
+      "cards": [
+        {
+          "type": "weather",
+          "col": 0,
+          "row": 0,
+          "cols": 2,
+          "rows": 3,
+          "look": "days"
         }
       ]
     }
