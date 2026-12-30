@@ -49,6 +49,12 @@ export const T2 = {
   in_load: ['جارٍ تحميل البرنامج…', 'Loading the firmware…'],
   in_upd: ['تحديث: تبقى إعدادات اللوحة كما هي.', 'Update: the panel’s settings are kept.'],
   in_first: ['تثبيت أول: تُمسح الذاكرة كلها، ثم يُكتب NOTE4 Home.', 'First install: the whole memory is erased, then NOTE4 Home is written.'],
+  // Before the panel goes to someone else (Wael, 29 December 2026)
+  gf_h: ['جهّزها هدية: امسح كل ما في اللوحة', 'Prepare as a gift: erase everything on the panel'],
+  gf_p: ['تُنسى شبكة الواي فاي وكلمة مرورها ومفاتيح Hue والمكيّف والجوالات المربوطة والصفحات وأعياد الميلاد. تبدأ اللوحة بعدها كأنها جديدة.', 'The Wi-Fi and its password, the Hue and AC keys, the paired phones, the pages and the birthdays are forgotten. The panel then starts like a new one.'],
+  gf_go: ['امسح وثبّت', 'Erase and install'],
+  in_gift: ['هدية: تُمسح الذاكرة كلها، ثم يُكتب NOTE4 Home من جديد.', 'A gift: the whole memory is erased, then NOTE4 Home is written afresh.'],
+  gf_after: ['لم يبقَ في اللوحة شيء من بيتك. إن كنت ربطتها هنا: احذفها في تطبيق Hue من قائمة التطبيقات المربوطة بالجسر، وأنشئ مفتاح Sensibo جديدًا من موقعه، فالقديمان يبقيان صالحين عندهما.', 'Nothing from your home is left on the panel. If you linked it here: remove it in the Hue app, from the list of apps linked to the bridge, and make a new Sensibo key on its website, because the old ones stay valid there.'],
   in_err: ['توقف التثبيت. نسختك الاحتياطية آمنة؛ يمكنك المحاولة مرة أخرى أو استعادة اللوحة.', 'The install stopped. Your backup is safe; you can try again or restore the panel.'],
   in_donex: ['تم التثبيت والتحقق. أعادت اللوحة التشغيل، ويعمل عليها الآن NOTE4 Home.', 'Installed and checked. The panel restarted and NOTE4 Home is running on it.'],
   in_doneh: ['تم التثبيت والتحقق.', 'Installed and checked.'],

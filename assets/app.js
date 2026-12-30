@@ -29,7 +29,7 @@ const RSTEPS = ['connect', 'backup', 'restore'];
 const fresh = () => ({
   bk: { st: 'idle', pct: 0, data: null, md5: '', file: '', err: '' },
   second: false, redo: false,
-  inst: { st: 'idle', pct: 0, kind: '', err: '' },
+  inst: { st: 'idle', pct: 0, kind: '', err: '', gift: false },  // gift: forget everything, whatever is on the panel
   rs: { st: 'idle', pct: 0, data: null, name: '', kind: '', known: null, sure: false, err: '' },
   ho: 'code',
 });
@@ -210,7 +210,7 @@ function installView() {
   const phase = { erase: 'ph2', write: 'ph3', check: 'ph4', restart: 'ph5', done: 'ph5' }[i.st];
   if (phase) {
     h += bar(i.pct, `<b>${t(phase)}</b>`);
-    if (i.kind) h += `<p class="hint">${t(i.kind === 'update' ? 'in_upd' : 'in_first')}</p>`;
+    if (i.kind) h += `<p class="hint">${t(i.kind === 'update' ? 'in_upd' : i.gift ? 'in_gift' : 'in_first')}</p>`;
   }
   if (i.st === 'help') return h + helpView('insthand', 'rh_in') + devBox();
   if (i.st === 'err') h += err(`${t('in_err')}<br><span class="mono">${esc(i.err)}</span>`);
@@ -218,12 +218,14 @@ function installView() {
     h += ok(S.practice && i.kind !== 'update' ? t('in_done') : i.byHand ? t('in_doneh') : t('in_donex'));
     // An update keeps the Wi-Fi and everything linked: nothing to set up.
     if (i.kind === 'update') h += `<p class="hint">${t('up_p')}</p>` + acts(btn('reset', t('dn_new'), 'sec'));
-    else h += acts(btn('go-phone', t('next')));
+    else h += (i.gift ? `<div class="warn">${t('gf_after')}</div>` : '') + acts(btn('go-phone', t('next')));
     return h;
   }
   if (i.st === 'idle' || i.st === 'err') {
     const can = src && S.dev && backupDone();
-    h += acts(btn('inst', i.st === 'err' ? t('again') : t('in_go'), 'pri', can ? '' : 'disabled'));
+    // Before giving the panel away, or after trying it at home: everything on it is forgotten.
+    h += `<div class="chkl"><label><input type="checkbox" data-a="gift" ${i.gift ? 'checked' : ''}><span>${t('gf_h')}<small>${t('gf_p')}</small></span></label></div>`;
+    h += acts(btn('inst', i.st === 'err' ? t('again') : t(i.gift ? 'gf_go' : 'in_go'), 'pri', can ? '' : 'disabled'));
     if (S.dev && !backupDone()) h += `<div class="warn">${t('bk_need')}</div>`;
     if (!S.dev) h += err(t('e_lost')) + acts(btn('go-connect', t('connect'), 'sec'));
   }
@@ -467,16 +469,16 @@ const phasePct = (erase) => ({
 async function runInstall() {
   if (!guard() || !S.fw.src) return;
   const dev = S.dev, src = S.fw.src, i = S.inst;
-  Object.assign(i, { st: 'check', pct: 0, err: '', kind: '' });
+  Object.assign(i, { st: 'check', pct: 0, err: '', kind: '' });  // gift stays as it was ticked
   render();
   try {
     let kind = 'first';
     if (src.ptable) {
       const cur = await dev.readFlash(0x8000, src.ptable.length);
-      if (md5hex(cur) === md5hex(src.ptable)) kind = 'update';
+      if (md5hex(cur) === md5hex(src.ptable) && !i.gift) kind = 'update';
     }
     i.kind = kind;
-    log(`Install ${src.version}: ${kind === 'update' ? 'update, settings kept' : 'first install, erasing everything'}`);
+    log(`Install ${src.version}: ${kind === 'update' ? 'update, settings kept' : i.gift ? 'as a gift, erasing everything' : 'first install, erasing everything'}`);
     const map = phasePct(kind === 'first');
     await dev.write(src.parts, { eraseAll: kind === 'first' }, (ph, f) => { i.st = ph; i.pct = map[ph](f); later(); });
     log('Install: written and checked');
@@ -594,6 +596,7 @@ document.addEventListener('change', (e) => {
     if (rec) setRec(S.dev.info.mac, { ...rec, second: S.second });
     render();
   } else if (a === 'rssure') set({ rs: { ...S.rs, sure: e.target.checked } });
+  else if (a === 'gift') set({ inst: { ...S.inst, gift: e.target.checked } });
 });
 document.addEventListener('toggle', (e) => {
   const a = e.target.dataset && e.target.dataset.a;
