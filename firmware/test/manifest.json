@@ -1,23 +1,21 @@
 {
   "name": "NOTE4 Home",
   "channel": "test",
-  "version": "0.1.0-test.203",
-  "built": "2026-12-29T14:55:28Z",
-  "commit": "d945f94",
+  "version": "0.1.0-test.206",
+  "built": "2026-12-30T02:01:03Z",
+  "commit": "746278f",
   "chip": "esp32s3",
   "app": {
-    "file": "note4_home-0.1.0-test.203.bin",
-    "size": 3234304,
-    "sha256": "3639f9dd7e34fcbc1b76b329bdff5a009f07fbcb883748d0e9734ca1dd98bd57"
+    "file": "note4_home-0.1.0-test.206.bin",
+    "size": 3234336,
+    "sha256": "95956a68d8263f4a66371408ae23736be3be8ece9a819ee347c856f4903c20fa"
   },
   "notes": {
     "ar": [
-      "بطارية تدوم أطول: الراديو يضبط نفسه",
-      "السجل يذكر من يُبقي الراديو مستيقظًا"
+      "البطارية: تجربة ثانية يضبط بها الراديو نفسه"
     ],
     "en": [
-      "Longer battery: the radio tunes itself",
-      "The log says who keeps the radio awake"
+      "Battery: the radio's second self-tuning trial"
     ]
   },
   "parts": [
@@ -25,7 +23,7 @@
       "file": "bootloader.bin",
       "offset": 0,
       "size": 21984,
-      "md5": "2464b2319fca2c800739e8468be267a5"
+      "md5": "feffbe49479a4c813c15cad9e16acdba"
     },
     {
       "file": "partition-table.bin",
@@ -40,10 +38,10 @@
       "md5": "84d04c9d6cc8ef35bf825d51a5277699"
     },
     {
-      "file": "note4_home-0.1.0-test.203.bin",
+      "file": "note4_home-0.1.0-test.206.bin",
       "offset": 131072,
-      "size": 3234304,
-      "md5": "6558d40a8076d4163159d428924b51ed"
+      "size": 3234336,
+      "md5": "445f315de6ae4d5bdbc4319834ddd8f6"
     }
   ]
 }
