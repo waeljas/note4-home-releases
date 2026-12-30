@@ -1,21 +1,25 @@
 {
   "name": "NOTE4 Home",
   "channel": "test",
-  "version": "0.1.0-test.206",
-  "built": "2026-12-30T02:01:03Z",
-  "commit": "746278f",
+  "version": "0.1.0-test.208",
+  "built": "2026-12-30T08:30:24Z",
+  "commit": "5f8b2f3",
   "chip": "esp32s3",
   "app": {
-    "file": "note4_home-0.1.0-test.206.bin",
-    "size": 3234336,
-    "sha256": "95956a68d8263f4a66371408ae23736be3be8ece9a819ee347c856f4903c20fa"
+    "file": "note4_home-0.1.0-test.208.bin",
+    "size": 3025760,
+    "sha256": "4225f0ef16992d6b14344e95f439896800ee98c62f36c12a0986becb5b1c9fae"
   },
   "notes": {
     "ar": [
-      "البطارية: تجربة ثانية يضبط بها الراديو نفسه"
+      "اللوحة تعيد تشغيل نفسها إذا توقفت",
+      "رسم أسرع للصفحات وتحديثات أصغر",
+      "السجل يعدّ مرات إعادة التشغيل"
     ],
     "en": [
-      "Battery: the radio's second self-tuning trial"
+      "The panel restarts itself if it freezes",
+      "Pages drawn faster, smaller updates",
+      "The log counts the restarts"
     ]
   },
   "parts": [
@@ -23,7 +27,7 @@
       "file": "bootloader.bin",
       "offset": 0,
       "size": 21984,
-      "md5": "feffbe49479a4c813c15cad9e16acdba"
+      "md5": "399af1a6e5b41708046058a096eec480"
     },
     {
       "file": "partition-table.bin",
@@ -38,10 +42,10 @@
       "md5": "84d04c9d6cc8ef35bf825d51a5277699"
     },
     {
-      "file": "note4_home-0.1.0-test.206.bin",
+      "file": "note4_home-0.1.0-test.208.bin",
       "offset": 131072,
-      "size": 3234336,
-      "md5": "445f315de6ae4d5bdbc4319834ddd8f6"
+      "size": 3025760,
+      "md5": "c9de0d3e66f23a63b96eea6aa2e630ac"
     }
   ]
 }
