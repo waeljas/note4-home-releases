@@ -1,25 +1,25 @@
 {
   "name": "NOTE4 Home",
   "channel": "test",
-  "version": "0.1.0-test.208",
-  "built": "2026-12-30T08:30:24Z",
-  "commit": "5f8b2f3",
+  "version": "0.1.0-test.210",
+  "built": "2026-12-30T12:29:55Z",
+  "commit": "36d6077",
   "chip": "esp32s3",
   "app": {
-    "file": "note4_home-0.1.0-test.208.bin",
-    "size": 3025760,
-    "sha256": "4225f0ef16992d6b14344e95f439896800ee98c62f36c12a0986becb5b1c9fae"
+    "file": "note4_home-0.1.0-test.210.bin",
+    "size": 3031504,
+    "sha256": "f7c58d054dd8c4939f2554afa77b74c2a15d860a295d25a188fa3000de42be7b"
   },
   "notes": {
     "ar": [
-      "اللوحة تعيد تشغيل نفسها إذا توقفت",
-      "رسم أسرع للصفحات وتحديثات أصغر",
-      "السجل يعدّ مرات إعادة التشغيل"
+      "لوحة لم تُجهَّز تطفئ نفسها بدل أن تفرغ",
+      "رمز ربط الجوال يتغيّر بعد كل استخدام",
+      "بطاقة الطقس تعرض حرارة الخارج الآن"
     ],
     "en": [
-      "The panel restarts itself if it freezes",
-      "Pages drawn faster, smaller updates",
-      "The log counts the restarts"
+      "A panel nobody set up switches itself off",
+      "The code for a new phone changes after use",
+      "The weather card shows the temperature outside now"
     ]
   },
   "parts": [
@@ -27,7 +27,7 @@
       "file": "bootloader.bin",
       "offset": 0,
       "size": 21984,
-      "md5": "399af1a6e5b41708046058a096eec480"
+      "md5": "a1952a335555c571f468cf46aa332db7"
     },
     {
       "file": "partition-table.bin",
@@ -42,10 +42,10 @@
       "md5": "84d04c9d6cc8ef35bf825d51a5277699"
     },
     {
-      "file": "note4_home-0.1.0-test.208.bin",
+      "file": "note4_home-0.1.0-test.210.bin",
       "offset": 131072,
-      "size": 3025760,
-      "md5": "c9de0d3e66f23a63b96eea6aa2e630ac"
+      "size": 3031504,
+      "md5": "e319d9818b7f77689edb3045c4d89990"
     }
   ]
 }
