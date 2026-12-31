@@ -1,25 +1,25 @@
 {
   "name": "NOTE4 Home",
   "channel": "test",
-  "version": "0.1.0-test.214",
-  "built": "2026-12-31T02:17:39Z",
-  "commit": "825f3dc",
+  "version": "0.1.0-test.217",
+  "built": "2026-12-31T04:38:29Z",
+  "commit": "bb5aefd",
   "chip": "esp32s3",
   "app": {
-    "file": "note4_home-0.1.0-test.214.bin",
-    "size": 3032416,
-    "sha256": "15b2c06add4887e6aba3227c006b154b1521aa3d2ae699fc20b065db020e2556"
+    "file": "note4_home-0.1.0-test.217.bin",
+    "size": 3033056,
+    "sha256": "0cac6edb894f0e81d92fca6c38f1c69434ce532b41a512c6a882f7ab908448f0"
   },
   "notes": {
     "ar": [
-      "زر أعلى وزر أسفل بالاتجاه نفسه في كل شاشة",
-      "بدّل اتجاه الزرين من التطبيق بلمسة",
-      "اختيار السطوع 100% عاد إلى مكانه"
+      "ومضة خضراء كل دقيقة عندما تحتاج اللوحة إلى الشحن",
+      "تبدأ عند 20%، ولا تومض من 10 مساءً إلى 7 صباحًا",
+      "تتوقف فور توصيل الشاحن"
     ],
     "en": [
-      "Up and Down move the same way on every screen",
-      "Swap the two buttons with one tap in the app",
-      "The 100% brightness choice is back"
+      "A green blink each minute when it needs charging",
+      "From 20% down, and dark from 10 at night to 7",
+      "It stops as soon as the cable is in"
     ]
   },
   "parts": [
@@ -27,7 +27,7 @@
       "file": "bootloader.bin",
       "offset": 0,
       "size": 21984,
-      "md5": "0d15a72fe393e35bbac34e51fbdd86b2"
+      "md5": "90450e354a815ee3c5e2f0ee8afb985d"
     },
     {
       "file": "partition-table.bin",
@@ -42,10 +42,10 @@
       "md5": "84d04c9d6cc8ef35bf825d51a5277699"
     },
     {
-      "file": "note4_home-0.1.0-test.214.bin",
+      "file": "note4_home-0.1.0-test.217.bin",
       "offset": 131072,
-      "size": 3032416,
-      "md5": "ad3e6cf4d3c08a99e969308a518db859"
+      "size": 3033056,
+      "md5": "29451109e57255745f4462fc3f5c5b82"
     }
   ]
 }
