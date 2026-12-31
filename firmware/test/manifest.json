@@ -1,25 +1,25 @@
 {
   "name": "NOTE4 Home",
   "channel": "test",
-  "version": "0.1.0-test.210",
-  "built": "2026-12-30T12:29:55Z",
-  "commit": "36d6077",
+  "version": "0.1.0-test.214",
+  "built": "2026-12-31T02:17:39Z",
+  "commit": "825f3dc",
   "chip": "esp32s3",
   "app": {
-    "file": "note4_home-0.1.0-test.210.bin",
-    "size": 3031504,
-    "sha256": "f7c58d054dd8c4939f2554afa77b74c2a15d860a295d25a188fa3000de42be7b"
+    "file": "note4_home-0.1.0-test.214.bin",
+    "size": 3032416,
+    "sha256": "15b2c06add4887e6aba3227c006b154b1521aa3d2ae699fc20b065db020e2556"
   },
   "notes": {
     "ar": [
-      "لوحة لم تُجهَّز تطفئ نفسها بدل أن تفرغ",
-      "رمز ربط الجوال يتغيّر بعد كل استخدام",
-      "بطاقة الطقس تعرض حرارة الخارج الآن"
+      "زر أعلى وزر أسفل بالاتجاه نفسه في كل شاشة",
+      "بدّل اتجاه الزرين من التطبيق بلمسة",
+      "اختيار السطوع 100% عاد إلى مكانه"
     ],
     "en": [
-      "A panel nobody set up switches itself off",
-      "The code for a new phone changes after use",
-      "The weather card shows the temperature outside now"
+      "Up and Down move the same way on every screen",
+      "Swap the two buttons with one tap in the app",
+      "The 100% brightness choice is back"
     ]
   },
   "parts": [
@@ -27,7 +27,7 @@
       "file": "bootloader.bin",
       "offset": 0,
       "size": 21984,
-      "md5": "a1952a335555c571f468cf46aa332db7"
+      "md5": "0d15a72fe393e35bbac34e51fbdd86b2"
     },
     {
       "file": "partition-table.bin",
@@ -42,10 +42,10 @@
       "md5": "84d04c9d6cc8ef35bf825d51a5277699"
     },
     {
-      "file": "note4_home-0.1.0-test.210.bin",
+      "file": "note4_home-0.1.0-test.214.bin",
       "offset": 131072,
-      "size": 3031504,
-      "md5": "e319d9818b7f77689edb3045c4d89990"
+      "size": 3032416,
+      "md5": "ad3e6cf4d3c08a99e969308a518db859"
     }
   ]
 }
