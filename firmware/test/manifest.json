@@ -1,25 +1,25 @@
 {
   "name": "NOTE4 Home",
   "channel": "test",
-  "version": "0.1.0-test.217",
-  "built": "2026-12-31T04:38:29Z",
-  "commit": "bb5aefd",
+  "version": "0.1.0-test.221",
+  "built": "2027-01-02T03:02:13Z",
+  "commit": "b1884bb",
   "chip": "esp32s3",
   "app": {
-    "file": "note4_home-0.1.0-test.217.bin",
-    "size": 3033056,
-    "sha256": "0cac6edb894f0e81d92fca6c38f1c69434ce532b41a512c6a882f7ab908448f0"
+    "file": "note4_home-0.1.0-test.221.bin",
+    "size": 3034608,
+    "sha256": "29bc4143c64fbacabe2bb69a42e12b6dbe684d69af8df1e7d0b0ebe67e71e17c"
   },
   "notes": {
     "ar": [
-      "ومضة خضراء كل دقيقة عندما تحتاج اللوحة إلى الشحن",
-      "تبدأ عند 20%، ولا تومض من 10 مساءً إلى 7 صباحًا",
-      "تتوقف فور توصيل الشاحن"
+      "تطبيق الهاتف يعيد المحاولة أسرع إن تأخر الرد",
+      "السجل يبيّن سبب تأخر فتح التطبيق",
+      "أوقات الرسائل في السجل صحيحة الآن"
     ],
     "en": [
-      "A green blink each minute when it needs charging",
-      "From 20% down, and dark from 10 at night to 7",
-      "It stops as soon as the cable is in"
+      "The phone app tries again sooner without an answer",
+      "The log shows why the app was slow to open",
+      "Times of the messages in the log are right now"
     ]
   },
   "parts": [
@@ -27,7 +27,7 @@
       "file": "bootloader.bin",
       "offset": 0,
       "size": 21984,
-      "md5": "90450e354a815ee3c5e2f0ee8afb985d"
+      "md5": "77cdc270890b6d81b7f5af4c920f540f"
     },
     {
       "file": "partition-table.bin",
@@ -42,10 +42,10 @@
       "md5": "84d04c9d6cc8ef35bf825d51a5277699"
     },
     {
-      "file": "note4_home-0.1.0-test.217.bin",
+      "file": "note4_home-0.1.0-test.221.bin",
       "offset": 131072,
-      "size": 3033056,
-      "md5": "29451109e57255745f4462fc3f5c5b82"
+      "size": 3034608,
+      "md5": "1b23f1e678430203ad057c74b52ba576"
     }
   ]
 }
